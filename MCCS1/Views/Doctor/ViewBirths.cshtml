@@ -1,0 +1,92 @@
+﻿@model List<MCCS1.ViewModels.MotherBirthViewModel>
+
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+    ViewData["Title"] = "سجل الولادات";
+    var motherName = ViewBag.MotherName as string ?? "غير معروفة";
+}
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="container py-4" dir="rtl">
+    <h2 class="text-end fw-bold mb-4" style="color:#0f2c54;">الولادات لـ @motherName</h2>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted text-center">لا توجد سجلات ولادة.</p>
+    }
+    else
+    {
+        <div class="birth-cards-container">
+            @foreach (var birth in Model)
+            {
+                <a asp-action="BirthDetails"
+                   asp-route-birthId="@birth.BirthId"
+                   class="birth-card">
+                    <div class="birth-card-header">
+                        <h3>ولادة بتاريخ: @birth.DeliveryDate.ToShortDateString()</h3>
+                        <p>عدد المواليد: @birth.NumberOfNewborns</p>
+                    </div>
+                    <div class="birth-card-footer text-end">
+                        <span class="btn-details">عرض التفاصيل</span>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .birth-cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 20px;
+    }
+
+    .birth-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .birth-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .birth-card-header h3 {
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    .birth-card-header p {
+        margin-top: 10px;
+        font-size: 1rem;
+        color: #dcefff;
+    }
+
+    .btn-details {
+        background-color: #ffffff;
+        color: #0f2c54;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+    }
+
+        .btn-details:hover {
+            background-color: #d3e7f1;
+            color: #0c1e3d;
+        }
+</style>

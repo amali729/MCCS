@@ -1,0 +1,102 @@
+﻿@model MCCS1.ViewModels.FeedbackFormViewModel
+
+<style>
+    /* الحاوية العامة للنموذج */
+    #feedbackForm {
+        background-color: #f0f8fb;
+        border-radius: 12px;
+        padding: 25px 30px;
+        max-width: 480px;
+        margin: 0 auto;
+        box-shadow: 0 6px 18px rgba(61, 143, 177, 0.2);
+        direction: rtl;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #3d8fb1;
+    }
+
+        /* عنوان الفورم */
+        #feedbackForm h2 {
+            font-weight: 700;
+            font-size: 1.9rem;
+            margin-bottom: 22px;
+            border-bottom: 3px solid #3d8fb1;
+            padding-bottom: 10px;
+            color: #3d8fb1;
+            text-align: center;
+        }
+
+    /* تسمية الحقول */
+    label {
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        display: block;
+        color: #2a5e73;
+    }
+
+    /* مربع النص */
+    textarea.form-control {
+        width: 100%;
+        min-height: 120px;
+        padding: 14px 12px;
+        border: 1.5px solid #9ad0de;
+        border-radius: 8px;
+        background-color: #ffffff;
+        font-size: 1.05rem;
+        color: #3d8fb1;
+        resize: vertical;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: none;
+    }
+
+        textarea.form-control:focus {
+            outline: none;
+            border-color: #3d8fb1;
+            box-shadow: 0 0 10px rgba(61, 143, 177, 0.4);
+        }
+
+    /* رسالة الخطأ */
+    .text-danger {
+        color: #d9534f;
+        font-size: 0.9rem;
+        margin-top: 6px;
+        display: block;
+        font-weight: 600;
+    }
+
+    /* زر الإرسال */
+    button.btn-primary {
+        background-color: #3d8fb1;
+        border: none;
+        width: 100%;
+        padding: 14px 0;
+        border-radius: 10px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        margin-top: 18px;
+        transition: background-color 0.3s ease;
+        box-shadow: 0 4px 12px rgba(61, 143, 177, 0.4);
+    }
+
+        button.btn-primary:hover {
+            background-color: #2a6273;
+        }
+</style>
+
+<form id="feedbackForm" asp-action="Create" method="post" novalidate>
+    @* <h2>أرسل ملاحظتك</h2> *@
+
+    <div class="form-group">
+        <label asp-for="Content"></label>
+        <textarea asp-for="Content" class="form-control" rows="4" placeholder="اكتب ملاحظتك هنا..."></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">إرسال</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

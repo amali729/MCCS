@@ -1,0 +1,190 @@
+﻿@model MCCS1.Models.MedicalTest
+
+@{
+    ViewData["Title"] = "تفاصيل الفحص الطبي";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(to right, #ece9e6, #ffffff); /* Soft gradient background */
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            padding-top: 40px; /* Space from top */
+            padding-bottom: 40px; /* Space from bottom */
+            display: flex; /* Use flexbox for vertical centering */
+            align-items: center; /* Center content vertically */
+            justify-content: center; /* Center content horizontally */
+        }
+
+        .container {
+            background-color: #fff;
+            border-radius: 1.5rem; /* Rounded corners for the main container */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Soft, deep shadow */
+            padding: 3rem; /* More generous padding inside container */
+            max-width: 700px; /* Limit container width for better readability */
+            width: 100%; /* Ensure it's responsive */
+        }
+
+        h2 {
+            color: #0f2c54; /* Dark blue color for headings */
+            font-weight: 700; /* Bold heading */
+            margin-bottom: 2rem; /* More space below heading */
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Center the title */
+            gap: 10px; /* Space between icon and text */
+        }
+
+            h2 i {
+                color: #3d8fb1; /* Accent color for icon */
+                font-size: 2rem; /* Larger icon size */
+            }
+
+        .card {
+            border: none; /* Remove default card border */
+            border-radius: 1rem; /* Rounded corners for the card */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Lighter shadow for the card itself */
+            padding: 2rem; /* Internal padding for the card */
+        }
+
+            .card h4 {
+                color: #0f2c54; /* Match heading color to main theme */
+                font-weight: 700;
+                margin-bottom: 1.5rem;
+                text-align: center; /* Center card sub-heading */
+                border-bottom: 2px solid #e9ecef; /* Subtle underline */
+                padding-bottom: 10px;
+            }
+
+        dl.row {
+            margin-bottom: 0; /* Remove default bottom margin from dl */
+        }
+
+            dl.row dt {
+                font-weight: 600; /* Slightly bolder labels */
+                color: #495057; /* Darker grey for labels */
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+                background-color: #f8f9fa; /* Light background for labels */
+                border-radius: 0.5rem;
+                margin-bottom: 0.5rem;
+                text-align: start; /* Align labels to the start (right in RTL) */
+                padding-right: 1rem;
+            }
+
+            dl.row dd {
+                color: #343a40; /* Darker text for values */
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+                margin-bottom: 0.5rem;
+                text-align: start; /* Align values to the start (right in RTL) */
+                padding-right: 1rem;
+            }
+
+        .btn {
+            border-radius: 0.75rem; /* Rounded buttons */
+            font-weight: 600; /* Slightly bolder button text */
+            padding: 0.75rem 1.5rem; /* Comfortable padding */
+            transition: all 0.3s ease; /* Smooth transitions */
+            margin-top: 2rem; /* Space above buttons */
+        }
+
+            .btn:hover {
+                transform: translateY(-2px); /* Slight lift on hover */
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); /* Shadow on hover */
+            }
+
+        /* Specific button colors */
+        .btn-secondary {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+            .btn-secondary:hover {
+                background-color: #5a6268;
+                border-color: #545b62;
+            }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+            .btn-danger:hover {
+                background-color: #c82333;
+                border-color: #bd2130;
+            }
+
+        /* Responsive adjustments */
+        @@media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            dl.row dt, dl.row dd {
+                padding-right: 0.75rem;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container text-end">
+
+        <h2><i class="fas fa-microscope"></i> تفاصيل الفحص الطبي</h2>
+
+        <div class="card">
+            <h4>بيانات الفحص</h4>
+            <dl class="row">
+                <dt class="col-sm-4">رقم الفحص:</dt>
+                <dd class="col-sm-8">@Model.MedicalTestId</dd>
+
+                <dt class="col-sm-4">رقم الملف الصحي:</dt>
+                <dd class="col-sm-8">@Model.HealthProfileId</dd>
+
+                <dt class="col-sm-4">نوع الفحص:</dt>
+                <dd class="col-sm-8">@Model.ExaminationType</dd>
+
+                <dt class="col-sm-4">النتيجة:</dt>
+                <dd class="col-sm-8">@Model.Result</dd>
+
+                <dt class="col-sm-4">الوحدة:</dt>
+                <dd class="col-sm-8">@Model.MeasruingUnit</dd> 
+
+                <dt class="col-sm-4">التاريخ:</dt>
+                <dd class="col-sm-8">@Model.Date.ToString("yyyy-MM-dd")</dd>
+            </dl>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3">
+            <a href="/MedicalTests/Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-right me-2"></i> العودة إلى القائمة
+            </a>
+            <a href="/MedicalTests/Delete/@Model.MedicalTestId" class="btn btn-danger"
+               onclick="return confirm('هل أنت متأكد أنك تريد حذف هذا الفحص؟');">
+                <i class="fas fa-trash-alt me-2"></i> حذف الفحص
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

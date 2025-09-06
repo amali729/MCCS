@@ -1,0 +1,70 @@
+﻿@model MCCS1.Areas.AdminDashboard.ViewModel.DoctorProfileViewModel
+
+@{
+    ViewData["Title"] = "الحساب الشخصي";
+}
+
+<h2>الحساب الشخصي للطبيب</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<form asp-action="PersonalAccount" method="post">
+    <input type="hidden" asp-for="DoctorId" />
+    <input type="hidden" asp-for="UsersId" />
+
+    <div class="form-group">
+        <label asp-for="Fname"></label>
+        <input asp-for="Fname" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Mname"></label>
+        <input asp-for="Mname" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Lname"></label>
+        <input asp-for="Lname" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Sex"></label>
+        <select asp-for="Sex" class="form-control">
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label asp-for="DateOfBirth"></label>
+        <input asp-for="DateOfBirth" type="date" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Age"></label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Phone"></label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Street"></label>
+        <input asp-for="Street" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="City"></label>
+        <input asp-for="City" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Country"></label>
+        <input asp-for="Country" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="TypeOfDoctorId">تخصص الطبيب</label>
+        <select asp-for="TypeOfDoctorId" asp-items="@(new SelectList(ViewBag.TypeOfDoctors, "TypeOfDoctorId", "TypeOfDoctor1"))" class="form-control"></select>
+    </div>
+    <button type="submit" class="btn btn-primary">تحديث</button>
+</form>

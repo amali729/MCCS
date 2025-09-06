@@ -1,0 +1,33 @@
+﻿@* @model List<MCCS1.ViewModels.UnreadMessageInfo> *@
+
+@* @foreach (var item in Model) *@
+@* { *@
+@*     <li class="d-inline-block me-2"> *@
+@*         <a href="@Url.Action("Chat", "Message", new { receiverId = item.SenderId })" class="position-relative d-inline-block"> *@
+@*             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"> *@
+@*                 @item.Count *@
+@*             </span> *@
+@*             <i class="lni lni-comments"></i> *@
+@*         </a> *@
+@*     </li> *@
+@* } *@
+
+@* @if (!Model.Any()) *@
+@* { *@
+@*     <li class="d-inline-block"> *@
+@*         <a href="@Url.Action("DoctorsList", "Message")" class="d-inline-block"> *@
+@*             <i class="lni lni-comments" ></i> *@
+@*         </a> *@
+@*     </li> *@
+@* } *@
+@model int
+
+<a href="@Url.Action("Unread", "Message")" class="position-relative d-inline-block">
+    @if (Model > 0)
+    {
+        <span class="position-absolute top-0 start-100 badge rounded-pill bg-danger">
+            @Model
+        </span>
+    }
+    <i class="lni lni-comments"></i>
+</a>

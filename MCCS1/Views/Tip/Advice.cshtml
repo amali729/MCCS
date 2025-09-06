@@ -1,0 +1,283 @@
+﻿@model IEnumerable<MCCS1.Models.Advice>
+
+@{
+    // جلب نوع الدكتور من السيشن
+    var userType = Context.Session.GetString("UserType");
+    var doctorType = "";
+
+    // جلب نوع الدكتور من السيشن لو كان موجود (مثلاً نوع الدكتور النسائي أو تطعيم)
+    if (userType == "Doctor")
+    {
+        // يمكن تخزين نوع الدكتور في السيشن بشكل منفصل مثلا DoctorType
+        doctorType = Context.Session.GetString("DoctorType"); // افترضنا تخزينه من قبل بعد تسجيل الدخول
+    }
+
+    if (doctorType == "د. نساء وولادة")
+    {
+        Layout = "/Views/Shared/DoctorLayout.cshtml";
+        ViewData["Title"] = "قائمة النصائح";
+    }
+    else if (doctorType == "د. تطعيم الأطفال")
+    {
+        Layout = "/Views/Shared/DoctorVaccLayout.cshtml";
+        ViewData["Title"] = "قائمة النصائح";
+    }
+    else
+    {
+        Layout = "/Views/Shared/_Layout.cshtml"; // تخطيط افتراضي أو أي شيء آخر
+        ViewData["Title"] = "قائمة النصائح";
+    }
+}
+
+
+
+
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+        background-color: #ffffff;
+        color: #000000;
+        margin: 20px;
+        direction: rtl;
+        text-align: right;
+    }
+
+    .card-container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        color: #0f2c54;
+        border-bottom: 2px solid #3d8fb1;
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        background-color: #f1faff;
+        border: 1px solid #3d8fb1;
+        padding: 8px 12px;
+    }
+
+    /* .gradient-btn {
+        background: linear-gradient(to right, #3d8fb1, #0f2c54);
+        border: none;
+        border-radius: 12px;
+        padding: 8px 20px;
+        color: white;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    } */
+
+        /* .gradient-btn:hover {
+            background: linear-gradient(to right, #2e6c8c, #0c1e3d);
+        } */
+
+    .btn-secondary {
+        border-radius: 12px;
+    }
+
+    table.table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+        color: #000000;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .table th, .table td {
+        border: 1px solid #cccccc;
+        padding: 12px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .table th {
+        background-color: #0f2c54;
+        color: white;
+        font-size: 1.05rem;
+    }
+
+    .table td {
+        background-color: #ffffff;
+        font-size: 1rem;
+    }
+
+    .table tbody tr:nth-child(even) td {
+        background-color: #f9f9f9;
+    }
+
+    .btn-warning, .btn-danger {
+        border: none;
+        padding: 6px 14px;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    .btn-warning {
+        background: linear-gradient(to right, #3d8fb1, #0f2c54);
+        color: white;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    /* .btn-warning:hover {
+        background: linear-gradient(to right, #2e6c8c, #0c1e3d);
+    } */
+
+    .main-search-row {
+        margin-bottom: 25px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn-success {
+        border-radius: 10px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="card-container">
+    <h2>قائمة النصائح</h2>
+  
+
+
+    <!-- نموذج البحث -->
+    <form method="get" class="row mb-4 justify-content-start">
+        <div class="col-auto">
+            <input type="text" name="titleSearch" class="form-control" placeholder="بحث بعنوان النصيحة"
+                   value="@ViewBag.TitleSearch"
+                   style="max-width: 200px; font-size: 0.9rem; padding: 10px 25px;" />
+        </div>
+        <div class="col-auto">
+            @Html.DropDownList("categorySearch", new List<SelectListItem>
+            {
+                new SelectListItem { Text = "-- اختر الفئة --", Value = "" },
+                        new SelectListItem { Text = "عامة", Value = "1" },
+                        new SelectListItem { Text = "الأم", Value = "2" },
+                        new SelectListItem { Text = "الطفل", Value = "3" },
+                        new SelectListItem { Text = "الحامل", Value = "4" }
+                        }, ViewBag.CategorySearch?.ToString(), new { @class = "form-control", style = "max-width: 160px; font-size: 0.9rem; padding: 10px 25px;" })
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn gradient-btn text-white fw-bold" style="padding: 10px 20px; font-size: 1rem;">
+                بحث
+            </button>
+            <a asp-action="Advice" class="btn btn-secondary">مسح البحث</a>
+        </div>
+    </form>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <!-- زر إنشاء نصيحة في اليمين -->
+        <div>
+            <a asp-action="Create"
+               class="btn gradient-btn text-white fw-bold"
+               style="padding: 10px 20px; font-size: 1rem;">
+                إنشاء نصيحة جديدة
+            </a>
+        </div>
+
+        <!-- زر الرجوع في اليسار -->
+    @*     <div style="direction: ltr;">
+            <a asp-controller="Doctor" asp-action="ControlPannel"
+               class="btn gradient-btn text-white fw-bold"
+               style="padding: 10px 20px; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px;">
+                <span style="font-size: 1.2rem;">&#x21A9;</span>
+                <span>رجوع</span>
+            </a>
+        </div>
+    </div> *@
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>العنوان</th>
+                <th>المحتوى</th>
+                <th>التاريخ</th>
+                <th>الصورة</th>
+                <th>الفئة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var advice in Model)
+            {
+                <tr>
+                    <td>@advice.Title</td>
+                    <td>@advice.Content</td>
+                    <td>@advice.Date.ToShortDateString()</td>
+                    <td>@advice.Images</td>
+                    <td>
+                        @(advice.Category == 1 ? "عامة" :
+                                            advice.Category == 2 ? "الأم" :
+                                            advice.Category == 3 ? "الطفل" :
+                                            advice.Category == 4 ? "الحامل" : "غير معروف")
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@advice.AdvicesId" class="btn btn-warning btn-sm">تعديل</a>
+                    <a asp-action="Delete" asp-route-id="@advice.AdvicesId" class="btn btn-danger btn-sm">حذف</a>
+                </td>
+            </tr>
+                        }
+        </tbody>
+    </table>
+    <div class="pagination-controls mt-3 d-flex justify-content-center gap-2">
+        <button id="prevBtn" class="btn btn-secondary">السابق</button>
+        <span id="pageInfo" style="align-self: center; font-weight: bold;"></span>
+        <button id="nextBtn" class="btn btn-secondary">التالي</button>
+    </div>
+
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const rows = document.querySelectorAll("table tbody tr");
+        const pageSize = 4;
+        let currentPage = 1;
+        const totalPages = Math.ceil(rows.length / pageSize);
+
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const pageInfo = document.getElementById("pageInfo");
+
+        function showPage(page) {
+            currentPage = page;
+
+            let start = (page - 1) * pageSize;
+            let end = start + pageSize;
+
+            rows.forEach((row, index) => {
+                row.style.display = (index >= start && index < end) ? "" : "none";
+            });
+
+            pageInfo.textContent = `صفحة ${currentPage} من ${totalPages}`;
+
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+        }
+
+        prevBtn.addEventListener("click", () => {
+            if (currentPage > 1) {
+                showPage(currentPage - 1);
+            }
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentPage < totalPages) {
+                showPage(currentPage + 1);
+            }
+        });
+
+        // عرض الصفحة الأولى عند التحميل
+        showPage(1);
+    });
+</script>

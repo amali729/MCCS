@@ -1,0 +1,200 @@
+﻿@* @model MCCS1.ViewModels.DoseStatsViewModel *@
+@* @{ *@
+@*     ViewData["Title"] = "إحصائيات الجرعات"; *@
+@*     Layout = "/Views/Shared/AdminLayout.cshtml"; *@
+@* } *@
+
+@* <style> *@
+@*     /* يمكنك الحفاظ على نفس الأنماط أو تعديلها حسب الحاجة */ *@
+@*     .stats-card { *@
+@*         background-color: #f8f9fa; *@
+@*         border: 1px solid #e0e0e0; *@
+@*         border-radius: 10px; *@
+@*         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); *@
+@*         transition: transform 0.2s ease-in-out; *@
+@*     } *@
+
+@*         .stats-card:hover { *@
+@*             transform: translateY(-5px); *@
+@*         } *@
+
+@*         .stats-card .card-title { *@
+@*             color: #0f2c54; *@
+@*             font-weight: bold; *@
+@*             font-size: 1.25rem; *@
+@*         } *@
+
+@*         .stats-card .card-text { *@
+@*             color: #0f2c54; *@
+@*             font-size: 2.5rem; *@
+@*             font-weight: bold; *@
+@*         } *@
+
+@*     .btn-primary-custom { *@
+@*         background-color: #0f2c54; *@
+@*         border-color: #0f2c54; *@
+@*         color: #fff; *@
+@*     } *@
+
+@*         .btn-primary-custom:hover { *@
+@*             background-color: #0a1f3c; *@
+@*             border-color: #0a1f3c; *@
+@*         } *@
+
+@*     .btn-success-custom { *@
+@*         background-color: #28a745; *@
+@*         border-color: #28a745; *@
+@*         color: #fff; *@
+@*     } *@
+
+@*         .btn-success-custom:hover { *@
+@*             background-color: #218838; *@
+@*             border-color: #218838; *@
+@*         } *@
+
+@*     .alert-info-custom { *@
+@*         background-color: #e2f3f9; *@
+@*         border-color: #bce8f1; *@
+@*         color: #31708f; *@
+@*         text-align: right; *@
+@*     } *@
+@* </style> *@
+
+@* <div class="container-fluid py-4"> *@
+@*     <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;"> *@
+@*         <i class="fas fa-chart-bar ms-2"></i> إحصائيات الجرعات *@
+@*     </h2> *@
+
+@*     <div class="form-filter-section mb-4"> *@
+@*         <h5 class="text-end mb-3" style="color:#0f2c54;">تصفية الإحصائيات حسب الفترة</h5> *@
+@*         <form asp-action="DoseStats" method="get" class="row g-3"> *@
+@*             <div class="col-md-4"> *@
+@*                 <label for="startDate" class="form-label">من تاريخ</label> *@
+@*                 <input type="date" class="form-control" id="startDate" name="startDate" *@
+@*                        value="@Model?.StartDate?.ToString("yyyy-MM-dd")" /> *@
+@*             </div> *@
+@*             <div class="col-md-4"> *@
+@*                 <label for="endDate" class="form-label">إلى تاريخ</label> *@
+@*                 <input type="date" class="form-control" id="endDate" name="endDate" *@
+@*                        value="@Model?.EndDate?.ToString("yyyy-MM-dd")" /> *@
+@*             </div> *@
+@*             <div class="col-md-4 d-flex align-items-end justify-content-end"> *@
+@*                 <button type="submit" class="btn btn-primary-custom w-100 rounded-pill"> *@
+@*                     <i class="fas fa-filter ms-2"></i> تصفية *@
+@*                 </button> *@
+@*             </div> *@
+@*         </form> *@
+@*     </div> *@
+
+@*     <h3 class="mb-3 text-end" style="color:#0f2c54;">إحصائيات الجرعات من نظام (Dose1s)</h3> *@
+@*     <div class="row text-center mb-4 g-4"> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card stats-card"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title">جرعات اليوم</h5> *@
+@*                     <p class="card-text">@Model.TodayCount</p> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card stats-card"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title">جرعات هذا الشهر</h5> *@
+@*                     <p class="card-text">@Model.ThisMonthCount</p> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card stats-card"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title">جرعات هذه السنة</h5> *@
+@*                     <p class="card-text">@Model.ThisYearCount</p> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     @if (Model.StartDate.HasValue && Model.EndDate.HasValue) *@
+@*     { *@
+@*         <div class="alert alert-info-custom mt-3" role="alert"> *@
+@*             عدد الجرعات من تاريخ <strong>@Model.StartDate.Value.ToString("yyyy-MM-dd")</strong> إلى تاريخ <strong>@Model.EndDate.Value.ToString("yyyy-MM-dd")</strong> (Dose1s) هو: *@
+@*             <span class="fw-bold fs-5 text-primary">@Model.FilteredCount</span> *@
+@*         </div> *@
+@*     } *@
+@*     else *@
+@*     { *@
+@*         <div class="alert alert-info-custom mt-3" role="alert"> *@
+@*             إجمالي عدد الجرعات هذه السنة (Dose1s) هو: *@
+@*             <span class="fw-bold fs-5 text-primary">@Model.FilteredCount</span> *@
+@*         </div> *@
+@*     } *@
+
+@*     <hr class="my-5" style="border-top: 3px solid #ccc;" /> *@
+
+@*     <h3 class="mb-3 text-end" style="color:#0f2c54;">إحصائيات الجرعات المسجلة من نظام (VaccinationCart1)</h3> *@
+@*     <div class="row text-center mb-4 g-4"> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card stats-card" style="background-color: #fef4f4; border-color: #ff9999;"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title" style="color:#dc3545;">جرعات اليوم (VC1)</h5> *@
+@*                     <p class="card-text" style="color:#dc3545;">@Model.VaccinationCartTodayCount</p> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card stats-card" style="background-color: #fef4f4; border-color: #ff9999;"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title" style="color:#dc3545;">جرعات هذا الشهر (VC1)</h5> *@
+@*                     <p class="card-text" style="color:#dc3545;">@Model.VaccinationCartThisMonthCount</p> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card stats-card" style="background-color: #fef4f4; border-color: #ff9999;"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title" style="color:#dc3545;">جرعات هذه السنة (VC1)</h5> *@
+@*                     <p class="card-text" style="color:#dc3545;">@Model.VaccinationCartThisYearCount</p> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+
+@*     @if (Model.StartDate.HasValue && Model.EndDate.HasValue) *@
+@*     { *@
+@*         <div class="alert mt-3" role="alert" style="background-color: #fce8e6; color: #dc3545; border-color: #dc3545; text-align: right;"> *@
+@*             عدد الجرعات المسجلة من تاريخ <strong>@Model.StartDate.Value.ToString("yyyy-MM-dd")</strong> إلى تاريخ <strong>@Model.EndDate.Value.ToString("yyyy-MM-dd")</strong> (VaccinationCart1) هو: *@
+@*             <span class="fw-bold fs-5 text-danger">@Model.VaccinationCartFilteredCount</span> *@
+@*         </div> *@
+@*     } *@
+@*     else *@
+@*     { *@
+@*         <div class="alert mt-3" role="alert" style="background-color: #fce8e6; color: #dc3545; border-color: #dc3545; text-align: right;"> *@
+@*             إجمالي عدد الجرعات المسجلة هذه السنة (VaccinationCart1) هو: *@
+@*             <span class="fw-bold fs-5 text-danger">@Model.VaccinationCartFilteredCount</span> *@
+@*         </div> *@
+@*     } *@
+
+
+@*     <div class="export-pdf-section mt-5"> *@
+@*         <h5 class="text-end mb-3" style="color:#0f2c54;">تصدير التقرير إلى PDF</h5> *@
+@*         <form asp-action="ExportPdf" method="post" class="row g-3 align-items-end"> *@
+@*             <div class="col-md-9"> *@
+@*                 <label for="reportName" class="form-label">اسم التقرير</label> *@
+@*                 <input type="text" class="form-control" id="reportName" name="reportName" *@
+@*                        placeholder="@Model.ReportTitle" *@
+@*                        value="@Model.ReportTitle" required /> *@
+@*             </div> *@
+@*             <div class="col-md-3"> *@
+@*                 <button type="submit" class="btn btn-success-custom w-100 rounded-pill"> *@
+@*                     <i class="fas fa-file-pdf ms-2"></i> تصدير إلى PDF *@
+@*                 </button> *@
+@*             </div> *@
+@*             <input type="hidden" name="startDate" value="@Model?.StartDate?.ToString("yyyy-MM-dd")" /> *@
+@*             <input type="hidden" name="endDate" value="@Model?.EndDate?.ToString("yyyy-MM-dd")" /> *@
+@*         </form> *@
+@*     </div> *@
+@* </div> *@
+
+@* <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> *@
+@* <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script> *@
+@* <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script> *@

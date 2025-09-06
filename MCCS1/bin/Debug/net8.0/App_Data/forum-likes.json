@@ -1,0 +1,23 @@
+[
+  {
+    "ForumLikeId": 1,
+    "ForumPostId": 1,
+    "MotherId": 36,
+    "ForumPost": null,
+    "Mother": null
+  },
+  {
+    "ForumLikeId": 2,
+    "ForumPostId": 1,
+    "MotherId": 1038,
+    "ForumPost": null,
+    "Mother": null
+  },
+  {
+    "ForumLikeId": 3,
+    "ForumPostId": 2,
+    "MotherId": 36,
+    "ForumPost": null,
+    "Mother": null
+  }
+]

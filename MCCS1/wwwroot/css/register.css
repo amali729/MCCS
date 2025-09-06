@@ -1,0 +1,318 @@
+﻿
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #7EB6FF;
+    background-image: url('/images/bg-blur.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    padding: 40px;
+    width: 400px;
+    color: white;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+    .login-container h2 {
+        margin-bottom: 20px;
+        font-weight: 600;
+        color: #fff;
+        font-size: 24px;
+    }
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+    .form-group input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+        box-sizing: border-box;
+        font-size: 16px;
+        background-color: #f8f8f8;
+        color: #333;
+        transition: all 0.3s ease;
+    }
+
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border: 1px solid #7EB6FF;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(126, 182, 255, 0.5);
+        }
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #7EB6FF;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+    .login-btn:hover {
+        background-color: #4a90e2;
+        transform: translateY(-3px);
+    }
+
+.social-login {
+    margin-top: 20px;
+}
+
+    .social-login button {
+        margin: 0 8px;
+        border: none;
+        padding: 12px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #fff;
+        color: #333;
+        font-size: 14px;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+        .social-login button:hover {
+            background-color: #f4f4f4;
+            transform: translateY(-3px);
+        }
+
+.footer-text {
+    margin-top: 20px;
+    color: #e0e0e0;
+    font-size: 14px;
+}
+
+    .footer-text a {
+        color: #fff;
+        text-decoration: underline;
+        transition: color 0.3s ease;
+    }
+
+        .footer-text a:hover {
+            color: #7EB6FF;
+        }
+
+/* تحسين مظهر select */
+.select-style {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #f8f8f8;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+    background-image: url('/images/arrow-down.svg');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 15px;
+    transition: all 0.3s ease;
+}
+
+    .select-style:focus {
+        outline: none;
+        border: 1px solid #7EB6FF;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(126, 182, 255, 0.5);
+    }
+
+
+/* زر "رجوع" */
+.btn-secondary {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #f0f0f0;
+    color: #333;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .btn-secondary:hover {
+        background-color: #e0e0e0;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-secondary:active {
+        background-color: #d0d0d0;
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+/* زر "تسجيل" */
+.btn-success {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #7EB6FF;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .btn-success:hover {
+        background-color: #4a90e2;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-success:active {
+        background-color: #357ab8;
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+
+/* زر "التالي" */
+.btn-next {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #f0f0f0;
+    color: #333;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .btn-next:hover {
+        background-color: #e0e0e0;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-next:active {
+        background-color: #d0d0d0;
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+/*.privacy-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    width: 80%;
+    max-width: 600px;
+    color: #333;
+    display: none;
+    font-family: 'Arial', sans-serif;
+}
+
+.privacy-modal h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.privacy-check {
+    max-height: 250px;*/ /* الحد الأقصى للارتفاع ليظهر السكرول */
+    /*overflow-y: auto;*/ /* تمكين السكرول */
+    /*margin-bottom: 20px;*/ /* الفاصل بين التعليمات وزر الموافقة */
+    /*padding-right: 10px;
+}
+
+.privacy-check label {
+    display: block;
+    margin-bottom: 15px;*/ /* إضافة مسافة بين التعليمات */
+    /*font-size: 14px;
+    color: #555;
+}
+
+.privacy-check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #7EB6FF;
+    cursor: pointer;
+    margin-right: 10px;*/ /* مسافة بين المربع والعنصر */
+/*}
+
+.privacy-check a {
+    color: #4A90E2;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.privacy-check a:hover {
+    color: #1D6F99;
+}
+
+.privacy-modal button {
+    display: block;
+    width: 100%;
+    padding: 15px 0;
+    background-color: #7EB6FF;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+}
+
+.privacy-modal button:hover {
+    background-color: #4a90e2;
+}
+
+.privacy-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    display: none;
+}*/
+
+
+.is-invalid {
+    border: 1px solid red;
+    background-color: #ffe6e6;
+}

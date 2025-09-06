@@ -1,0 +1,230 @@
+﻿@model MCCS1.ViewModels.PrenatalVisitInputViewModel
+@{
+    ViewData["Title"] = "تعديل زيارة متابعة حمل";
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+        color: black;
+        direction: rtl;
+        background-color: #f0f8ff;
+    }
+
+    h2 {
+        color: #0f2c54;
+        border-bottom: 2px solid #3d8fb1;
+        padding-bottom: 10px;
+        margin-bottom: 30px;
+    }
+
+    .form-container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        margin-bottom: 30px;
+        color: black;
+        max-width: 700px;  /* نفس العرض في Create */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    label, .form-check-label {
+        color: #000000;
+        font-weight: bold;
+    }
+
+    .form-control {
+        background-color: #ffffff;
+        border: 1px solid #3d8fb1;
+        border-radius: 10px;
+        direction: rtl;
+        text-align: right;
+        color: black;
+    }
+
+    .form-check-group, .form-check {
+        background-color: #ffffff;
+        border: 1px solid #3d8fb1;
+        padding: 15px;
+        border-radius: 10px;
+        color: black;
+    }
+
+    .form-check-input {
+        accent-color: #0f2c54;
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(to right, #3d8fb1, #0f2c54);
+        border: none;
+        color: white;
+        font-weight: bold;
+        border-radius: 12px;
+        padding: 10px 25px;
+        transition: background 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+        background: linear-gradient(to right, #2e6c8c, #0c1e3d);
+    }
+
+    .btn-cancel {
+        background-color: #d9534f;
+        border: none;
+        color: white;
+        font-weight: bold;
+        border-radius: 12px;
+        padding: 10px 25px;
+    }
+
+    .alert {
+        border-radius: 10px;
+        direction: rtl;
+    }
+
+    .row > .col-md-6 {
+        margin-bottom: 20px;
+    }
+
+    .d-flex.justify-content-between {
+        margin-top: 30px;
+    }
+</style>
+
+<div class="container mt-5 form-container">
+
+    <h2>تعديل زيارة متابعة حمل</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success text-end">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger text-end">@ViewBag.ErrorMessage</div>
+    }
+
+    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Values.SelectMany(v => v.Errors).Any())
+    {
+        <div class="alert alert-danger alert-dismissible fade show text-end">
+            <strong>تنبيه:</strong> الرجاء التأكد من تعبئة الحقول بشكل صحيح.
+            <button type="button" class="btn-close float-start" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="PrenatalVisitsId" />
+        <input type="hidden" asp-for="PrenatalId" />
+        <input type="hidden" asp-for="MotherId" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <label asp-for="CurrentDates">تاريخ الزيارة الحالية</label>
+                <input asp-for="CurrentDates" class="form-control" type="date" />
+                <span asp-validation-for="CurrentDates" class="text-danger"></span>
+            </div>
+
+            @* <div class="col-md-6">
+                <label>عدد الزيارات السابقة</label>
+                <input class="form-control" value="@Model.PreviousVisits" readonly disabled />
+            </div> *@
+            <div class="col-md-6">
+                <label asp-for="Muac">قياس MUAC</label>
+                <input asp-for="Muac" class="form-control" />
+                <span asp-validation-for="Muac" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+           
+
+            <div class="col-md-6">
+                <label asp-for="Hemoglobin">الهيموغلوبين</label>
+                <input asp-for="Hemoglobin" class="form-control" />
+                <span asp-validation-for="Hemoglobin" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Tetanus">تطعيم التيتانوس</label>
+                <input asp-for="Tetanus" class="form-control" />
+                <span asp-validation-for="Tetanus" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+         
+
+            <div class="col-md-6">
+                <label asp-for="PregnancyDurationWeeks">مدة الحمل (بالأسابيع)</label>
+                <input asp-for="PregnancyDurationWeeks" class="form-control" />
+                <span asp-validation-for="PregnancyDurationWeeks" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="HighBloodPressure">ضغط دم مرتفع</label>
+                <select asp-for="HighBloodPressure" class="form-control">
+                    <option value="">-- اختر --</option>
+                    <option value="true">نعم</option>
+                    <option value="false">لا</option>
+                </select>
+                <span asp-validation-for="HighBloodPressure" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+      
+        </div>
+
+        @* @if (Model.AvailableComplications != null && Model.AvailableComplications.Any())
+        {
+            <div class="form-group mb-4">
+                <label>المضاعفات (اختياري)</label>
+                <div class="form-check-group">
+                    @foreach (var comp in Model.AvailableComplications)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox"
+                                   class="form-check-input"
+                                   name="Complications"
+                                   value="@comp.ComplicationsId"
+                                   id="comp_@comp.ComplicationsId"
+                                   @(Model.Complications.Contains(comp.ComplicationsId) ? "checked" : "") />
+                            <label class="form-check-label" for="comp_@comp.ComplicationsId">@comp.Reason</label>
+                        </div>
+                    }
+                </div>
+            </div>
+        } *@
+
+        <div class="form-group">
+            <label asp-for="extraNotes" class="form-label">ملاحظات</label>
+            <textarea asp-for="extraNotes" class="form-control custom-input" rows="3"></textarea>
+        </div>
+
+
+        @* <div class="d-flex justify-content-end gap-2 mt-4" dir="rtl">
+            <a asp-action="Index" asp-route-motherId="@Model.MotherId" asp-route-prenatalId="@Model.PrenatalId" class="btn btn-cancel">إلغاء</a>
+            <button type="submit" class="btn btn-gradient">حفظ</button>
+        </div> *@
+
+        <div class="d-flex gap-2 mt-4 me-auto">
+            <button type="submit" class="btn btn-gradient">حفظ</button>
+
+            <a asp-action="Index" asp-route-motherId="@Model.MotherId" asp-route-prenatalId="@Model.PrenatalId" class="btn btn-cancel">إلغاء</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

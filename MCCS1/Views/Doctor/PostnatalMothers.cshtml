@@ -1,0 +1,233 @@
+﻿@model List<MCCS1.ViewModels.PostnatalMotherCardViewModel>
+
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+    ViewData["Title"] = "الأمهات بعد الولادة";
+    var searchQuery = ViewBag.SearchQuery as string ?? "";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="container py-4" dir="rtl">
+    <h2 class="text-end fw-bold mb-4" style="color:#0f2c54;">الأمهات بعد الولادة</h2>
+
+    <!-- الحاوية الجديدة بدون flex-column وبدون align-items-end -->
+    <!--<div class="mb-4 d-flex justify-content-end align-items-center gap-3 flex-wrap">
+        <a asp-action="MothersWithoutBirths" class="btn-primary-custom">إضافة أول ولادة</a>
+
+        <form method="get" asp-action="PostnatalMothers" class="d-flex gap-2" style="direction: rtl;">
+            <input type="text" name="search" value="@searchQuery" placeholder="ابحث بالاسم أو الرقم" class="search-input" />
+            <button type="submit" class="search-button">بحث</button>
+        </form>
+    </div>-->
+    <div style="width: 100%; display: flex; flex-direction: column;" dir="rtl">
+        <form method="get" asp-action="PostnatalMothers" class="search-form d-flex gap-2" style="justify-content: flex-start;">
+            <input type="text" name="search" value="@searchQuery" placeholder="ابحث بالاسم ..." style="text-align:right; direction: rtl;" />
+            <button type="submit">بحث</button>
+            <div style="direction: ltr;">
+                <a asp-controller="Doctor" asp-action="DoctorCards"
+                   class="btn gradient-btn text-white fw-bold"
+                   style="padding: 8px 20px; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px;margin-right:920px">
+                    <span style="font-size: 1.2rem;">&#x21A9;</span>
+                    <span>رجوع</span>
+                </a>
+            </div>
+        </form>
+
+        <a asp-controller="Doctor" asp-action="MothersWithoutBirths"
+           class="btn-add-mother mt-3" style="align-self: flex-start;margin-top 30px">
+            إضافة أول ولادة
+        </a>
+    </div>
+    <br />
+    <br />
+
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted text-center">لم يتم العثور على أمهات.</p>
+    }
+    else
+    {
+        <div class="mother-cards-container">
+            @foreach (var mother in Model)
+            {
+                <div class="mother-card">
+                    <div class="mother-card-header">
+                        <img src="~/images/default-user.jpg" alt="صورة الأم" class="mother-image" />
+                        <div class="mother-info text-end">
+                            <h2>@mother.MotherFName @mother.MotherMName @mother.MotherLName</h2>
+                            <p><strong>عدد الولادات:</strong> @mother.NumberOfBirths</p>
+                        </div>
+                    </div>
+
+                    <div class="mother-card-footer text-end">
+                        <a asp-action="ViewBirths" asp-route-motherId="@mother.MotherId" class="btn-details">
+                            عرض التفاصيل
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .search-form input[type="text"] {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #3d8fb1;
+        background-color: #f1faff;
+        width: 280px;
+        text-align: right; /* ✅ يجعل النص داخل الحقل يبدأ من اليمين */
+        direction: rtl; /* ✅ اتجاه الإدخال من اليمين */
+    }
+
+
+    .search-form button {
+        padding: 10px 20px;
+        border: none;
+        background-color: #0f2c54;
+        color: white;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+        .search-form button:hover {
+            background-color: #0c1e3d;
+        }
+
+    .btn-add-mother {
+        padding: 10px 20px;
+        background-color: #0f2c54;
+        color: white;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+        /* زر يبدأ من بداية اليمين (لأن dir=rtl) */
+        text-align: center;
+        min-width: 120px;
+    }
+
+    .btn-primary-custom {
+        background-color: #0f2c54;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+        .btn-primary-custom:hover {
+            background-color: #0c1e3d;
+            color: white;
+        }
+
+    .search-input {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #3d8fb1;
+        background-color: #f1faff;
+        width: 280px;
+        text-align: right;
+        direction: rtl;
+    }
+
+    .search-button {
+        padding: 10px 20px;
+        border: none;
+        background-color: #0f2c54;
+        color: white;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+        cursor: pointer;
+    }
+
+        .search-button:hover {
+            background-color: #0c1e3d;
+        }
+
+    .mother-cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 25px;
+    }
+
+    .mother-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .mother-card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 15px;
+    }
+
+    .mother-image {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #fff;
+    }
+
+    .mother-info h2 {
+        font-size: 1.4rem;
+        margin: 0;
+    }
+
+    .mother-info p {
+        margin: 2px 0;
+        font-size: 1rem;
+        color: #dcefff;
+    }
+
+    .mother-card-footer {
+        text-align: right;
+    }
+
+    .btn-details {
+        background-color: #ffffff;
+        color: #0f2c54;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+        .btn-details:hover {
+            background-color: #d3e7f1;
+            color: #0c1e3d;
+        }
+
+    .gradient-btn {
+        background: linear-gradient(to right, #3d8fb1, #0f2c54);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        color: white;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+</style>

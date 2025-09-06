@@ -1,0 +1,231 @@
+﻿@model List<MCCS1.ViewModels.PrenatalPregnancyListItem>
+
+@{
+    ViewData["Title"] = "سجل الحمل";
+    Layout = null;
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet" />
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: 'Tajawal', sans-serif;
+        background-color: #f4fafd;
+        color: #333;
+        direction: rtl;
+        text-align: right;
+    }
+
+    main {
+        flex: 1;
+        width: 100%;
+        padding: 40px 60px;
+        box-sizing: border-box;
+    }
+
+    .main-header {
+        background: #3d8fb1;
+        color: #fff;
+        padding: 50px 20px;
+        text-align: center;
+        border-radius: 0 0 25px 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .main-header p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+    .action-buttons {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .back-btn, .add-btn {
+        background-color: #1f4962;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: background-color 0.3s ease;
+    }
+
+        .back-btn:hover, .add-btn:hover {
+            background-color: #3d8fb1;
+        }
+
+    h2 {
+        color: #1a3c72;
+        margin-bottom: 30px;
+        font-size: 2rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    thead {
+        background-color: #3d8fb1;
+        color: white;
+    }
+
+        thead th {
+            padding: 16px;
+            font-size: 1.2rem;
+        }
+
+    tbody td {
+        padding: 14px;
+        text-align: center;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #f1f8fc;
+    }
+
+    tbody tr:hover {
+        background-color: #e0f0f8;
+    }
+
+    .details-link {
+        background-color: #3d8fb1;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+
+        .details-link:hover {
+            background-color: #2a6e89;
+        }
+
+    footer {
+        background-color: #3d8fb1;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9rem;
+    }
+
+    .page-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh; /* تجعل الصفحة تأخذ كل ارتفاع الشاشة */
+    }
+
+</style>
+
+<div class="page-container">
+    <section class="main-header">
+        <h1>سجل الحمل</h1>
+        <p>تابعي كل مراحل حملك بسهولة واطلعي على تفاصيل كل سجل.</p>
+        <div class="action-buttons">
+            <a asp-controller="Users1" asp-action="DetailsWithMother" asp-route-id="@ViewBag.MotherId" class="back-btn">العودة إلى السجلات الطبية</a>
+            @* <a asp-controller="HealthProfile" asp-action="CreatePregnancy" asp-route-motherId="@ViewBag.MotherId" class="add-btn">+ إضافة سجل حمل جديد</a> *@
+        </div>
+    </section>
+
+    <main>
+        @* <h2>يمكنك البحث عن سنة الحمل </h2> *@
+        @* <form asp-action="PregnancyHistory" method="get" class="mb-4" style="direction: rtl; font-family: 'Cairo', sans-serif;"> *@
+        @*     <div class="input-group" style="max-width: 350px;"> *@
+        @*         <input type="number" name="year" class="form-control" *@
+        @*                placeholder="أدخل السنة" *@
+        @*                style="border: 1px solid #444; border-radius: 10px; padding: 10px 15px; height: 45px;"> *@
+        @*         <button type="submit" class="btn" *@
+        @*                 style="background-color: #3d8fb1; color: white; border: none; border-radius: 10px; padding: 10px 20px; height: 45px;font-size:large;font-weight:bold;"> *@
+        @*             بحث *@
+        @*         </button> *@
+        @*     </div> *@
+        @* </form> *@
+
+
+        <h2>يمكنك البحث عن سنة الحمل</h2>
+
+        <form asp-action="PregnancyHistory" method="get" class="mb-4" style="direction: rtl;">
+            <div style="display: flex; gap: 10px; max-width: 400px; margin-bottom: 30px;">
+                <input type="number" name="year" class="form-control"
+                       placeholder="أدخل السنة"
+                       style="
+                   flex: 1;
+                   border: 2px solid #3d8fb1;
+                   border-radius: 12px;
+                   padding: 12px 16px;
+                   font-family: 'Tajawal', sans-serif;
+                   font-size: 1rem;
+               " />
+
+                <button type="submit"
+                        style="
+                    background-color: #3d8fb1;
+                    color: white;
+                    border: none;
+                    border-radius: 12px;
+                    padding: 12px 24px;
+                    font-family: 'Tajawal', sans-serif;
+                    font-size: 1rem;
+                    font-weight: bold;
+                    transition: background-color 0.3s ease;
+                ">
+                    <i class="fas fa-search"></i> 
+                </button>
+            </div>
+        </form>
+
+
+        <table>
+            <thead>
+                <tr>
+                    <th>نوع الحمل</th>
+                    <th>تاريخ الولادة المتوقع</th>
+                    <th>التفاصيل</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pregnancy in Model)
+                {
+                    <tr>
+                        <td>@pregnancy.TypeOfPregnancy</td>
+                        <td>@pregnancy.ExpectedDueDate</td>
+                        <td>
+                            <a href="@Url.Action("PrenatalSection", "HealthProfile", new { prenatalId = pregnancy.PregnancyId })" class="details-link">عرض</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        جميع الحقوق محفوظة © 2025 تطبيق رعاية الأمومة والطفولة
+    </footer>
+</div>
+
+
+

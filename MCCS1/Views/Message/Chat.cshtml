@@ -1,0 +1,855 @@
+﻿
+
+@{
+    int receiverId = (int)ViewBag.ReceiverId;
+    Layout = null;
+}
+
+@{
+    var currentUserId = Context.Session.GetInt32("UserId");
+    var currentUserType = Context.Session.GetString("UserType"); // "Mother" أو "Doctor"
+}
+@{
+    var userType = Context.Session.GetString("UserType");
+    var chatHeader = userType == "Doctor" ? "محادثتي مع المريضة" : "محادثتي مع الدكتور";
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>المحادثة مع الدكتور</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(to bottom right, #eaf6fb, #ffffff);
+            color: #333;
+        }
+
+        .chat-header {
+            background-color: #3d8fb1;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            min-height: 70px;
+            text-align: center;
+        }
+
+        .chat-input-container {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 25px;
+            padding: 10px 15px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.2); /* ظل متساوي من جميع الاتجاهات */
+            margin: 10px 0;
+            direction: ltr; /* بدل rtl */
+            position: relative;
+        }
+
+        .message-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin: 0 10px;
+            background: transparent;
+            text-align: left; /* غيرت لمحاذاة اليسار */
+        }
+
+        .icon-button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px;
+            color: #3d8fb1;
+            transition: transform 0.2s;
+        }
+
+            .icon-button:hover {
+                transform: scale(1.2);
+            }
+
+        .mic-send-button {
+            background-color: #3d8fb1;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+
+        .message-input {
+            text-align: right;
+        }
+
+            .message-input::placeholder {
+                text-align: right;
+            }
+
+        .input-icons {
+            display: flex;
+            gap: 5px;
+            order: 1; /* لتظهر بعد حقل الإدخال */
+            margin-left: 10px;
+        }
+
+        .chat-title {
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            flex: 1;
+            text-align: center;
+            padding-right: 40px; /* مساحة تعويضية لأيقونة الرجوع */
+        }
+
+
+        .back-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 25px;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: #3d8fb1;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: all 0.25s ease-in-out;
+        }
+
+            .back-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .back-icon:hover {
+                background-color: #d1eef8;
+                transform: scale(1.05) translateY(-50%);
+            }
+
+
+        .chat-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 5vh auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: clamp(12px, 2vw, 20px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1rem, 2.5vw, 20px);
+            overflow-y: auto;
+            max-height: calc(100vh - 200px); /* تأكد أن الارتفاع أقل من الشاشة بسبب الهيدر والفوتر */
+            scroll-behavior: smooth;
+        }
+
+      
+
+
+
+        .message {
+            position: relative;
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            font-size: 15px;
+            line-height: 1.6;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .me {
+            align-self: flex-end;
+            background-color: #3d8fb1;
+            color: white;
+            border-bottom-right-radius: 0;
+        }
+
+        .other {
+            align-self: flex-start;
+            background-color: #e6f7fa;
+            color: #333;
+            border-bottom-left-radius: 0;
+        }
+
+        .timestamp {
+            display: block;
+            margin-top: 6px;
+            font-size: 12px;
+            opacity: 0.7;
+            text-align: left;
+        }
+
+        .message-options {
+            cursor: pointer;
+            margin-right: 8px;
+            float: left;
+        }
+
+        .options-popup {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            padding: 6px 0;
+            z-index: 999;
+            bottom: 100%; /* هنا التغيير الرئيسي */
+            left: 0;
+            min-width: 160px;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            margin-bottom: 10px; /* مسافة بسيطة بين الزر والقائمة */
+        }
+
+
+            .options-popup button {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                width: 100%;
+                padding: 10px 16px;
+                border: none;
+                background: none;
+                font-size: 15px;
+                color: #333;
+                cursor: pointer;
+                transition: background-color 0.2s ease;
+            }
+
+                .options-popup button:hover {
+                    background-color: #f5f5f5;
+                }
+
+                .options-popup button i {
+                    margin-left: 8px;
+                    font-size: 17px;
+                }
+
+            .options-popup .delete-btn {
+                color: #e53935;
+                border-top: 1px solid #eee;
+            }
+
+
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        textarea {
+            resize: none;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            min-height: 90px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        button {
+            background-color: #3d8fb1;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: fit-content;
+            align-self: flex-end;
+        }
+
+            button:hover {
+                background-color: #2b6f91;
+            }
+
+   
+        .footer {
+            background-color: #3d8fb1;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 14px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+        }
+
+        .chat-container {
+            margin-top: 100px;
+            margin-bottom: 80px;
+        }
+
+
+        #sendAudioBtn,
+        #audioPreview {
+            align-self: flex-end;
+        }
+
+        .confirm-delete-box {
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            padding: 8px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .chat-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+            .chat-actions button {
+                padding: 10px 16px;
+                font-size: 14px;
+                border-radius: 20px;
+                background-color: #3d8fb1;
+                color: white;
+                border: none;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+            }
+
+                .chat-actions button:hover {
+                    background-color: #2b6f91;
+                }
+
+            .chat-actions audio {
+                margin-right: auto;
+                max-width: 100%;
+            }
+
+        .chat-input-container {
+            position: fixed;
+            bottom: 70px; /* اجعل المسافة فوق الفوتر الثابت */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            z-index: 1000;
+            background-color: white;
+            border-radius: 25px;
+            padding: 10px 15px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+            direction: ltr;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <div class="chat-header">
+            <div class="chat-title">@chatHeader</div>
+
+            @if (currentUserType == "Mother")
+            {
+                <a href="/Message/DoctorsList" class="back-icon" title="رجوع">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#3d8fb1" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 1-.5.5H3.707l4.147 4.146a.5.5 0 0 1-.708.708l-5-5a.5.5 0 0 1 0-.708l5-5a.5.5 0 0 1 .708.708L3.707 7.5H14.5A.5.5 0 0 1 15 8z" />
+                    </svg>
+                </a>
+            }
+            else if (currentUserType == "Doctor")
+            {
+                <a href="/Message/TreatedMothers" class="back-icon" title="رجوع">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#3d8fb1" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 1-.5.5H3.707l4.147 4.146a.5.5 0 0 1-.708.708l-5-5a.5.5 0 0 1 0-.708l5-5a.5.5 0 0 1 .708.708L3.707 7.5H14.5A.5.5 0 0 1 15 8z" />
+                    </svg>
+                </a>
+            }
+        </div>
+
+
+
+
+
+        <div class="chat-container chat-box" id="chatBox">
+
+            @foreach (var msg in Model)
+            {
+                var isMe = msg.SenderId == currentUserId;
+                string senderLabel = "";
+
+                if (isMe)
+                {
+                    senderLabel = "أنا";
+                }
+                else
+                {
+                    senderLabel = currentUserType == "Mother" ? "الدكتور" : "المريضة";
+                }
+
+                <div class="message @(isMe ? "me" : "other")" data-message-id="@msg.MessageId">
+                    <strong>@senderLabel:</strong>
+
+                    @if (!string.IsNullOrEmpty(msg.Content))
+                    {
+                        <div class="message-content">@msg.Content</div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(msg.AudioFilePath))
+                    {
+                        <audio controls>
+                            <source src="@msg.AudioFilePath" type="audio/webm">
+                            متصفحك لا يدعم تشغيل الصوت
+                        </audio>
+                    }
+                    @if (!string.IsNullOrEmpty(msg.ImagePath))
+                    {
+                        <div class="mt-2">
+                            <img src="@msg.ImagePath" alt="صورة مرسلة" class="img-fluid rounded" style="max-width: 250px; border: 1px solid #ccc; border-radius: 10px;" />
+                        </div>
+                    }
+
+
+                    <span class="timestamp">
+                        @msg.SentAt.ToString("yyyy/MM/dd HH:mm")
+
+                        @if (isMe)
+                        {
+                            if (msg.IsRead)
+                            {
+                                <span title="تمت القراءة" style="color: #aef1dc; margin-right: 8px;">✔✔</span>
+                            }
+                            else
+                            {
+                                <span title="لم تُقرأ بعد" style="color: #cfefff; margin-right: 8px;">✔</span>
+                            }
+
+                            <!-- زر الخيارات -->
+                            <span class="message-options" onclick="toggleOptions(this)">⋮</span>
+                            <div class="options-popup" style="display:none;">
+                                @if (!string.IsNullOrEmpty(@msg.AudioFilePath))
+                                {
+                                    <button class="delete-btn" onclick="showAudioDeleteConfirmation(this, @msg.MessageId)">
+                                        حذف <i class="fas fa-trash"></i>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button onclick="editMessage(@msg.MessageId, '@msg.Content')">
+                                        تعديل <i class="fas fa-pen"></i>
+                                    </button>
+                                    @* <button class="delete-btn" onclick="showDeleteConfirmation(this, @msg.MessageId)">
+                                        حذف <i class="fas fa-trash"></i>
+                                    </button> *@
+                                    <button class="delete-btn" onclick="confirmDeleteMedia(@msg.MessageId, this)">
+                                        حذف الوسائط <i class="fas fa-trash"></i>
+                                    </button>
+
+                                }
+                            </div>
+
+                        }
+                    </span>
+
+                    <!-- الريكورد المضاف -->
+                    <input type="hidden" name="record" value="@msg.MessageId" />
+                </div>
+            }
+
+            <div id="scrollTarget"></div>
+
+
+            <!-- نموذج إرسال نص -->
+            <form asp-action="SendMessage" method="post" style="margin-top: 20px;" id="textForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="receiverId" value="@receiverId" />
+
+                <div class="chat-input-container">
+                    <!-- زر الميكروفون / الإرسال (يتغير أيقونته) -->
+                    <button class="icon-button mic-send-button" id="micSendBtn" title="تسجيل صوتي" type="button">
+                        <img src="/images/mic_white.png" alt="ميكروفون" style="width: 20px; height: 20px;">
+                    </button>
+
+                    <!-- حقل الإدخال -->
+                    <input type="text" id="messageInput" name="content" class="message-input" placeholder="اكتب رسالة">
+
+                    <!-- الأيقونات الأخرى على اليمين -->
+                    <div class="input-icons">
+                        <button class="icon-button" title="إيموجي" type="button">😊</button>
+                        @* <button class="icon-button" title="إضافة" type="button">＋</button> *@
+                        <!-- داخل <form id="textForm"> -->
+                        <label class="icon-button" title="إرفاق صورة">
+                            ＋
+                            <input type="file" id="imageInput" name="imageFile" accept="image/*" style="display: none;" />
+                        </label>
+
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- التذييل -->
+        <div class="footer">
+            <p>جميع الحقوق محفوظة &copy; 2025 - نظام رعاية الأمومة والطفولة</p>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+    // عناصر الصفحة
+    const messageInput = document.getElementById("messageInput");
+    const imageInput = document.getElementById("imageInput");
+    const micSendBtn = document.getElementById("micSendBtn");
+    const iconImg = micSendBtn.querySelector('img');
+    const form = document.getElementById("textForm");
+
+    // الحالة
+    let imageSelected = false;
+    let isRecording = false;
+    let mediaRecorder;
+    let audioChunks = [];
+
+    // --- التعامل مع اختيار الصورة ---
+    imageInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            const fileName = this.files[0].name;
+            messageInput.value = fileName;
+            imageSelected = true;
+
+            iconImg.src = "/images/send_arrow.png";
+            micSendBtn.title = "إرسال صورة";
+        } else {
+            imageSelected = false;
+            messageInput.value = "";
+            iconImg.src = "/images/mic_white.png";
+            micSendBtn.title = "تسجيل صوتي";
+        }
+    });
+
+    // --- التحكم بتغيير أيقونة الإرسال بناءً على نص الحقل ---
+    messageInput.addEventListener("input", function () {
+        if (!imageSelected) { // فقط إذا ما اخترنا صورة
+            if (this.value.trim() !== "") {
+                iconImg.src = "/images/send_arrow.png";
+                micSendBtn.title = "إرسال نص";
+            } else {
+                iconImg.src = "/images/mic_white.png";
+                micSendBtn.title = "تسجيل صوتي";
+            }
+        }
+    });
+
+    // --- حدث الضغط على زر الميكروفون/إرسال ---
+    micSendBtn.addEventListener("click", function () {
+        if (imageSelected) {
+            // إرسال الصورة
+            form.action = "/Message/SendImage";
+            form.enctype = "multipart/form-data";
+            form.submit();
+        } else if (messageInput.value.trim() !== "") {
+            // إرسال نص
+            form.action = "/Message/SendMessage";
+            form.enctype = "application/x-www-form-urlencoded";
+            form.submit();
+        } else {
+            // تسجيل صوتي
+            if (!isRecording) {
+                startRecording();
+            } else {
+                stopRecording();
+            }
+        }
+    });
+
+    // --- تسجيل الصوت ---
+    async function startRecording() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.start();
+            audioChunks = [];
+            isRecording = true;
+
+            iconImg.src = "/images/stop_icon.png";
+            micSendBtn.title = "إيقاف التسجيل";
+
+            mediaRecorder.ondataavailable = event => {
+                audioChunks.push(event.data);
+            };
+
+            mediaRecorder.onstop = async () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                const file = new File([audioBlob], "voiceMessage.webm", { type: 'audio/webm' });
+
+                const formData = new FormData();
+                formData.append("audioFile", file);
+                formData.append("receiverId", "@receiverId"); // تأكد من تزويد القيمة في الـ Razor
+
+                try {
+                    const response = await fetch('/Message/SendAudio', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                        }
+                    });
+
+                    if (response.ok) {
+                        location.reload();
+                    } else {
+                        alert("فشل إرسال التسجيل الصوتي.");
+                    }
+                } catch (err) {
+                    alert("حدث خطأ أثناء إرسال التسجيل.");
+                    console.error(err);
+                }
+            };
+        } catch (err) {
+            alert("لم يتم السماح بالوصول إلى الميكروفون.");
+            console.error(err);
+        }
+    }
+
+    function stopRecording() {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+            mediaRecorder.stop();
+            isRecording = false;
+            iconImg.src = "/images/mic_white.png";
+            micSendBtn.title = "تسجيل صوتي";
+        }
+    }
+
+    // --- دوال تعديل وحذف الرسائل (تبقى كما هي) ---
+    function toggleOptions(element) {
+        var popup = element.nextElementSibling;
+        popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // تعديل وحذف الرسائل .. (نفس الكود اللي أعطيته لك)
+
+    // ... (هنا يمكنك إضافة دوال حذف الرسائل، تعديلها، حذف التسجيل الصوتي، كما في سكربتك الأصلي)
+
+    // --- النهاية ---
+  
+
+       function editMessage(id, oldContent) {
+        const messageDiv = document.querySelector(`[data-message-id="${id}"] .message-content`);
+        const originalText = messageDiv.textContent;
+
+        const newTextArea = document.createElement('textarea');
+        newTextArea.value = originalText;
+        newTextArea.style.width = "100%";
+
+        const saveBtn = document.createElement('button');
+        saveBtn.textContent = "حفظ التعديل";
+        saveBtn.style.marginTop = "10px";
+
+        messageDiv.innerHTML = '';
+        messageDiv.appendChild(newTextArea);
+        messageDiv.appendChild(saveBtn);
+
+        saveBtn.onclick = async function () {
+            const newContent = newTextArea.value.trim();
+            if (newContent !== "") {
+                try {
+                    const response = await fetch('/Message/EditLocalMessage', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                        },
+                        body: JSON.stringify({ id: id, newContent: newContent })
+                    });
+
+                    if (response.ok) {
+                        messageDiv.innerHTML = newContent;
+                        alert("تم تعديل الرسالة.");
+                    } else {
+                        alert("فشل التعديل.");
+                    }
+                } catch (err) {
+                    console.error("خطأ:", err);
+                    alert("حدث خطأ أثناء التعديل.");
+                }
+            }
+        };
+    }
+
+    function showDeleteConfirmation(button, messageId) {
+        document.querySelectorAll('.confirm-delete-box').forEach(el => el.remove());
+
+        const box = document.createElement('div');
+        box.className = 'confirm-delete-box';
+        box.style.position = 'absolute';
+        box.style.background = '#fff';
+        box.style.border = '1px solid #ccc';
+        box.style.padding = '8px';
+        box.style.borderRadius = '6px';
+        box.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+        box.style.zIndex = 1000;
+
+        box.innerHTML = `
+            <span>هل تريد حذف الرسالة؟</span>
+            <button style="margin-right:6px;" onclick="confirmDeleteMessage(${messageId}, this)">نعم</button>
+            <button onclick="this.parentElement.remove()">إلغاء</button>
+        `;
+
+        const rect = button.getBoundingClientRect();
+        box.style.top = (rect.top + window.scrollY) + "px";
+        box.style.left = (rect.left + window.scrollX + 40) + "px";
+
+        document.body.appendChild(box);
+    }
+        document.addEventListener('DOMContentLoaded', () => {
+        const messages = [];
+        document.querySelectorAll('.message').forEach(msgEl => {
+            const id = parseInt(msgEl.dataset.messageId);
+            const content = msgEl.querySelector('.message-content')?.textContent || '';
+            const hasAudio = msgEl.querySelector('audio') !== null;
+
+            messages.push({ id, content, hasAudio });
+        });
+        localStorage.setItem('chatMessages', JSON.stringify(messages));
+    });
+
+  
+        async function confirmDeleteMessage(id, button) {
+        const msgDiv = document.querySelector(`[data-message-id="${id}"]`);
+        if (msgDiv) msgDiv.remove();
+
+        let messages = JSON.parse(localStorage.getItem("chatMessages")) || [];
+        messages = messages.filter(m => m.id !== id);
+        localStorage.setItem("chatMessages", JSON.stringify(messages));
+
+        try {
+            const response = await fetch('/Message/DeleteLocalMessage', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                },
+                body: JSON.stringify({ id: id })
+            });
+
+            if (!response.ok) {
+                alert("فشل حذف الملف المحلي.");
+            } else {
+                alert("تم حذف الرسالة نهائيًا.");
+            }
+        } catch (err) {
+            console.error("خطأ أثناء الحذف:", err);
+            alert("فشل الحذف.");
+        }
+
+        document.querySelectorAll('.confirm-delete-box').forEach(el => el.remove());
+    }
+
+        function showAudioDeleteConfirmation(button, messageId) {
+        document.querySelectorAll('.confirm-delete-box').forEach(el => el.remove());
+
+        const box = document.createElement('div');
+        box.className = 'confirm-delete-box';
+
+        box.innerHTML = `
+            <span>هل تريد حذف التسجيل الصوتي؟</span> س
+            <button style="margin-right:6px;" onclick="showAudioDeleteConfirmation(${messageId}, this)">نعم</button>
+            <button onclick="this.parentElement.remove()">إلغاء</button>
+        `;
+
+        const rect = button.getBoundingClientRect();
+        box.style.top = (rect.top + window.scrollY) + "px";
+        box.style.left = (rect.left + window.scrollX + 40) + "px";
+
+        document.body.appendChild(box);
+    }
+   
+        function showAudioDeleteConfirmation(button, messageId) {
+        document.querySelectorAll('.confirm-delete-box').forEach(el => el.remove());
+
+        const box = document.createElement('div');
+        box.className = 'confirm-delete-box';
+
+        box.innerHTML = `
+            <span>هل تريد حذف التسجيل الصوتي؟</span>
+            <button style="margin-right:6px;" onclick="confirmDeleteMedia(${messageId}, this)">نعم</button>
+            <button onclick="this.parentElement.remove()">إلغاء</button>
+        `;
+
+        const rect = button.getBoundingClientRect();
+        box.style.top = (rect.top + window.scrollY) + "px";
+        box.style.left = (rect.left + window.scrollX + 40) + "px";
+
+        document.body.appendChild(box);
+    }
+
+        async function confirmDeleteMedia(messageId, button) {
+        const msgDiv = document.querySelector(`[data-message-id="${messageId}"]`);
+        if (msgDiv) msgDiv.remove();
+
+        let messages = JSON.parse(localStorage.getItem("chatMessages")) || [];
+        messages = messages.filter(m => m.id !== messageId);
+        localStorage.setItem("chatMessages", JSON.stringify(messages));
+
+        try {
+            const response = await fetch('/Message/DeleteLocalMedia', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                },
+                body: JSON.stringify({ id: messageId })
+            });
+
+            if (response.ok) {
+                alert("تم حذف الوسائط والرسالة نهائيًا.");
+            } else {
+                alert("فشل الحذف.");
+            }
+        } catch (err) {
+            console.error("خطأ أثناء الحذف:", err);
+            alert("حدث خطأ أثناء حذف الوسائط.");
+        }
+
+        document.querySelectorAll('.confirm-delete-box').forEach(el => el.remove());
+    }
+
+
+     document.addEventListener("DOMContentLoaded", function () {
+        const chatBox = document.getElementById("chatBox");
+        if (chatBox) {
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    });
+
+</script>
+

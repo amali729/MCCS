@@ -1,0 +1,78 @@
+﻿@model MCCS1.ViewModels.FeedbackFormViewModel
+
+@{
+    ViewData["Title"] = "Send Feedback";
+    Layout = null;
+
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f8ff;
+        padding: 30px;
+    }
+
+    h2 {
+        color: #004080;
+        margin-bottom: 25px;
+    }
+
+    form {
+        background-color: #e6f0ff;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #b3d9ff;
+        box-shadow: 0 2px 6px rgba(0, 123, 255, 0.2);
+        max-width: 600px;
+        margin: auto;
+    }
+
+    label {
+        font-weight: 600;
+        color: #003366;
+        margin-bottom: 8px;
+    }
+
+    textarea.form-control {
+        border: 1px solid #80bdff;
+        border-radius: 6px;
+        padding: 10px;
+        background-color: #ffffff;
+        resize: vertical;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 0.9em;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        color: white;
+        margin-top: 10px;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+</style>
+
+<h2>Send Feedback</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Content"></label>
+        <textarea asp-for="Content" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

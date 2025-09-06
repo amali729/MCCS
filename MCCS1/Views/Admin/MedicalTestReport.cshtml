@@ -1,0 +1,224 @@
+﻿@using MCCS1.Enums
+@using MCCS1.Extensions 
+@using MCCS1.ViewModels
+@model MedicalTestReportViewModel
+
+@{
+    ViewData["Title"] = "تقرير الفحوصات";
+    Layout = "/Views/Shared/AdminLayout.cshtml";
+}
+
+<style>
+    /* Consistent section styling */
+    .report-card-section, .form-filter-section {
+        background-color: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Styles for the individual stats cards */
+    .stats-item-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        border-radius: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+
+        .stats-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .stats-item-card h5 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .stats-item-card .display-6 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+    /* Form specific styles */
+    .form-label {
+        color: #0f2c54;
+        font-weight: 600;
+        text-align: right;
+        width: 100%;
+    }
+
+    .form-control, .form-select {
+        border-radius: 0.5rem;
+        border-color: #ced4da;
+    }
+
+    /* Custom button styles */
+    .btn-primary-custom {
+        color: white;
+        background-color: #0f2c54;
+        border-color: #0f2c54;
+        color: white;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary-custom:hover {
+            color: white;
+            background-color: #1e3f6b;
+            border-color: #1e3f6b;
+            box-shadow: 0 4px 10px rgba(15, 44, 84, 0.2);
+        }
+
+    .btn-success-custom {
+        color: white;
+        background-color: #28a745;
+        border-color: #28a745;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-success-custom:hover {
+            color: white;
+            background-color: #218838;
+            border-color: #1e7e34;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+        }
+
+    /* Total summary section styling */
+    .total-tests-summary {
+        background-color: #e0f2f7; /* Light blue background */
+        color: #0f2c54;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-align: center; /* Centered for a summary */
+        margin-top: 2rem; /* Spacing from cards */
+    }
+
+        .total-tests-summary .fw-bold {
+            font-size: 1.5rem; /* Larger font for the count */
+            color: #0f2c54; /* Primary color for emphasis */
+        }
+
+    /* Text for no data found */
+    .text-muted-info {
+        color: #6c757d;
+        font-weight: 500;
+        text-align: center;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">
+        <i class="fas fa-file-medical ms-2"></i> أحصائيات الفحوصات الطبية
+    </h2>
+
+
+    <div class="form-filter-section mb-4">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">تصفية البيانات</h5>
+        <form asp-action="MedicalTestReport" method="post" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label asp-for="StartDate" class="form-label">من تاريخ:</label>
+                <input asp-for="StartDate" type="date" class="form-control" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="EndDate" class="form-label">إلى تاريخ:</label>
+                <input asp-for="EndDate" type="date" class="form-control" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="SelectedExaminationType" class="form-label">نوع الفحص:</label>
+                <select asp-for="SelectedExaminationType" class="form-select">
+                    <option value="">جميع الأنواع</option>
+                    @foreach (var typeName in Model.AvailableExaminationTypes)
+                    {
+                        <option value="@typeName" selected="@(Model.SelectedExaminationType == typeName)">
+                            @(Enum.Parse<ExaminationType>(typeName).GetDisplayName())
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 text-center mt-4">
+                <button type="submit" class="btn btn-primary-custom w-auto px-5 rounded-pill">
+                    <i class="fas fa-filter ms-2"></i> تصفية
+                </button>
+            </div>
+        </form>
+    </div>
+
+    
+
+    <div class="report-card-section mb-4">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">بيانات استخدام الفحوصات</h5>
+        <div class="row justify-content-center text-center g-4">
+            @if (Model.TestCountsByType != null && Model.TestCountsByType.Any(kv => kv.Value > 0)) // تحقق من وجود بيانات فعلية
+            {
+                @foreach (var item in Model.TestCountsByType.OrderBy(kv => kv.Key.GetDisplayName())) // ترتيب حسب الاسم المعروض
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="stats-item-card">
+                            <h5>@item.Key.GetDisplayName()</h5> @* Test Type Name *@
+                            <div class="display-6">@item.Value</div> @* Test Count *@
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                @foreach (var value in Enum.GetValues(typeof(ExaminationType)).Cast<ExaminationType>().OrderBy(e => e.GetDisplayName()))
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="stats-item-card">
+                            <h5>@value.GetDisplayName()</h5>
+                            <div class="display-6">0</div>
+                        </div>
+                    </div>
+                }
+                <div class="col-12 text-center mt-3">
+                    <p class="text-muted-info">لا توجد بيانات فحوصات طبية للفترة أو الفلتر المحدد.</p>
+                </div>
+            }
+        </div>
+
+        <div class="total-tests-summary">
+            إجمالي عدد الفحوصات: <span class="fw-bold">@Model.TotalTests</span>
+        </div>
+
+        <form asp-action="ExportMedicalTestReportToPdf" method="get" class="mt-4 text-end">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-9">
+                    <label asp-for="ReportName" class="form-label">اسم التقرير (اختياري):</label>
+                    <input asp-for="ReportName" class="form-control" type="text" placeholder="مثلاً: فحوصات رمضان" />
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-success-custom w-100 rounded-pill">
+                        <i class="fas fa-file-pdf ms-2"></i> تصدير إلى PDF
+                    </button>
+                </div>
+            </div>
+            <input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="selectedExaminationType" value="@Model.SelectedExaminationType" />
+        </form>
+    </div>
+
+</div>
+
+@* هذه السكربتات مهمة لوظائف JavaScript مثل التاريخ، ولكنها لا تسبب مشاكل اختيار التاريخ مباشرة *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>

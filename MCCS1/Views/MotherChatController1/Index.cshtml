@@ -1,0 +1,266 @@
+﻿@* @{
+    ViewData["Title"] = "الدردشة مع الذكاء الاصطناعي";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - نظام الأمومة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f4f8;
+            padding: 40px;
+        }
+
+        .chat-container {
+            max-width: 720px;
+            margin: auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #3d8fb1;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .bot-reply {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+        }
+
+        .user-message {
+            background-color: #e2e3e5;
+            border-color: #d6d8db;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <h2>مساعد الحمل والولادة 🤱</h2>
+
+        <form asp-action="Ask" method="post">
+            <textarea name="message" rows="3" class="form-control" placeholder="اكتبي سؤالك هنا..."></textarea>
+            <button type="submit" class="btn btn-primary mt-3">إرسال</button>
+        </form>
+
+        @if (ViewBag.UserMessage != null)
+        {
+            <div class="alert user-message mt-4">
+                <strong>أنتِ:</strong> @ViewBag.UserMessage
+            </div>
+            <div class="alert bot-reply">
+                <strong>الذكاء الاصطناعي:</strong> @ViewBag.BotReply
+            </div>
+        }
+    </div>
+
+</body>
+</html> *@
+
+
+@{
+    ViewData["Title"] = "الدردشة مع الذكاء الاصطناعي";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #eef4fa;
+        }
+
+        .custom-navbar {
+            background-color: #ffffff;
+            padding: 10px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .navbar-title {
+            font-weight: bold;
+            font-size: 18px;
+            color: #3d8fb1;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .navbar-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .exit-button {
+            font-size: 20px;
+            color: #dc3545;
+            text-decoration: none;
+            margin-left: 10px;
+            transition: color 0.3s ease;
+        }
+
+            .exit-button:hover {
+                color: #a71d2a;
+            }
+
+        .main-container {
+            max-width: 720px;
+            margin: 50px auto;
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .welcome img {
+                max-height: 32px;
+                margin-bottom: 10px;
+            }
+
+            .welcome h2 {
+                font-weight: bold;
+                color: #333;
+            }
+
+        .topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+            .topics button {
+                background-color: #f2f6f9;
+                border: 1px solid #ccc;
+                border-radius: 25px;
+                padding: 8px 15px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+
+        .chat-box form {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .chat-box input[type="text"] {
+            flex: 1;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            padding: 10px 20px;
+        }
+
+        .chat-box .send-btn {
+            border-radius: 25px;
+            border: none;
+            background-color: #3d8fb1;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 16px;
+        }
+
+            .chat-box .send-btn i {
+                font-size: 18px;
+            }
+    </style>
+</head>
+<body>
+    <nav class="navbar custom-navbar">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <!-- زر الخروج -->
+            <a href="/" class="exit-button" title="مغادرة">
+                <i class="fas fa-times"></i>
+            </a>
+
+            <!-- العنوان في المنتصف -->
+            <span class="navbar-title">الدردشة مع الذكاء الاصطناعي</span>
+
+            <!-- شعار أو أيقونة الموقع -->
+            <img src="~/assets/img/logo/logos.png" alt="Logo" class="navbar-logo">
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="welcome">
+            <img src="/icons/iconsai.png" alt="Logo" style="width: 50px; height: 100px;">
+
+            <h2>إجابات طبية فورية وموثوقة</h2>
+            <p class="text-muted">مرحباً، أنا سيـنـا. هل لديك استفسار طبي؟ دعنا نبدأ!</p>
+        </div>
+
+        <div class="topics">
+            <button onclick="fillAndSubmit('أسباب تأخر الدورة الشهرية')">أسباب تأخر الدورة الشهرية</button>
+            <button onclick="fillAndSubmit('أعراض الحمل المبكرة')">أعراض الحمل المبكرة</button>
+            <button onclick="fillAndSubmit('ألم أسفل الظهر')">ألم أسفل الظهر</button>
+            <button onclick="fillAndSubmit('نزيف الحمل')">نزيف الحمل</button>
+            <button onclick="fillAndSubmit('نتائج تحليل الدم')">نتائج تحليل الدم</button>
+            <button onclick="fillAndSubmit('فوائد الرضاعة الطبيعية')">فوائد الرضاعة الطبيعية</button>
+        </div>
+
+        <div class="chat-box">
+            <form asp-action="Ask" method="post" id="chatForm">
+                <input type="text" name="message" id="messageInput" placeholder="ادخل استفسارك الطبي...">
+                <button type="submit" class="send-btn" title="إرسال">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+
+            </form>
+        </div>
+
+        @if (ViewBag.UserMessage != null)
+        {
+            <div class="alert alert-secondary mt-4"><strong>أنت:</strong> @ViewBag.UserMessage</div>
+            <div class="alert alert-info"><strong>سينا:</strong> @ViewBag.BotReply</div>
+        }
+    </div>
+
+    <script>
+        function fillAndSubmit(text) {
+            const input = document.getElementById("messageInput");
+            input.value = text;
+            document.getElementById("chatForm").submit();
+        }
+    </script>
+</body>
+</html>

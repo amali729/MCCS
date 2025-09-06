@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+@{
+    Layout = null;
+}
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الملف الشخصي - نظام رعاية الأمومة والطفولة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.lineicons.com/3.0/lineicons.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f9fc;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .profile-wrapper {
+            max-width: 1000px;
+            margin: 60px auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px 30px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #3d8fb1;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+            .profile-header img {
+                width: 160px;
+                height: 160px;
+                object-fit: cover;
+                border-radius: 50%;
+                border: 5px solid #3d8fb1;
+                margin-left: 30px;
+            }
+
+            .profile-header h2 {
+                font-size: 28px;
+                color: #3d8fb1;
+                font-weight: 800;
+            }
+
+        .info-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #3d8fb1;
+            position: relative;
+            margin-bottom: 25px;
+            padding-right: 35px;
+        }
+
+            .section-title i {
+                position: absolute;
+                right: 0;
+                top: 2px;
+                font-size: 22px;
+                color: #3d8fb1;
+                background-color: #e4f4fb;
+                border-radius: 50%;
+                padding: 5px;
+            }
+
+        .info-item {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+            .info-item span {
+                font-weight: 600;
+                color: #3d8fb1;
+            }
+
+        .action-buttons {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+            .action-buttons a {
+                margin-left: 10px;
+                min-width: 160px;
+            }
+
+        .btn-outline-primary {
+            color: #3d8fb1;
+            border-color: #3d8fb1;
+        }
+
+            .btn-outline-primary:hover {
+                background-color: #3d8fb1;
+                color: white;
+            }
+
+        .btn-outline-warning:hover {
+            background-color: #f0ad4e;
+            color: white;
+        }
+
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container profile-wrapper">
+        <!-- رأس الصفحة -->
+        <div class="profile-header">
+            <img src="@Model.ImageUrl" alt="صورة الأم">
+            <div>
+                <h2>@Model.FullName</h2>
+                <p class="text-muted mb-0">رقم المستخدم: @Model.UsersId</p>
+            </div>
+        </div>
+
+        <!-- بيانات عامة -->
+        <div class="info-section">
+            <div class="section-title">
+                <i class="lni lni-user"></i>
+                البيانات الشخصية
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="info-item"><span>الجنس:</span> @Model.Sex</p>
+                    <p class="info-item"><span>العمر:</span> @Model.Age</p>
+                    <p class="info-item"><span>تاريخ الميلاد:</span> @Model.DateOfBirth.ToString("yyyy-MM-dd")</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="info-item"><span>الهاتف:</span> @Model.Phone</p>
+                    <p class="info-item"><span>البريد الإلكتروني:</span> @Model.Email</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="info-item"><span>العنوان:</span> @Model.Street، @Model.City، @Model.Country</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الملف الصحي -->
+        <div class="info-section">
+            <div class="section-title">
+                <i class="lni lni-heart"></i>
+                الملف الصحي للأم
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="info-item"><span>رقم الأم:</span> @Model.MotherId</p>
+                    <p class="info-item"><span>عدد الولادات:</span> @Model.NumberOfBirths</p>
+                </div>
+                <div class="col-md-8">
+                    <p class="info-item"><span>الولادات السابقة:</span> @Model.PreviousBirths</p>
+                    <p class="info-item"><span>المنشأة الصحية السابقة:</span> @Model.FormerHealthFacility</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الأزرار -->
+        <div class="action-buttons">
+            <a asp-action="ChangePassword" asp-controller="Mothers" asp-route-id="@Model.UsersId" class="btn btn-outline-danger">
+                <i class="lni lni-lock-alt"></i> تغيير كلمة المرور
+            </a>
+            <a asp-action="EditPersonal" asp-controller="Mothers" asp-route-id="@Model.MotherId" class="btn btn-outline-warning">
+                <i class="lni lni-pencil-alt"></i> تعديل البيانات
+            </a>
+            <a asp-action="Index" asp-controller="Home" class="btn btn-outline-primary">
+                <i class="lni lni-home"></i> الصفحة الرئيسية
+            </a>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

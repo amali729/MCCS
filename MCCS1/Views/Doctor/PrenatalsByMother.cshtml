@@ -1,0 +1,140 @@
+﻿@model MCCS1.ViewModels.PrenatalListForMotherViewModel
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+    ViewData["Title"] = "واجهة أمهات المتابعة";
+}
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="container py-4" dir="rtl">
+    <h2 class="fw-bold mb-4 text-end" style="color:#0f2c54;">
+        سجلات المتابعة للأم: @Model.MotherName
+    </h2>
+
+    <!-- ✅ نموذج البحث من جهة اليمين تمامًا -->
+    <div class="d-flex mb-4">
+        <form asp-action="PrenatalsByMother" method="get" class="search-form ms-auto d-flex gap-2 flex-row-reverse" style="max-width: 350px; width: 100%;">
+            <input type="hidden" name="motherId" value="@Model.MotherId" />
+            <button type="submit">بحث</button>
+            <input type="text" name="searchYear" value="@ViewBag.CurrentFilter" placeholder="ابحث بالسنة (مثلاً: 2024)" />
+
+        </form>
+        <div style="direction: ltr;">
+            <a asp-controller="Doctor" asp-action="PrenatalMothers"
+               class="btn gradient-btn text-white fw-bold"
+               style="padding: 8px 20px; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px;margin-right:370px">
+                <span style="font-size: 1.2rem;">&#x21A9;</span>
+                <span>رجوع</span>
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Prenatals.Any())
+    {
+        <div class="alert alert-warning text-end">
+            لا توجد سجلات متابعة مرتبطة بهذه الأم حتى الآن.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered text-end table-hover shadow-sm rounded">
+                <thead style="background-color: #0f2c54; color: white;">
+                    <tr>
+                        <th>نوع الحمل</th>
+                        <th>تاريخ الولادة المتوقع</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Prenatals)
+                    {
+                        <tr style="background-color: white; color: #0f2c54;">
+                            <td>@p.TypeOfPregnancy</td>
+                            <td>@p.ExpectedDueDate</td>
+                            <td>
+                                <a asp-controller="Prenatal1" asp-action="Index"
+                                   asp-route-motherId="@Model.MotherId"
+                                   asp-route-prenatalId="@p.PrenatalId"
+                                   class="btn gradient-btn text-white fw-bold rounded-pill px-4">
+                                    عرض التفاصيل
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+        text-align: center;
+        font-size: 1.05rem;
+    }
+
+    .btn-outline-primary {
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #0f2c54;
+            color: white;
+        }
+
+    .gradient-btn {
+        background: linear-gradient(to right, #0f2c54, #3d8fb1);
+        border: none;
+    }
+
+        .gradient-btn:hover {
+            background: linear-gradient(to right, #0c1e3d, #2e6c8c);
+        }
+
+    /* التنسيق لنموذج البحث */
+    .search-form {
+        width: 100%;
+        max-width: 350px;
+    }
+
+        .search-form input[type="text"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #3d8fb1;
+            background-color: #f1faff;
+            width: 200px;
+            text-align: right; /* يجعل النص داخل الحقل يبدأ من اليمين */
+            direction: rtl; /* اتجاه الإدخال من اليمين */
+        }
+
+        .search-form button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #0f2c54;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+            .search-form button:hover {
+                background-color: #0c1e3d;
+            }
+
+    .gradient-btn {
+        background: linear-gradient(to right, #3d8fb1, #0f2c54);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        color: white;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+</style>

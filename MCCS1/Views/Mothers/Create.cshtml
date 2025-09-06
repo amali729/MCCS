@@ -1,0 +1,55 @@
+﻿@model MCCS1.Models.Mother
+
+@{
+    ViewData["Title"] = "Create";
+}
+<link rel="stylesheet" href="~/css/mystyle.css" />
+
+@{
+    Layout = null;
+}
+<h1>Create</h1>
+
+<h4>Mother</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="NumberOfBirths" class="control-label"></label>
+                <input asp-for="NumberOfBirths" class="form-control" />
+                <span asp-validation-for="NumberOfBirths" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PreviousBirths" class="control-label"></label>
+                <input asp-for="PreviousBirths" class="form-control" />
+                <span asp-validation-for="PreviousBirths" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UsersId" class="control-label"></label>
+                <select asp-for="UsersId" class ="form-control" asp-items="ViewBag.UsersId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="FormerHealthFacility" class="control-label"></label>
+                <input asp-for="FormerHealthFacility" class="form-control" />
+                <span asp-validation-for="FormerHealthFacility" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HealthProfileId" class="control-label"></label>
+                <select asp-for="HealthProfileId" class ="form-control" asp-items="ViewBag.HealthProfileId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

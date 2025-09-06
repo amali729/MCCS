@@ -1,0 +1,536 @@
+﻿@using MCCS1.ViewModels
+@model RegisterViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="utf-8" />
+    <title>إنشاء حساب جديد</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/register.css" />
+
+    <style>
+       
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to bottom right, #f5fbfc, #dceef3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            direction: rtl;
+        }
+
+        .login-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px 30px;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #3d8fb1;
+            text-align: center;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #3d8fb1, #1a6b83);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Amiri', serif;
+        }
+
+        .input-group {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+            .input-group label {
+                font-weight: 600;
+                font-size: 14px;
+                color: #333;
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            .input-group input,
+            .input-group select {
+                width: 100%;
+                padding: 10px;
+                border: 1.5px solid #dbe5ea;
+                border-radius: 10px;
+                transition: 0.3s ease;
+                font-size: 15px;
+            }
+
+                .input-group input:focus,
+                .input-group select:focus {
+                    border-color: #3d8fb1;
+                    outline: none;
+                }
+
+        button {
+            background-color: #3d8fb1;
+            color: white;
+            font-size: 16px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+
+            button:hover {
+                background-color: #347692;
+            }
+
+        .footer-text {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #3d8fb1;
+        }
+
+            .footer-text a {
+                color: #3d8fb1;
+                text-decoration: none;
+            }
+
+                .footer-text a:hover {
+                    text-decoration: underline;
+                }
+
+        .text-danger {
+            color: red;
+            font-size: 13px;
+        }
+
+        .step {
+            display: none;
+        }
+
+            .step.active {
+                display: block;
+            }
+
+    
+        .password-strength {
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+
+        .privacy-check { 
+             text-align: right;
+             margin-top: 10px; 
+         }
+
+        /*     .privacy-check label { */
+        /*         font-size: 14px; */
+        /*         color: #333; */
+        /*     } */
+
+        /*     .privacy-check a { */
+        /*         color: #3d8fb1; */
+        /*         text-decoration: none; */
+        /*     } */
+
+        /*         .privacy-check a:hover { */
+        /*             text-decoration: underline; */
+        /*         } */
+
+        .privacy-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        /* صندوق سياسة الخصوصية المنبثق */
+        .privacy-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+            display: none;
+            z-index: 1001;
+        }
+
+            .privacy-modal h3 {
+                margin-top: 0;
+                color: #3d8fb1;
+                text-align: center;
+                font-size: 1.5rem;
+            }
+
+            .privacy-modal ul {
+                margin: 20px 0;
+                padding-left: 1.2rem;
+                list-style-type: disc;
+                color: #333;
+            }
+
+            .privacy-modal button {
+                display: block;
+                margin: 0 auto;
+                background: #3d8fb1;
+                color: #fff;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+                .privacy-modal button:hover {
+                    background: #347692;
+                }
+
+        .privacy-check label {
+            display: inline-flex;
+            align-items: center;
+            font-size: 14px;
+            color: #333;
+            gap: 5px;
+            padding: 0;
+            margin: 0;
+        }
+
+
+        .privacy-check input[type="checkbox"] {
+            accent-color: #3d8fb1;
+            margin-right: 0; /* تأكد أنه ليس هناك مسافة زائدة */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>إنشاء حساب جديد</h1>
+
+        <form id="registerForm" asp-action="Register" method="post" enctype="multipart/form-data" autocomplete="off">
+            <partial name="_ValidationScriptsPartial" />
+
+            <!-- الخطوة 1 -->
+            <div class="step active" id="step-1">
+                <div class="input-group">
+                    <label asp-for="Fname">الاسم الأول</label>
+                    <input asp-for="Fname" class="form-control" placeholder="مثال: أحمد" />
+                    <span asp-validation-for="Fname" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Mname">اسم الأب</label>
+                    <input asp-for="Mname" class="form-control" placeholder="مثال: محمد" />
+                    <span asp-validation-for="Mname" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Lname">اسم العائلة</label>
+                    <input asp-for="Lname" class="form-control" placeholder="مثال: اليمني" />
+                    <span asp-validation-for="Lname" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="hidden" asp-for="Sex" value="أنثى" />
+
+                </div>
+
+                <button type="button" onclick="validateStep(1)">التالي</button>
+            </div>
+
+            <!-- الخطوة 2 -->
+            <div class="step" id="step-2">
+                <div class="input-group">
+                    <label asp-for="DateOfBirth">تاريخ الميلاد</label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control" />
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Phone">رقم الهاتف</label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Email">البريد الإلكتروني</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <button type="button" onclick="goBack()">رجوع</button>
+                <button type="button" onclick="validateStep(2)">التالي</button>
+            </div>
+
+            <!-- الخطوة 3 -->
+            <div class="step" id="step-3">
+                <div class="input-group">
+                    <label asp-for="Street">الشارع</label>
+                    <input asp-for="Street" class="form-control" />
+                    <span asp-validation-for="Street" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="City">المدينة</label>
+                    <input asp-for="City" class="form-control" />
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Country">الدولة</label>
+                    <input asp-for="Country" class="form-control" />
+                    <span asp-validation-for="Country" class="text-danger"></span>
+                </div>
+
+                <button type="button" onclick="goBack()">رجوع</button>
+                <button type="button" onclick="validateStep(3)">التالي</button>
+            </div>
+
+            <!-- الخطوة 4 -->
+            <div class="step" id="step-4">
+                <div class="input-group">
+                    <label asp-for="UserName">اسم المستخدم</label>
+                    <input asp-for="UserName" class="form-control" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Password">كلمة المرور</label>
+                    <input asp-for="Password" type="password" class="form-control" onkeyup="checkPasswordStrength(this.value)" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                    <div id="passwordStrength" class="password-strength"></div>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="ConfirmPassword">تأكيد كلمة المرور</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <div class="privacy-check">
+                    <label>
+                        <input type="checkbox" id="privacyCheck" />
+                        <span>أوافق على <a href="javascript:void(0);" onclick="showPrivacyPolicy()">سياسة الخصوصية</a></span>
+                    </label>
+                </div>
+
+                <button type="button" onclick="goBack()">رجوع</button>
+                <button type="submit" onclick="validateStep(4)">تسجيل</button>
+            </div>
+        </form>
+
+        <div class="footer-text">
+            هل لديك حساب؟ <a href="/Account/Login">تسجيل الدخول</a>
+        </div>
+    </div>
+
+     <div class="privacy-overlay" id="privacyOverlay"></div> 
+     <div class="privacy-modal" id="privacyModal"> 
+         <h3>سياسة الخصوصية</h3> 
+         <ul> 
+             <li>نحن نحترم خصوصيتك وملتزمون بحماية بياناتك الشخصية.</li> 
+             <li>لن نشارك معلوماتك مع أطراف ثالثة دون موافقتك.</li> 
+             <li>يتم استخدام بياناتك لتحسين تجربتك وتقديم خدمات أفضل.</li> 
+             <li>لك الحق في الوصول إلى بياناتك أو تحديثها أو طلب حذفها.</li> 
+             <li>نستخدم تدابير أمنية لحماية معلوماتك من الوصول غير المصرح به.</li> 
+             <li>باستخدامك لهذا التطبيق، فإنك توافق على شروط سياسة الخصوصية هذه.</li> 
+             <li>قد يتم استخدام ملفات تعريف الارتباط (Cookies) لتخصيص المحتوى وتحليل حركة المرور على الموقع.</li> 
+             <li>إذا كان لديك أي أسئلة حول بياناتك، لا تتردد في الاتصال بفريق الدعم لدينا.</li> 
+         </ul> 
+         <button onclick="closePrivacyPolicy()">موافق</button> 
+     </div> 
+    <script src="~/js/register.js"></script>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>
+</html>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const allInputs = document.querySelectorAll("form#registerForm input, form#registerForm select");
+
+        allInputs.forEach(input => {
+            if (input.type !== "checkbox" && input.type !== "hidden") {
+                input.addEventListener("blur", () => validateInput(input));
+            }
+        });
+    });
+
+function validateInput(input) {
+    const value = input.value.trim();
+    const inputName = input.name;
+    const step = input.closest(".step");
+    const validationSpan = step.querySelector(`[data-valmsg-for="${inputName}"]`);
+
+    input.classList.remove('is-invalid');
+    if (validationSpan) validationSpan.innerText = '';
+
+    if (!value) {
+        input.classList.add('is-invalid');
+        if (validationSpan) validationSpan.innerText = 'هذا الحقل مطلوب.';
+        return false;
+    }
+
+    const needsTextCheck = ["Fname", "Mname", "Lname", "Street", "City", "Country", "UserName"];
+    const letterOnlyRegex = /^[\p{L}]{3,}$/u;
+
+    if (needsTextCheck.includes(inputName)) {
+        if (!letterOnlyRegex.test(value)) {
+            input.classList.add('is-invalid');
+            if (validationSpan) validationSpan.innerText = 'يجب ألا يحتوي النص على أرقام، ويجب أن يكون 3 أحرف على الأقل.';
+            return false;
+        }
+    }
+            if (inputName === "Phone") {
+        const phoneRegex = /^(77|73|71|70)\d{7}$/;
+        if (!phoneRegex.test(value)) {
+            input.classList.add('is-invalid');
+            if (validationSpan) validationSpan.innerText = 'يجب أن يتكون رقم الجوال من 9 أرقام ويبدأ بـ 77 أو 73 أو 71 أو 70.';
+            return false;
+        }
+    }
+
+
+
+    if (inputName === "Email") {
+        const emailRegex = /^[a-zA-Z][a-zA-Z0-9._%+-]*@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (!emailRegex.test(value)) {
+            input.classList.add('is-invalid');
+            if (validationSpan) validationSpan.innerText = 'يرجى إدخال بريد إلكتروني صالح.';
+            return false;
+        }
+    }
+
+    // تحقق من تطابق كلمة المرور
+    if (inputName === "Password" || inputName === "ConfirmPassword") {
+        const password = document.querySelector("input[name='Password']").value.trim();
+        const confirm = document.querySelector("input[name='ConfirmPassword']").value.trim();
+
+        const confirmSpan = step.querySelector(`[data-valmsg-for="ConfirmPassword"]`);
+        const passwordSpan = step.querySelector(`[data-valmsg-for="Password"]`);
+
+        // تحقق من قوة كلمة المرور
+        if (inputName === "Password" && password !== "" && !validatePasswordStrength(password)) {
+            input.classList.add('is-invalid');
+            if (passwordSpan) passwordSpan.innerText = 'كلمة المرور غير قوية. تأكد من احتوائها على أحرف كبيرة وصغيرة وأرقام ورموز.';
+            return false;
+        }
+
+        if (password !== "" && confirm !== "") {
+            if (password !== confirm) {
+                input.classList.add('is-invalid');
+                if (inputName === "ConfirmPassword" && confirmSpan) confirmSpan.innerText = 'كلمة المرور غير متطابقة.';
+                if (inputName === "Password" && passwordSpan) passwordSpan.innerText = 'كلمة المرور غير متطابقة.';
+                return false;
+            } else {
+                // إذا تطابقت، أزل الأخطاء من الاثنين
+                if (confirmSpan) confirmSpan.innerText = '';
+                if (passwordSpan) passwordSpan.innerText = '';
+                document.querySelector("input[name='Password']").classList.remove('is-invalid');
+                document.querySelector("input[name='ConfirmPassword']").classList.remove('is-invalid');
+            }
+        }
+    }
+
+    return true;
+}
+
+
+
+
+       function validateStep(stepNumber) {
+        const step = document.getElementById(`step-${stepNumber}`);
+        const inputs = step.querySelectorAll("input, select");
+        let isValid = true;
+
+         inputs.forEach(input => {
+            // إذا كان الحقل هو حقل الصورة (اختياري)، نتجاوز التحقق منه
+            if (input.type === "file") {
+                return;
+            }
+
+            // تحقق من الحقول الأخرى
+            const result = validateInput(input);
+            if (!result) isValid = false; // إذا كان هناك حقل غير صحيح، سيتم إيقاف التقديم
+        });
+        // إذا كانت جميع الحقول صالحة، انتقل للخطوة التالية أو قدم النموذج إذا كانت هذه هي الخطوة الأخيرة
+        if (isValid) {
+            if (stepNumber === 4) {
+                document.getElementById("registerForm").submit(); // تقديم النموذج في الخطوة الأخيرة
+            } else {
+                goNext(); // الانتقال للخطوة التالية
+            }
+        }
+    }
+
+
+  function validatePasswordStrength(password) {
+    // تحقق من طول كلمة المرور
+    const minLength = 8;
+    if (password.length < minLength) {
+        return false; // كلمة المرور يجب أن تكون على الأقل 8 أحرف
+    }
+        //  function closePrivacyPolicy() {
+        //     document.getElementById('privacyOverlay').style.display = 'none';
+        //     document.getElementById('privacyModal').style.display = 'none';
+        // }
+
+    // تحقق من وجود حرف كبير
+    const hasUpperCase = /[A-Z]/.test(password);
+
+    // تحقق من وجود حرف صغير
+    const hasLowerCase = /[a-z]/.test(password);
+
+    // تحقق من وجود رقم
+    const hasDigit = /\d/.test(password);
+
+    // تحقق من وجود رمز خاص
+    const hasSpecialChar = /[!@@#$%^&*(),.?":{}|<>]/.test(password);
+
+    return hasUpperCase && hasLowerCase && hasDigit && hasSpecialChar;
+}
+      function showPrivacyPolicy() {
+            document.getElementById('privacyOverlay').style.display = 'block';
+            document.getElementById('privacyModal').style.display = 'block';
+        }
+
+        function closePrivacyPolicy() {
+            document.getElementById('privacyOverlay').style.display = 'none';
+            document.getElementById('privacyModal').style.display = 'none';
+        }
+
+        // إذا نقر المستخدم بالخارج على التعتيم نغلق النافذة
+        document.getElementById('privacyOverlay')
+            .addEventListener('click', closePrivacyPolicy);
+
+</script>

@@ -1,0 +1,43 @@
+﻿@* Views/Shared/_Sidebar.cshtml *@
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+<nav id="app-sidebar" class="sidebar d-flex flex-column align-items-center">
+    <button id="sidebar-toggle" class="btn btn-icon collapse-btn mb-4">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="sidebar-header text-center mb-4">
+        <h5>القائمة الرئيسية</h5>
+        <hr />
+    </div>
+
+    <ul class="nav flex-column w-100">
+        <li class="nav-item">
+            <a class="nav-link @IsActive("Home", "Index")" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-tachometer-alt me-2"></i> لوحة التحكم
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @IsActive("Admin", "Users")" asp-area="Admin" asp-controller="Users" asp-action="Index">
+                <i class="fas fa-user-cog me-2"></i> إدارة المستخدمين
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @IsActive("Admin", "Reports")" asp-area="Admin" asp-controller="Reports" asp-action="Index">
+                <i class="fas fa-file-alt me-2"></i> التقارير
+            </a>
+        </li>
+    </ul>
+</nav>
+
+@functions {
+    // Helper للتحقق من العنصر النشط
+    private string IsActive(string controller, string action)
+    {
+        var routeData = HttpContextAccessor.HttpContext.GetRouteData();
+        var currentController = routeData.Values["Controller"]?.ToString();
+        var currentAction = routeData.Values["Action"]?.ToString();
+
+        return (currentController == controller && currentAction == action) ? "active" : "";
+    }
+}

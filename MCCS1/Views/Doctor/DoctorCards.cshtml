@@ -1,0 +1,98 @@
+﻿@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+}
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .doctor-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        border: none;
+        border-radius: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .doctor-card .card-body {
+            text-align: right;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .doctor-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ffffffcc;
+        }
+
+        .doctor-card .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-card .card-text {
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-card .btn {
+            align-self: flex-start;
+        }
+
+    #doctorChart {
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+</style>
+
+<div class="container-sm py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">سجلات المرضى</h2>
+
+    <div class="row g-4">
+        <!-- ملفات صحية للأمهات -->
+        <div class="col-md-4">
+            <div class="card doctor-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-file-medical-alt"></i>
+                        <h5 class="card-title">الملف الصحي للأم أثناء الحمل</h5>
+                        <p class="card-text">عرض وتحديث الحالة الصحية للأم الحامل والمتابعة الدورية.</p>
+                    </div>
+                    <a href="/Doctor/PrenatalMothers" class="btn btn-light btn-sm rounded-pill px-4">عرض</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ملفات صحية للأطفال -->
+        <div class="col-md-4">
+            <div class="card doctor-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-baby"></i>
+                        <h5 class="card-title">الملف الصحي للأم بعد الولادة</h5>
+                        <p class="card-text">عرض وتحديث الحالة الصحية للأم بعد الولادة والمتابعة الدورية</p>
+                    </div>
+                    <a href="/Doctor/PostnatalMothers" class="btn btn-light btn-sm rounded-pill px-4">عرض</a>
+                </div>
+            </div>
+        </div>
+
+       </div>
+       </div>

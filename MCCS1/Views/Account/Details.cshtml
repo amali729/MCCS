@@ -1,0 +1,29 @@
+﻿@model MCCS1.Models.Mother
+
+@{
+    ViewData["Title"] = "تفاصيل الأم";
+}
+
+<h2 class="mb-4">تفاصيل الأم</h2>
+
+<div class="card p-4">
+    <dl class="row">
+        <dt class="col-sm-3">عدد الولادات</dt>
+        <dd class="col-sm-9">@Model.NumberOfBirths</dd>
+
+        <dt class="col-sm-3">الولادات السابقة</dt>
+        <dd class="col-sm-9">@Model.PreviousBirths</dd>
+
+        <dt class="col-sm-3">المرفق الصحي السابق</dt>
+        <dd class="col-sm-9">@Model.FormerHealthFacility</dd>
+
+        <dt class="col-sm-3">رقم المستخدم</dt>
+        <dd class="col-sm-9">@Model.UsersId</dd>
+
+        <dt class="col-sm-3">رقم الملف الصحي</dt>
+        <dd class="col-sm-9">@Model.HealthProfileId</dd>
+    </dl>
+
+    <a asp-action="Edit" asp-route-id="@Model.MotherId" class="btn btn-warning">تعديل</a>
+    <a asp-action="Index" class="btn btn-secondary">العودة للقائمة</a>
+</div>

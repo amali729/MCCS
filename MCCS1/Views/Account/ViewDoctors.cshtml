@@ -1,0 +1,29 @@
+﻿@model IEnumerable<MCCS1.Models.DoctorSchedule>
+
+<h2>Available Doctors</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Doctor Name</th>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doctor in Model)
+        {
+            <tr>
+                @* <td>@doctor.Doctor.Name</td> *@
+                <td>@doctor.DayOfWeek</td>
+                <td>@doctor.StartTime</td>
+                <td>@doctor.EndTime</td>
+                <td>
+                    <a href="@Url.Action("BookAppointment", "Account", new { doctorId = doctor.DoctorId, appointmentDate = doctor.StartTime })" class="btn btn-primary">Book</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

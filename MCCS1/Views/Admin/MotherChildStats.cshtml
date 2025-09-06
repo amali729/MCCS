@@ -1,0 +1,188 @@
+﻿@using MCCS1.ViewModels
+@model MotherChildStatsViewModel
+
+@{
+    ViewData["Title"] = "إحصائيات الأمهات والأطفال";
+    Layout = "/Views/Shared/AdminLayout.cshtml"; // Use the shared AdminLayout
+}
+
+<style>
+    /* Specific styles for this page to match the dashboard theme */
+    .stats-section-card {
+        background-color: #fff;
+        border-radius: 1rem; /* Consistent rounded corners */
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Subtle shadow */
+        padding: 1.5rem;
+        margin-bottom: 2rem; /* Added margin for spacing */
+    }
+
+    .stats-item-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1); /* Gradient like admin cards */
+        color: white;
+        border-radius: 1.5rem; /* More rounded for individual stats */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%; /* Ensure consistent height in row */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+
+        .stats-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .stats-item-card h5 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .stats-item-card .display-6 {
+            font-size: 2.5rem; /* Larger font for the count */
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+    .form-filter-section, .export-report-section { /* Added .export-report-section */
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+    .btn-primary-custom {
+        color: white;
+        background-color: #0f2c54; /* Primary color from your theme */
+        border-color: #0f2c54;
+        color: white;
+        border-radius: 0.5rem; /* Slightly rounded buttons */
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary-custom:hover {
+            color: white;
+            background-color: #1e3f6b; /* Slightly darker shade on hover */
+            border-color: #1e3f6b;
+            box-shadow: 0 4px 10px rgba(15, 44, 84, 0.2);
+        }
+
+    .btn-success-custom {
+        color: white;
+        background-color: #28a745; /* Standard success green */
+        border-color: #28a745;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-success-custom:hover {
+            color: white;
+            background-color: #218838;
+            border-color: #1e7e34;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+        }
+
+    .form-label {
+        color: #0f2c54; /* Primary color for labels */
+        font-weight: 600;
+        text-align: right;
+        width: 100%;
+    }
+
+    .form-control {
+        border-radius: 0.5rem;
+        border-color: #ced4da;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">
+        <i class="fas fa-chart-pie ms-2"></i> إحصائيات الأمهات والأطفال
+    </h2>
+
+    <div class="form-filter-section mb-4">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">تصفية البيانات حسب التاريخ</h5>
+        <form asp-action="MotherChildStats" method="get" class="row g-3">
+            <div class="col-md-4">
+                <label for="StartDate" class="form-label">من تاريخ:</label>
+                <input type="date" class="form-control" name="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-4">
+                <label for="EndDate" class="form-label">إلى تاريخ:</label>
+                <input type="date" class="form-control" name="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary-custom w-100 rounded-pill">
+                    <i class="fas fa-filter ms-2"></i> تصفية
+                </button>
+            </div>
+        </form>
+    </div>
+
+
+    <div class="stats-section-card p-4">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">نظرة عامة على الإحصائيات</h5>
+        <div class="row text-center g-4">
+            <div class="col-md-3 mb-3">
+                <div class="stats-item-card">
+                    <h5>عدد الأمهات</h5>
+                    <div class="display-6">@Model.MotherCount</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-item-card">
+                    <h5>عدد الأطفال</h5>
+                    <div class="display-6">@Model.ChildCount</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-item-card">
+                    <h5>عدد الأمهات الحوامل</h5>
+                    <div class="display-6">@Model.PrenatalMotherCount </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-item-card">
+                    <h5>عدد الأمهات بعد الولادة</h5>
+                    <div class="display-6">@Model.PostnatalMotherCount</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    @* ### Export Report Section *@
+    <div class="export-report-section">
+        @* New section for export *@
+        <h5 class="text-end mb-3" style="color:#0f2c54;">تصدير التقرير</h5>
+        <form asp-action="ExportMotherChildStatsPdf" method="get">
+            @* Changed to form method="get" *@
+            <div class="row g-3 align-items-end">
+                <div class="col-md-9">
+                    <label asp-for="ReportName" class="form-label">اسم التقرير:</label>
+                    <input asp-for="ReportName" class="form-control" type="text" placeholder="مثلاً: إحصائيات يوليو" />
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-success-custom w-100 rounded-pill">
+                        <i class="fas fa-file-pdf ms-2"></i> تصدير إلى PDF
+                    </button>
+                </div>
+            </div>
+            @* Hidden fields to pass filter dates along with the report name *@
+            <input type="hidden" name="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+        </form>
+    </div>
+
+</div>
+
+@* These scripts are likely handled by AdminLayout or global layout, but if specific to validation, ensure they're loaded after jQuery. *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>

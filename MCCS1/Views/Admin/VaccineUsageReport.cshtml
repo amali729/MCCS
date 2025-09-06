@@ -1,0 +1,162 @@
+﻿@using MCCS1.ViewModels
+@model VaccineUsageReportViewModel
+
+@{
+    ViewData["Title"] = "تقرير استخدام اللقاحات";
+    // تحديد مسار تخطيط الصفحة المشترك للمسؤولين
+    Layout = "/Views/Shared/AdminLayout.cshtml";
+}
+
+<style>
+    /* الأنماط المخصصة لهذه الصفحة لتتناسب مع سمة لوحة التحكم */
+    .report-card-section,
+    .form-filter-section {
+        background-color: #fff;
+        border-radius: 1rem; /* زوايا مستديرة متناسقة */
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* ظل خفيف */
+        padding: 1.5rem;
+        margin-bottom: 2rem; /* مسافة سفلية للفصل بين الأقسام */
+    }
+
+    .stats-item-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1); /* تدرج لوني مطابق لبطاقات لوحة التحكم */
+        color: white;
+        border-radius: 1.5rem; /* زوايا أكثر استدارة للبطاقات الإحصائية الفردية */
+        transition: transform 0.3s ease, box-shadow 0.3s ease; /* تأثيرات عند التحويم */
+        height: 100%; /* ضمان ارتفاع متناسق داخل الصف */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+
+        .stats-item-card:hover {
+            transform: translateY(-5px); /* رفع البطاقة قليلاً عند التحويم */
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25); /* ظل أكبر عند التحويم */
+        }
+
+        .stats-item-card h5 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .stats-item-card .display-6 {
+            font-size: 2.5rem; /* حجم خط أكبر للعداد */
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+    .form-label {
+        color: #0f2c54; /* لون أساسي لعنوان الحقول */
+        font-weight: 600;
+        text-align: right;
+        width: 100%;
+    }
+
+    .form-control {
+        border-radius: 0.5rem;
+        border-color: #ced4da;
+    }
+
+    .btn-primary-custom {
+        color: white;
+        background-color: #0f2c54; /* اللون الأساسي لأزرار التصفية */
+        border-color: #0f2c54;
+        color: white;
+        border-radius: 0.5rem; /* أزرار ذات زوايا مستديرة قليلاً */
+        transition: all 0.3s ease; /* تأثيرات انتقالية للأزرار */
+    }
+
+        .btn-primary-custom:hover {
+            color: white;
+            background-color: #1e3f6b; /* لون أغمق قليلاً عند التحويم */
+            border-color: #1e3f6b;
+            box-shadow: 0 4px 10px rgba(15, 44, 84, 0.2); /* ظل عند التحويم */
+        }
+
+    .btn-success-custom {
+        color: white;
+        background-color: #28a745; /* اللون الأخضر القياسي لأزرار النجاح (تصدير PDF) */
+        border-color: #28a745;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease; /* تأثيرات انتقالية للأزرار */
+    }
+
+        .btn-success-custom:hover {
+            color: white;
+            background-color: #218838; /* لون أغمق قليلاً عند التحويم */
+            border-color: #1e7e34;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2); /* ظل عند التحويم */
+        }
+
+    /* تم حذف الأنماط المتعلقة برسالة "لا توجد بيانات" لأن الكروت ستعرض دائمًا الآن */
+</style>
+
+<div class="container-fluid py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">
+        <i class="fas fa-syringe ms-2"></i> أحصائيات استخدام اللقاحات
+    </h2>
+
+    <div class="form-filter-section">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">تصفية البيانات حسب التاريخ</h5>
+        <form method="get" asp-action="VaccineUsageReport" class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="StartDate" class="form-label">من تاريخ:</label>
+                <input asp-for="StartDate" class="form-control" type="date" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="EndDate" class="form-label">إلى تاريخ:</label>
+                <input asp-for="EndDate" class="form-control" type="date" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary-custom w-100 rounded-pill">
+                    <i class="fas fa-filter ms-2"></i> تصفية
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="report-card-section p-4">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">بيانات استخدام اللقاحات</h5>
+        <div class="row justify-content-center text-center g-4">
+            @foreach (var item in Model.VaccineUsages)
+            {
+                <div class="col-md-3 mb-3"> 
+                    <div class="stats-item-card">
+                        <h5>@item.VaccineName</h5>
+                        <div class="display-6">@item.UsageCount</div>
+                    </div>
+                </div>
+            }
+           
+        </div>
+    </div>
+
+    <form method="post" asp-action="ExportVaccineUsagePdf" class="mt-4 text-end">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-9">
+                <label for="reportName" class="form-label">اسم التقرير:</label>
+                <input id="reportName" name="reportName" class="form-control" type="text"
+                       placeholder="مثلاً: تقرير استخدام اللقاحات شهر يونيو"
+                       required />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-success-custom w-100 rounded-pill">
+                    <i class="fas fa-file-pdf ms-2"></i> تصدير إلى PDF
+                </button>
+            </div>
+        </div>
+        <input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+        <input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+    </form>
+</div>
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>

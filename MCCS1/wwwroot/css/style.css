@@ -1,0 +1,876 @@
+﻿.element {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+}
+
+    .element .div {
+        background-color: #ffffff;
+        overflow: hidden;
+        width: 100%;
+        height: 4102px;
+        position: relative;
+    }
+.main-menu {
+/*    display: inline-block;*/
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+}
+
+    .main-menu .div {
+        background-color: #ffffff;
+        overflow: hidden;
+        width: 100%;
+        position: relative;
+    }
+    .main-menu .overlap {
+        position: absolute;
+        width: 100%;
+        top: -1px;
+        left: 0;
+    }
+
+
+.element .overlap {
+    position: absolute;
+    width: 100%;
+    height: 1193px;
+    top: -1px;
+    left: 0;
+}
+
+.element .hero-banner {
+    position: absolute;
+    background: radial-gradient(circle, #A1D2FF, #003465);
+    width: 100%;
+    height: 1024px;
+    top: 1px;
+    left: 0;
+    border: none;
+}
+
+    .element .whatsapp-image {
+        position: absolute;
+        width: 150px;
+        height: 131px;
+        top: 33px;
+        left: 70px;
+        object-fit: cover;
+    }
+
+    .element .union {
+        width: 30px;
+        top: 79px;
+        left: 1582px;
+        position: absolute;
+        height: 30px;
+    }
+
+    .element .img {
+        width: 30px;
+        top: 79px;
+        left: 1626px;
+        position: absolute;
+        height: 30px;
+    }
+
+    .element .union-2 {
+        width: 25px;
+        top: 79px;
+        left: 1670px;
+        position: absolute;
+        height: 30px;
+    }
+
+    .element .union-3 {
+        width: 30px;
+        top: 80px;
+        left: 1709px;
+        position: absolute;
+        height: 30px;
+    }
+
+    .element .text-wrapper {
+        top: 79px;
+        left: 684px;
+        color: #444444;
+        font-size: 25px;
+        white-space: nowrap;
+        position: absolute;
+        width: 93px;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+    }
+
+    .element .text-wrapper-2 {
+        left: 819px;
+        position: absolute;
+        top: 79px;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 25px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .element .text-wrapper-3 {
+        left: 993px;
+        position: absolute;
+        top: 79px;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 25px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .element .text-wrapper-4 {
+        position: absolute;
+        top: 80px;
+        left: 1127px;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 25px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .element .ellipse {
+        top: 92px;
+        left: 965px;
+        background-color: #ffffff;
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+    .element .ellipse-2 {
+        top: 93px;
+        left: 795px;
+        background-color: #444444;
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+    .element .ellipse-3 {
+        top: 93px;
+        left: 1106px;
+        background-color: #ffffff;
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+    .element .rectangle {
+        position: absolute;
+        width: 91px;
+        height: 4px;
+        top: 113px;
+        left: 686px;
+        background-color: #444444;
+    }
+
+    .element .image-removebg {
+        position: absolute;
+        width: 1032px;
+        height: 690px;
+        top: 335px;
+        left: 0;
+        object-fit: cover;
+    }
+
+    .element .group {
+        position: absolute;
+        width: 872px;
+        height: 332px;
+        top: 370px;
+        left: 899px;
+    }
+
+    .element .overlap-group-wrapper {
+        position: absolute;
+        width: 206px;
+        height: 60px;
+        top: 733px;
+        left: 1233px;
+    }
+
+    .element .overlap-group {
+        position: relative;
+        width: 204px;
+        height: 60px;
+        background-color: #021a46;
+        border-radius: 32px;
+    }
+
+    .element .overlap-2 {
+        position: absolute;
+        width: 56px;
+        height: 60px;
+        top: 0;
+        left: 148px;
+        border-radius: 32px 0px 0px 32px;
+    }
+
+    .element .rectangle-2 {
+        position: absolute;
+        width: 56px;
+        height: 60px;
+        top: 0;
+        left: 0;
+        background-color: #d6e7ee;
+        border-radius: 32px 0px 0px 32px;
+        transform: rotate(180deg);
+    }
+
+    .element .arrow {
+        position: absolute;
+        width: 32px;
+        height: 22px;
+        top: 19px;
+        left: 10px;
+    }
+
+    .element .sign-up {
+        position: absolute;
+        width: 94px;
+        height: 26px;
+        top: 19px;
+        left: 29px;
+    }
+
+/*    .element .select {
+        position: absolute;
+        width: 233px;
+        height: 168px;
+        top: 938px;
+        left: 847px;
+    }*/
+
+    .element .overlap-wrapper {
+        position: absolute;
+        width: 997px;
+        height: 107px;
+        top: 1086px;
+        left: 464px;
+    }
+
+    .element .overlap-3 {
+        position: relative;
+        width: 993px;
+        height: 480px;
+    }
+
+    .element .text-wrapper-5 {
+        width: 218px;
+        height: 43px;
+        top: 0;
+        left: 388px;
+        text-shadow: 0px 6px 13px #0000001a;
+        font-family: "Source Sans Pro", Helvetica;
+        color: #282b6f;
+        font-size: 32px;
+        line-height: 48px;
+        position: absolute;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .element .p {
+        position: absolute;
+        width: 993px;
+        height: 54px;
+        top: 53px;
+        left: 0;
+        font-family: "Inter", Helvetica;
+        font-weight: 400;
+        color: #282b6fb2;
+        font-size: 24px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 27px;
+    }
+
+    .element .line {
+        position: absolute;
+        width: 403px;
+        height: 451px;
+        top: 29px;
+        left: 280px;
+    }
+
+    .element .text-wrapper-6 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        font-family: "Inter", Helvetica;
+        font-weight: 400;
+        color: #000000;
+        font-size: 12px;
+        letter-spacing: 0;
+        line-height: normal;
+    }
+
+    .element .overlap-4 {
+        position: absolute;
+        width: 100%;
+        height: 2871px;
+        top: 1231px;
+        left: 0;
+    }
+
+    .element .rectangle-3 {
+        position: absolute;
+        width: 100%;
+        height: 925px;
+        top: 0;
+        left: 2px;
+        background-color: #d6e7ee80;
+    }
+
+    .element .div-wrapper {
+        position: absolute;
+        width: 386px;
+        height: 2378px;
+        top: 60px;
+        left: 333px;
+    }
+
+    .element .overlap-5 {
+        position: relative;
+        width: 384px;
+        height: 2378px;
+    }
+
+    .element .rectangle-4 {
+        position: absolute;
+        width: 370px;
+        height: 370px;
+        top: 0;
+        left: 0;
+        object-fit: cover;
+    }
+
+    .element .text-wrapper-7 {
+        position: absolute;
+        width: 369px;
+        height: 117px;
+        top: 216px;
+        left: 15px;
+        font-family: "Cairo", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 24px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 46px;
+    }
+
+    .element .group-2 {
+        position: absolute;
+        width: 87px;
+        height: 2035px;
+        top: 343px;
+        left: 269px;
+        transform: rotate(180deg);
+    }
+
+    .element .arrow-2 {
+        position: absolute;
+        width: 19px;
+        height: 15px;
+        top: -7px;
+        left: -1px;
+        transform: rotate(-180deg);
+    }
+
+    .element .text-wrapper-8 {
+        width: 80px;
+        height: 11px;
+        top: 2050px;
+        left: 5px;
+        transform: rotate(-180deg);
+        font-family: "Cairo", Helvetica;
+        color: #ffffffcc;
+        font-size: 12px;
+        letter-spacing: 0;
+        line-height: 46px;
+        white-space: nowrap;
+        position: absolute;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .element .group-3 {
+        position: absolute;
+        width: 389px;
+        height: 2378px;
+        top: 60px;
+        left: 759px;
+    }
+
+    .element .overlap-6 {
+        position: relative;
+        width: 385px;
+        height: 2378px;
+    }
+
+    .element .rectangle-5 {
+        position: absolute;
+        width: 370px;
+        height: 370px;
+        top: 0;
+        left: 0;
+    }
+
+    .element .text-wrapper-9 {
+        position: absolute;
+        width: 369px;
+        height: 117px;
+        top: 828px;
+        left: 9px;
+        font-family: "Cairo", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 24px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 46px;
+    }
+
+    .element .text-wrapper-10 {
+        position: absolute;
+        width: 369px;
+        height: 117px;
+        top: 223px;
+        left: 16px;
+        font-family: "Cairo", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 24px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 46px;
+    }
+
+    .element .group-4 {
+        position: absolute;
+        width: 388px;
+        height: 2378px;
+        top: 60px;
+        left: 1186px;
+    }
+
+    .element .overlap-7 {
+        position: relative;
+        width: 386px;
+        height: 2378px;
+    }
+
+    .element .text-wrapper-11 {
+        position: absolute;
+        width: 369px;
+        height: 117px;
+        top: 223px;
+        left: 17px;
+        font-family: "Cairo", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 24px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 46px;
+    }
+
+    .element .group-5 {
+        position: absolute;
+        width: 387px;
+        height: 2378px;
+        top: 486px;
+        left: 337px;
+    }
+
+    .element .arrow-3 {
+        position: absolute;
+        width: 19px;
+        height: 14px;
+        top: -7px;
+        left: -1px;
+        transform: rotate(-180deg);
+    }
+
+    .element .text-wrapper-12 {
+        position: absolute;
+        width: 369px;
+        height: 117px;
+        top: 216px;
+        left: 16px;
+        font-family: "Cairo", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 24px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 46px;
+    }
+
+    .element .group-6 {
+        position: absolute;
+        width: 387px;
+        height: 2378px;
+        top: 486px;
+        left: 763px;
+    }
+
+    .element .group-7 {
+        position: absolute;
+        width: 387px;
+        height: 2378px;
+        top: 486px;
+        left: 1189px;
+    }
+
+    .element .text-wrapper-13 {
+        position: absolute;
+        width: 941px;
+        height: 81px;
+        top: 963px;
+        left: 497px;
+        font-family: "Inter", Helvetica;
+        font-weight: 400;
+        color: #282b6fb2;
+        font-size: 24px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 27px;
+    }
+
+    .element .group-8 {
+        position: absolute;
+        width: 1922px;
+        height: 401px;
+        top: 1109px;
+        left: 0;
+    }
+
+.element .overlap-8 {
+    position: relative;
+    width: 1920px;
+    height: 401px;
+    background: #A1D2FF;
+    background-size: 100% 100%;
+}
+
+    .element .text-wrapper-14 {
+        position: absolute;
+        width: 599px;
+        height: 48px;
+        top: 39px;
+        left: 661px;
+        text-shadow: 0px 6px 13px #0000001a;
+        font-family: "Source Sans Pro", Helvetica;
+        font-weight: 400;
+        color: #282b6f;
+        font-size: 60px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 48px;
+    }
+
+    .element .group-9 {
+        position: absolute;
+        width: 1214px;
+        height: 375px;
+        top: 1242px;
+        left: 363px;
+    }
+
+    .element .group-wrapper {
+        position: absolute;
+        width: 370px;
+        height: 370px;
+        top: 5px;
+        left: 0;
+        background-color: #e1eded;
+        border-radius: 24px;
+    }
+
+    .element .group-10 {
+        position: relative;
+        width: 304px;
+        height: 333px;
+        top: 14px;
+        left: 34px;
+    }
+
+    .element .rectangle-6 {
+        position: absolute;
+        width: 302px;
+        height: 252px;
+        top: 0;
+        left: 0;
+    }
+
+    .element .group-11 {
+        position: absolute;
+        width: 102px;
+        height: 25px;
+        top: 285px;
+        left: 195px;
+    }
+
+    .element .overlap-group-2 {
+        position: relative;
+        width: 100px;
+        height: 25px;
+        background-color: #81d0d1;
+        border-radius: 32px;
+    }
+
+    .element .text-wrapper-15 {
+        width: 78px;
+        top: 7px;
+        left: 11px;
+        font-family: "Poppins", Helvetica;
+        color: #282b6f;
+        font-size: 8px;
+        letter-spacing: 0.16px;
+        line-height: normal;
+        position: absolute;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .element .flexcontainer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        position: absolute;
+        width: 184px;
+        height: 70px;
+        top: 263px;
+        left: 0;
+    }
+
+    .element .text {
+        position: relative;
+        align-self: stretch;
+        font-family: "Poppins", Helvetica;
+        font-weight: 400;
+        color: #282b6f;
+        font-size: 20px;
+        letter-spacing: 0.40px;
+        line-height: normal;
+    }
+
+    .element .span {
+        font-weight: 700;
+        letter-spacing: 0.08px;
+    }
+
+    .element .text-wrapper-16 {
+        font-size: 16px;
+        letter-spacing: 0.05px;
+    }
+
+    .element .group-12 {
+        position: absolute;
+        width: 370px;
+        height: 370px;
+        top: 0;
+        left: 422px;
+        background-color: #e1eded;
+        border-radius: 24px;
+    }
+
+    .element .group-13 {
+        position: relative;
+        width: 304px;
+        height: 333px;
+        top: 27px;
+        left: 34px;
+    }
+
+    .element .rectangle-7 {
+        position: absolute;
+        width: 302px;
+        height: 252px;
+        top: 0;
+        left: 0;
+        object-fit: cover;
+    }
+
+    .element .group-14 {
+        position: absolute;
+        width: 370px;
+        height: 370px;
+        top: 0;
+        left: 844px;
+        background-color: #e1eded;
+        border-radius: 24px;
+    }
+
+    .element .group-15 {
+        position: absolute;
+        width: 1065px;
+        height: 92px;
+        top: 1694px;
+        left: 86px;
+        transform: rotate(180deg);
+    }
+
+    .element .text-wrapper-17 {
+        position: absolute;
+        height: 46px;
+        top: 0;
+        left: 0;
+        transform: rotate(-180deg);
+        font-family: "Cairo", Helvetica;
+        font-weight: 700;
+        color: #282b6f;
+        font-size: 32px;
+        text-align: right;
+        letter-spacing: 0;
+        line-height: 46px;
+        white-space: nowrap;
+    }
+
+    .element .frame {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        position: absolute;
+        top: 46px;
+        left: 768px;
+    }
+
+    .element .text-wrapper-18 {
+        position: relative;
+        width: fit-content;
+        margin-top: -1.00px;
+        transform: rotate(180deg);
+        font-family: "Cairo", Helvetica;
+        font-weight: 400;
+        color: #005894;
+        font-size: 24px;
+        text-align: right;
+        letter-spacing: 0;
+        line-height: 46px;
+        white-space: nowrap;
+    }
+
+    .element .rectangle-8 {
+        position: relative;
+        width: 8px;
+        height: 8px;
+        background-color: #282b6f;
+    }
+
+    .element .rectangle-9 {
+        position: absolute;
+        width: 1731px;
+        height: 444px;
+        top: 1861px;
+        left: 95px;
+        background-color: #d6e7ee80;
+        border-radius: 24px;
+        border-right-width: 3px;
+        border-right-style: solid;
+        border-color: #005894;
+    }
+
+    .element .text-wrapper-19 {
+        position: absolute;
+        height: 30px;
+        top: 1910px;
+        left: 228px;
+        font-family: "Poppins", Helvetica;
+        font-weight: 700;
+        color: #282b6f;
+        font-size: 20px;
+        text-align: center;
+        letter-spacing: 0.40px;
+        line-height: normal;
+    }
+
+    .element .after-childbirth-it {
+        position: absolute;
+        width: 1133px;
+        height: 243px;
+        top: 1969px;
+        left: 192px;
+        font-family: "Cairo", Helvetica;
+        font-weight: 400;
+        color: #777980;
+        font-size: 16px;
+        text-align: justify;
+        letter-spacing: 0;
+        line-height: 24px;
+    }
+
+    .element .clarity-arrow-line-wrapper {
+        position: absolute;
+        width: 56px;
+        height: 55px;
+        top: 2056px;
+        left: 121px;
+        background-color: #01295a;
+        border-radius: 28px / 27.71px;
+        transform: rotate(180deg);
+        box-shadow: 0px 4px 30px #91b97c;
+    }
+
+    .element .clarity-arrow-line {
+        position: absolute;
+        width: 32px;
+        height: 31px;
+        top: 12px;
+        left: 12px;
+        transform: rotate(-180deg);
+    }
+
+.element .img-wrapper {
+    position: absolute;
+    width: 56px;
+    height: 55px;
+    top: 2056px;
+    left: 1735px;
+    background-color: #A1D2FF;
+    border-radius: 28px / 27.71px;
+    box-shadow: 0px 4px 30px #91b97c;
+}
+
+    .element .clarity-arrow-line-2 {
+        position: absolute;
+        width: 32px;
+        height: 31px;
+        top: 12px;
+        left: 12px;
+    }

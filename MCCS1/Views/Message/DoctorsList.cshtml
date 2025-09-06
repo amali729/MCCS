@@ -1,0 +1,283 @@
+﻿@model List<Doctor>
+@using MCCS1.Models
+@{
+    Layout = null;
+    var doctorTypes = ViewBag.DoctorTypes as List<TypeOfDoctor>;
+    var unreadCounts = ViewBag.UnreadCounts as Dictionary<int, int>;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>تواصل الأم مع الدكتور</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+ <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0faff, #ffffff);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: #3d8fb1;
+            color: white;
+            padding: 40px 20px 30px;
+            text-align: center;
+            border-bottom-right-radius: 60px;
+            border-bottom-left-radius: 60px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+            .header h1 {
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+
+            .header p {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+
+        .container {
+            flex: 1;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 25px;
+            box-sizing: border-box;
+            width: 90%;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+            .filters input,
+            .filters select {
+                padding: 10px 14px;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+                font-family: 'Cairo';
+                flex: 1 1 200px;
+                background-color: #f9f9f9;
+                transition: border-color 0.3s;
+            }
+
+                .filters input:focus,
+                .filters select:focus {
+                    border-color: #3d8fb1;
+                    outline: none;
+                }
+
+        .doctor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .doctor-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            background-color: #fafafa;
+            transition: background-color 0.3s, transform 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+            .doctor-item:hover {
+                background-color: #e8f6ff;
+                transform: translateY(-2px);
+            }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: #3d8fb1;
+            color: white;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+        }
+
+        .doctor-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .doctor-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #222;
+        }
+
+        .doctor-type {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .unread-badge {
+            background-color: crimson;
+            color: white;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 50%;
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .no-doctors {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-size: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            background-color: #3d8fb1;
+            color: white;
+            padding: 15px 0;
+            border-radius: 20px 20px 0 0;
+            font-size: 14px;
+        }
+
+        .circle-back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #2c6d88;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+            .circle-back-btn i {
+                margin-left: 10px;
+                font-size: 18px;
+            }
+
+            .circle-back-btn:hover {
+                background-color: #337a94;
+                transform: scale(1.05);
+            }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>تواصلي مع دكتورك الآن</h1>
+        <p>اختاري من قائمة الأطباء المتاحين للتواصل الفوري</p>
+        <div style="margin-top: 15px; text-align: center;">
+            <a href="@Url.Action("Index", "Home")" class="circle-back-btn">
+                <i class="fas fa-arrow-right"></i> العودة إلى الرئيسية
+            </a>
+        </div>
+
+    </div>
+
+    <div class="container">
+        <div class="filters">
+            <input type="text" id="nameFilter" placeholder="بحث باسم الدكتور..." oninput="filterDoctors()" />
+            <select id="typeFilter" onchange="filterDoctors()">
+                <option value="">كل التخصصات</option>
+                @if (doctorTypes != null)
+                {
+                    foreach (var type in doctorTypes)
+                    {
+                        <option value="@type.TypeOfDoctor1">@type.TypeOfDoctor1</option>
+                    }
+                }
+            </select>
+        </div>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="doctor-list" id="doctorList">
+                @foreach (var doctor in Model)
+                {
+                    var unread = unreadCounts != null && unreadCounts.ContainsKey(doctor.UsersId) ? unreadCounts[doctor.UsersId] : 0;
+                    <div class="doctor-item" data-name="@doctor.Users.Fname @doctor.Users.Lname"
+                         data-type="@doctor.TypeOfDoctor?.TypeOfDoctor1"
+                         data-url="@Url.Action("Chat", "Message", new { receiverId = doctor.UsersId })">
+                        <div class="avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-info">
+                            <div class="doctor-name">@doctor.Users.Fname @doctor.Users.Lname</div>
+                            <div class="doctor-type">@doctor.TypeOfDoctor?.TypeOfDoctor1</div>
+                        </div>
+                        @if (unread > 0)
+                        {
+                            <div class="unread-badge">@unread</div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="no-doctors">لا يوجد دكاترة متاحين حالياً للتواصل.</div>
+        }
+    </div>
+
+    <div class="footer">
+        <p>جميع الحقوق محفوظة &copy; 2025 - نظام رعاية الأمومة والطفولة</p>
+    </div>
+
+    <script>
+        function filterDoctors() {
+            var nameFilter = document.getElementById("nameFilter").value.toLowerCase();
+            var typeFilter = document.getElementById("typeFilter").value.toLowerCase();
+            var doctors = document.querySelectorAll(".doctor-item");
+
+            doctors.forEach(function (doc) {
+                var name = doc.dataset.name.toLowerCase();
+                var type = doc.dataset.type?.toLowerCase() || "";
+
+                if ((name.includes(nameFilter)) && (typeFilter === "" || type.includes(typeFilter))) {
+                    doc.style.display = "flex";
+                } else {
+                    doc.style.display = "none";
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".doctor-item").forEach(function (item) {
+                item.addEventListener("click", function () {
+                    var url = item.getAttribute("data-url");
+                    if (url) window.location.href = url;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

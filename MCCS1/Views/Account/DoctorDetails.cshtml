@@ -1,0 +1,32 @@
+﻿@model MCCS1.Models.Doctor
+
+@{
+    ViewData["Title"] = "Doctor Details";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h3>Dr. @Model.Users.Fname</h3>
+
+<h4>Available Schedules:</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var schedule in Model.DoctorSchedules)
+        {
+            <tr>
+                <td>@schedule.DayOfWeek</td>
+                <td>@schedule.StartTime.ToString("hh:mm tt")</td>
+                <td>@schedule.EndTime.ToString("hh:mm tt")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("BookAppointment", "Account", new { doctorId = Model.DoctorId })" class="btn btn-success">Book Appointment</a>

@@ -1,0 +1,253 @@
+﻿@* @model List<MCCS1.ViewModels.MotherCardViewModel>
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+    ViewData["Title"] = "واجهة أمهات المتابعة";
+}
+<h2 class="heading">Select a Mother to Add Prenatal Info</h2>
+
+<form method="get" asp-action="SelectMother" class="search-form">
+    <input type="text" name="searchTerm" placeholder="Search by mother name..." class="form-control search-input" />
+    <button type="submit" class="btn btn-primary search-button">Search</button>
+</form>
+
+<br />
+
+<div class="card-container">
+    @foreach (var mother in Model)
+    {
+        <div class="card mother-card">
+            <h3>@mother.FullName</h3>
+            <p><strong>Age:</strong> @mother.Age</p>
+            <p><strong>Mother ID:</strong> @mother.MotherId</p>
+            <p><strong>Health Profile ID:</strong> @mother.HealthProfileId</p>
+            <p><strong>Previous Prenatal Records:</strong> @mother.PrenatalCount</p>
+            <a asp-controller="Doctor" asp-action="CreatePrenatal" asp-route-motherId="@mother.MotherId" class="btn btn-add">Add Prenatal Info</a>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .heading {
+        color: #0b4f6c;
+        margin-bottom: 20px;
+    }
+
+    .search-form {
+        margin-bottom: 15px;
+    }
+
+    .search-input {
+        width: 300px;
+        display: inline-block;
+        padding: 8px;
+        margin-right: 10px;
+        border: 1px solid #a3cce9;
+        border-radius: 5px;
+        background-color: #e6f2fa;
+    }
+
+    .search-button {
+        background-color: #1e90ff;
+        border: none;
+        padding: 8px 16px;
+        color: white;
+        border-radius: 5px;
+    }
+
+        .search-button:hover {
+            background-color: #0b6fc2;
+        }
+
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .mother-card {
+        width: 250px;
+        background-color: #e6f7ff;
+        border: 1px solid #a3d5f7;
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .mother-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mother-card h3 {
+            color: #0a3d62;
+            margin-bottom: 10px;
+        }
+
+        .mother-card p {
+            margin: 4px 0;
+            color: #333;
+        }
+
+    .btn-add {
+        display: inline-block;
+        margin-top: 10px;
+        background-color: #00aaff;
+        color: white;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+        .btn-add:hover {
+            background-color: #0077b6;
+        }
+</style> *@
+
+
+@model List<MCCS1.ViewModels.MotherCardViewModel>
+
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+    ViewData["Title"] = "واجهة أمهات المتابعة";
+}
+
+<div class="container py-4" dir="rtl">
+    <h2 class="heading text-end">اختر أم لإضافة بيانات متابعة الحمل</h2>
+
+    @* <form method="get" asp-action="SelectMother" class="search-form d-flex gap-2 justify-content-end mb-4 flex-row-reverse">
+        <input type="text" name="searchTerm" placeholder="ابحث باسم الأم..." class="form-control search-input" />
+        <button type="submit" class="btn search-button">بحث</button>
+    </form> *@
+    <form method="get" asp-action="SelectMother" class="search-form d-flex gap-2 justify-content-start mb-4" style="direction: rtl;">
+        <input type="text" name="searchTerm" placeholder="ابحث باسم الأم..." class="form-control search-input" />
+        <button type="submit" class="btn search-button">بحث</button>
+        <div style="direction: ltr;">
+            <a asp-controller="Doctor" asp-action="PrenatalMothers"
+               class="btn gradient-btn text-white fw-bold"
+               style="padding: 8px 20px; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px;margin-right:370px">
+                <span style="font-size: 1.2rem;">&#x21A9;</span>
+                <span>رجوع</span>
+            </a>
+        </div>
+    </form>
+
+
+
+
+    <div class="card-container">
+        @foreach (var mother in Model)
+        {
+            <div class="card mother-card text-end">
+                <h3>@mother.FullName</h3>
+                <p><strong>العمر:</strong> @mother.Age</p>
+                @* <p><strong>رقم الأم:</strong> @mother.MotherId</p> *@
+                @* <p><strong>معرف الملف الصحي:</strong> @mother.HealthProfileId</p> *@
+                <p><strong>عدد زيارات المتابعة السابقة:</strong> @mother.PrenatalCount</p>
+                <a asp-controller="Doctor" asp-action="CreatePrenatal" asp-route-motherId="@mother.MotherId" class="btn btn-add">إضافة متابعة جديدة</a>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .heading {
+        color: #0f2c54;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .search-input {
+        width: 300px;
+        padding: 10px;
+        border: 1px solid #3d8fb1;
+        border-radius: 8px;
+        background-color: #f1faff;
+        text-align: right; /* النص في الحقل من اليمين */
+        direction: rtl;
+    }
+
+    .search-button {
+        background-color: #0f2c54;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        .search-button:hover {
+            background-color: #0c1e3d;
+        }
+
+
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    .mother-card {
+        width: 270px;
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .mother-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .mother-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .mother-card p {
+            margin: 6px 0;
+            font-size: 1rem;
+            color: #f1faff;
+        }
+
+    .btn-add {
+        background-color: #ffffff;
+        color: #0f2c54;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+        .btn-add:hover {
+            background-color: #d3e7f1;
+            color: #0c1e3d;
+        }
+
+    .gradient-btn {
+        background: linear-gradient(to right, #3d8fb1, #0f2c54);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        color: white;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+</style>

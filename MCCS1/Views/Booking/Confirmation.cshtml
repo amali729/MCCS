@@ -1,0 +1,8 @@
+﻿@model MCCS1.Models.AppointmentBooking
+@{
+    Layout = null;
+}
+<h2>تم تأكيد الحجز!</h2>
+<p>الطبيب: @Model.Doctor.Users.Fname @Model.Doctor.Users.Lname</p>
+<p>التاريخ والوقت: @Model.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</p>
+<a href="/Booking/MyAppointments">عرض مواعيدي</a>

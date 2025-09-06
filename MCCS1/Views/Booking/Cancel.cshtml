@@ -1,0 +1,20 @@
+﻿@model MCCS1.Models.AppointmentBooking
+@{
+    Layout = null;
+}
+@{
+    ViewData["Title"] = "إلغاء الموعد";
+}
+
+<h2>هل أنت متأكد أنك تريد إلغاء هذا الموعد؟</h2>
+
+<div>
+    <p><strong>الطبيب:</strong> @Model.Doctor.Users.Fname @Model.Doctor.Users.Lname</p>
+    <p><strong>التاريخ والوقت:</strong> @Model.AppointmentDate.ToString("yyyy-MM-dd HH:mm")</p>
+</div>
+
+<form asp-action="Cancel" method="post">
+    <input type="hidden" asp-for="AppointmentId" />
+    <button type="submit" class="btn btn-danger">تأكيد الإلغاء</button>
+    <a asp-action="MyAppointments" class="btn btn-secondary">تراجع</a>
+</form>

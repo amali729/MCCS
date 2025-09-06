@@ -1,0 +1,175 @@
+﻿@{
+    Layout = "/Views/Shared/AdminLayout.cshtml";
+    // قم بتعريف المتغيرات هنا للوصول السهل إليها في JavaScript
+    var usersCount = ViewBag.UsersCount ?? 0; // استخدام ?? 0 لتجنب الأخطاء إذا كانت القيمة null
+    var reportsCount = ViewBag.ReportsCount ?? 0;
+    var healthProfilesCount = ViewBag.healthProfilesCount ?? 0;
+}
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .admin-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        border: none;
+        border-radius: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .admin-card .card-body {
+            text-align: right;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .admin-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ffffffcc;
+        }
+
+        .admin-card .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-card .card-text {
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .admin-card .btn {
+            align-self: flex-start;
+        }
+
+    /* تنسيق الرسم البياني */
+    #adminChart {
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+</style>
+<div class="container-sm py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">
+        <i class=""></i> لوحة تحكم الأدمن
+    </h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-users-cog"></i>
+                        <h5 class="card-title">إدارة المستخدمين</h5>
+                        <p class="card-text">تحكم كامل بالمستخدمين، تعديل أو حذف بياناتهم.</p>
+                    </div>
+                    <a href="/Admin/Users" class="btn btn-light btn-sm rounded-pill px-4">إدارة</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-file-alt"></i>
+                        <h5 class="card-title">إنشاء تقرير إحصائي</h5>
+                        <p class="card-text">إنشاء تقارير مفصلة لعرض إحصائيات النظام .</p>
+                    </div>
+                    <a href="/Admin/ReportTypes" class="btn btn-light btn-sm rounded-pill px-4">إنشاء</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-book-open"></i>
+                        <h5 class="card-title">عرض التقارير</h5>
+                        <p class="card-text">استعراض كافة التقارير السابقة والبحث عنها.</p>
+                    </div>
+                    <a href="/Admin/ReportEntries" class="btn btn-light btn-sm rounded-pill px-4">عرض</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h4 class="text-end fw-bold mb-3" style="color:#0f2c54;">إحصائيات عامة</h4>
+        <canvas id="adminChart" width="600" height="300"></canvas>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('adminChart').getContext('2d');
+        const adminChart = new Chart(ctx, {
+            type: 'bar', // يمكن تغييره إلى 'pie' أو 'line'
+            data: {
+                labels: ['المستخدمون', 'التقارير', 'الملفات الصحية'],
+                datasets: [{
+                    label: 'عدد العناصر',
+                    // **هنا يتم جلب البيانات من ViewBag**
+                    data: [@usersCount, @reportsCount, @healthProfilesCount],
+                    backgroundColor: [
+                        '#0f2c54',
+                        '#3d8fb1',
+                        '#79c2d0'
+                    ],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: {
+                                family: 'Tajawal'
+                            }
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'إحصائيات لوحة التحكم',
+                        font: {
+                            size: 18,
+                            family: 'Tajawal'
+                        }
+                    }
+                },
+                      scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 20
+                    },
+                    // التعديلات الجديدة تبدأ من هنا
+                    max: 200 // هذا سيجعل أقصى قيمة للمحور Y هي 100
+                    // التعديلات الجديدة تنتهي هنا
+                }
+                                     }
+            }
+        });
+    });
+</script>

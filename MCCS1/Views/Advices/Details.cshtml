@@ -1,0 +1,164 @@
+﻿@model MCCS1.Models.Advice
+
+@{
+    ViewData["Title"] = "تفاصيل النصيحة";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+        }
+
+        .header {
+            background-color: #3d8fb1;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid #2d6b87;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .advice-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3d8fb1;
+            margin-bottom: 20px;
+        }
+
+        .advice-content {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .rating-label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .rating-stars {
+            font-size: 28px;
+            cursor: pointer;
+            color: #ccc;
+        }
+
+            .rating-stars .filled {
+                color: #f5b301;
+            }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            margin-top: 60px;
+        }
+
+
+        .back-btn {
+            display: inline-block;
+            background-color: #2c6d88;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+            .back-btn:hover {
+                background-color: #337a94;
+                transform: translateX(-5px);
+                color: #fff;
+                transform: scale(1.05); /* تكبير بسيط عند المرور */
+            }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>نظام رعاية الأمومة والطفولة</h1>
+        <p>تفاصيل النصيحة الطبية</p>
+        <div>
+            <a href="@Url.Action("Index", "advices")" class="back-btn">
+                ← العودة إلى النصائح
+            </a>
+        </div>
+      
+    </div>
+
+    <div class="container">
+        <h2 class="advice-title">@Model.Title</h2>
+        <p class="advice-content">@Model.Content</p>
+
+        <div class="rating-section">
+            <p class="rating-label">قيّم هذه النصيحة:</p>
+            <div class="rating-stars" data-advice-id="@Model.AdvicesId">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <span class="star @(i <= Model.Rating ? "filled" : "")" data-value="@i">★</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        جميع الحقوق محفوظة &copy; 2025 - نظام رعاية الأمومة والطفولة
+    </div>
+
+    <script>
+        const stars = document.querySelectorAll('.star');
+
+        stars.forEach(star => {
+            star.addEventListener('click', function () {
+                const selectedRating = parseInt(this.getAttribute('data-value'));
+                const adviceId = this.closest('.rating-stars').getAttribute('data-advice-id');
+
+                // تحديث النجوم في الواجهة
+                stars.forEach((s, i) => {
+                    s.classList.toggle('filled', i < selectedRating);
+                });
+
+                // إرسال التقييم إلى السيرفر
+                fetch('/Advices/UpdateRating', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        adviceId: adviceId,
+                        rating: selectedRating
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success) {
+                        alert("حدث خطأ أثناء حفظ التقييم.");
+                    }
+                })
+                .catch(error => {
+                    alert("خطأ في الاتصال بالسيرفر.");
+                    console.error(error);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

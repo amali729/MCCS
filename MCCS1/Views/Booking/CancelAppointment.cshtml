@@ -1,0 +1,140 @@
+﻿@* @model MCCS1.Models.AppointmentBooking *@
+
+@* @{ *@
+@*     ViewData["Title"] = "تأكيد إلغاء الحجز"; *@
+@*     Layout = null; // تأكد من وجود هذا الملف أو استخدم المسار الصحيح عندك *@
+@* } *@
+
+@* <div class="container mt-5" dir="rtl"> *@
+@*     <div class="card border-danger shadow-lg"> *@
+@*         <div class="card-header bg-danger text-white"> *@
+@*             <h4 class="mb-0"><i class="fas fa-exclamation-circle"></i> تأكيد إلغاء الحجز</h4> *@
+@*         </div> *@
+@*         <div class="card-body"> *@
+@*             <div class="text-center mb-4"> *@
+@*                 <i class="fas fa-times-circle fa-5x text-danger"></i> *@
+@*             </div> *@
+@*             <p class="lead text-center"> *@
+@*                 هل أنت متأكد أنك تريد <strong>إلغاء</strong> الحجز مع الدكتور *@
+@*                 <span class="text-primary">@Model.Doctor.Users.Fname</span> *@
+@*                 بتاريخ *@
+@*                 <span class="text-primary">@Model.AppointmentDate.ToString("yyyy-MM-dd")</span>؟ *@
+@*             </p> *@
+
+@*             <form asp-action="CancelAppointmentConfirmed" method="post"> *@
+@*                 <input type="hidden" name="id" value="@Model.AppointmentId" /> *@
+
+@*                 <div class="d-flex justify-content-center mt-4"> *@
+@*                     <button type="submit" class="btn btn-danger btn-lg me-2"> *@
+@*                         <i class="fas fa-check-circle"></i> نعم، إلغاء الحجز *@
+@*                     </button> *@
+@*                     <a asp-action="MyAppointments" class="btn btn-secondary btn-lg"> *@
+@*                         <i class="fas fa-arrow-left"></i> لا، الرجوع إلى المواعيد *@
+@*                     </a> *@
+@*                 </div> *@
+@*             </form> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+@* <!-- إضافات Bootstrap و Font Awesome لتنسيق الأيقونات --> *@
+@* @section Scripts { *@
+@*     <script src="https://kit.fontawesome.com/a076d05399.js"></script> *@
+@* } *@
+
+
+@model MCCS1.Models.AppointmentBooking
+
+@{
+    ViewData["Title"] = "تأكيد إلغاء الحجز";
+    Layout = null; // استخدم "_Layout.cshtml" إن أردت دمجها مع بقية الصفحات
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        body {
+            background: linear-gradient(to left, #fff5f5, #ffe5e5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .cancel-container {
+            max-width: 600px;
+            margin: 80px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+            .cancel-container h4 {
+                font-weight: bold;
+            }
+
+        .cancel-icon {
+            font-size: 5rem;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+
+        .cancel-buttons .btn {
+            width: 200px;
+            font-size: 18px;
+        }
+
+        .btn-danger:hover {
+            background-color: #bb2d3b;
+        }
+
+        .btn-secondary:hover {
+            background-color: #6c757d;
+        }
+
+        .text-primary {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cancel-container">
+        <div class="cancel-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+
+        <h4 class="mb-4">هل أنت متأكد من إلغاء الحجز؟</h4>
+
+        <p class="lead">
+            سيتم إلغاء الحجز مع الدكتور
+            <span class="text-primary">@Model.Doctor.Users.Fname</span><br />
+            بتاريخ
+            <span class="text-primary">@Model.AppointmentDate.ToString("yyyy-MM-dd")</span>.
+        </p>
+
+        <form asp-action="CancelAppointmentConfirmed" method="post">
+            <input type="hidden" name="id" value="@Model.AppointmentId" />
+            <div class="cancel-buttons d-flex justify-content-center gap-3 mt-4 flex-wrap">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-check-circle"></i> نعم، إلغاء
+                </button>
+                <a asp-action="MyAppointments" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> الرجوع للمواعيد
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
+

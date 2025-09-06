@@ -1,0 +1,67 @@
+﻿@model MCCS1.Models.Child
+
+@{
+    ViewData["Title"] = "Add Child";
+}
+
+ <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+
+
+<div class="glass-container">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 1000px;">
+        <div class="text-white rounded-top-4 text-center mb-4">
+            <h3 class="mb-1">Add Child Information</h3>
+            <p class="text-white-50 mb-0">Book Appointments, Consult Doctors, and track child growth easily.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="ChildId" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="Fname" class="form-label fw-semibold text-white">First Name</label>
+                            <input asp-for="Fname" class="form-control" placeholder="First Name" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Mname" class="form-label fw-semibold text-white">Middle Name</label>
+                            <input asp-for="Mname" class="form-control" placeholder="Middle Name" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Lname" class="form-label fw-semibold text-white">Last Name</label>
+                            <input asp-for="Lname" class="form-control" placeholder="Last Name" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Sex" class="form-label fw-semibold text-white">Gender</label>
+                            <select asp-for="Sex" class="form-select">
+                                <option value="">-- Select Gender --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                     
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="DateOfBirth" class="form-label fw-semibold text-white">Date of Birth</label>
+                            <input asp-for="DateOfBirth" type="date" class="form-control" />
+                        </div>
+                       
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary-custom btn-lg shadow">
+                            <i class="bi bi-save me-2"></i> Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

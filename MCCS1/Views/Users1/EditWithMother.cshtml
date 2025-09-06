@@ -1,0 +1,52 @@
+﻿@model MCCS1.ViewModels.UserMotherViewModel
+<link rel="stylesheet" href="~/css/mystyle.css" />
+
+@{
+    Layout = null;
+}
+<h2>Edit Info</h2>
+
+<form asp-action="EditWithMother" method="post">
+    <div class="form-group">
+        <label asp-for="FName"></label>
+        <input asp-for="FName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="MName"></label>
+        <input asp-for="MName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="LName"></label>
+        <input asp-for="LName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Age"></label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Streate"></label>
+        <input asp-for="Streate" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="City"></label>
+        <input asp-for="City" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber" class="form-control" />
+    </div>
+
+
+    <div class="form-group">
+        <label asp-for="PreviousBirths"></label>
+        <input asp-for="PreviousBirths" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="NumerOfChildren"></label>
+        <input asp-for="NumerOfChildren" class="form-control" />
+    </div>
+
+    <button type="submit" class="visit-button">Save</button>
+    <a asp-action="DetailsWithMother" asp-route-id="@ViewBag.UserId" class="btn btn-secondary">Cancel</a>
+</form>
+

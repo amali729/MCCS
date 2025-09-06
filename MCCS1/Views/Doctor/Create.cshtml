@@ -1,0 +1,29 @@
+﻿@model MCCS1.ViewModels.CreateVaccinationCart1ViewModel
+
+<form asp-action="Create" method="post">
+    <label>Child</label>
+    <select asp-for="ChildId" asp-items="Model.ChildrenList" class="form-control"></select>
+
+    <label>Vaccine</label>
+    <select asp-for="VaccinesId" asp-items="Model.VaccinesList" class="form-control"></select>
+
+    <label>Doctor (Optional)</label>
+    <select asp-for="DoctorId" asp-items="Model.DoctorsList" class="form-control">
+        <option value="">-- Select Doctor --</option>
+    </select>
+
+    <label>Health Profile ID</label>
+    <input asp-for="HealthProfileId" class="form-control" />
+
+    <label>Name of Facility</label>
+    <input asp-for="NameOfFacility" class="form-control" />
+
+    <label>Notes</label>
+    <textarea asp-for="Notes" class="form-control"></textarea>
+
+    <label>Doses</label>
+    <select asp-for="SelectedDoseIds" asp-items="Model.DosesList" class="form-control" multiple></select>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>

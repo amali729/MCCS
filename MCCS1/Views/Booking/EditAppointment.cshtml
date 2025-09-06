@@ -1,0 +1,35 @@
+﻿@model MCCS1.ViewModels.EditAppointmentViewModel
+
+@{
+    ViewData["Title"] = "تعديل الموعد";
+    Layout = null;
+}
+
+<h2>تعديل الموعد</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<form asp-action="EditAppointment" method="post">
+    <div class="form-group">
+        <label for="DoctorId">اختر الطبيب:</label>
+        <select asp-for="DoctorId" class="form-control" asp-items="ViewBag.Doctors">
+            <option value="">-- اختر الطبيب --</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="AppointmentDate">تاريخ الموعد:</label>
+        <input type="date" asp-for="AppointmentDate" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">تعديل الموعد</button>
+    <a href="@Url.Action("Index", "Booking")" class="btn btn-secondary">إلغاء</a>
+</form>

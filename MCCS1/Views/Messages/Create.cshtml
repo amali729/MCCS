@@ -1,0 +1,24 @@
+﻿@model MCCS1.ViewModels.SendMessageViewModel
+
+@{
+    ViewData["Title"] = "إرسال رسالة";
+}
+
+<h1>إرسال رسالة</h1>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="ReceiverId">اختيار الطبيب</label>
+        <select asp-for="ReceiverId" asp-items="ViewBag.Receivers" class="form-control">
+            <option value="">اختر المستقبل</option>
+        </select>
+
+    </div>
+
+    <div class="form-group">
+        <label for="Content">المحتوى</label>
+        <textarea id="Content" name="Content" class="form-control" rows="4" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">إرسال</button>
+</form>

@@ -1,0 +1,517 @@
+﻿@model IEnumerable<MCCS1.Models.MedicalTest>
+
+@{
+    ViewData["Title"] = "الفحوصات الطبية";
+    Layout = null; // Assuming this page is standalone or will be integrated into a layout later
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الفحوصات الطبية مع ترقيم الصفحات</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(to right, #ece9e6, #ffffff); /* Soft gradient background */
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            padding-top: 40px; /* Space from top */
+            padding-bottom: 40px; /* Space from bottom */
+        }
+
+        .container {
+            background-color: #fff;
+            border-radius: 1.5rem; /* Rounded corners for the main container */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Soft, deep shadow */
+            padding: 3rem; /* More generous padding inside container */
+        }
+
+        h2 {
+            color: #0f2c54; /* Dark blue color for headings */
+            font-weight: 700; /* Bold heading */
+            margin-bottom: 1.5rem; /* Space below heading */
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* Align title and icon to the right */
+            gap: 10px; /* Space between icon and text */
+        }
+
+            h2 i {
+                color: #3d8fb1; /* Accent color for icon */
+                font-size: 1.75rem; /* Larger icon size */
+            }
+
+        .btn {
+            border-radius: 0.75rem; /* Rounded buttons */
+            font-weight: 600; /* Slightly bolder button text */
+            padding: 0.75rem 1.5rem; /* Comfortable padding */
+            transition: all 0.3s ease; /* Smooth transitions */
+        }
+
+            .btn:hover {
+                transform: translateY(-2px); /* Slight lift on hover */
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); /* Shadow on hover */
+            }
+
+        /* Specific button colors */
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+
+            .btn-success:hover {
+                background-color: #218838;
+                border-color: #1e7e34;
+            }
+
+        .btn-primary {
+            background-color: #0f2c54; /* Dark blue primary for search */
+            border-color: #0f2c54;
+        }
+
+            .btn-primary:hover {
+                background-color: #1a4270; /* Darker on hover */
+                border-color: #1a4270;
+            }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+            .btn-secondary:hover {
+                background-color: #5a6268;
+                border-color: #545b62;
+            }
+
+        .form-control {
+            border-radius: 0.75rem; /* Rounded input fields */
+            padding: 0.75rem 1rem; /* Comfortable padding */
+            box-shadow: inset 0 1px 3px rgba(0,0,0,.05); /* Subtle inner shadow */
+            border-color: #ced4da;
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+            .form-control:focus {
+                border-color: #3d8fb1; /* Accent color on focus */
+                box-shadow: 0 0 0 0.25rem rgba(61, 143, 177, 0.25); /* Glow effect on focus */
+                outline: none;
+            }
+
+        /* Table styling */
+        .table {
+            margin-top: 2rem; /* Space above the table */
+            border-radius: 1rem; /* Rounded corners for the table itself */
+            overflow: hidden; /* Ensures rounded corners are applied */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Subtle shadow for the table */
+            border: 1px solid #dee2e6; /* Light border around the table */
+            width: 100%; /* Ensure table takes full width */
+            margin-left: auto; /* Center table with auto margins */
+            margin-right: auto;
+        }
+
+            .table thead.table-dark th {
+                background-color: #0f2c54; /* Solid dark blue for table header */
+                color: white;
+                border-color: #0f2c54; /* Match border to background */
+                padding: 1rem;
+                font-size: 1.05rem;
+                font-weight: 700;
+                vertical-align: middle; /* Center text vertically */
+            }
+
+            .table tbody tr {
+                transition: background-color 0.2s ease; /* Smooth hover effect for rows */
+            }
+
+                .table tbody tr:nth-of-type(odd) {
+                    background-color: #f2f2f2; /* Subtle stripe effect for rows */
+                }
+
+                .table tbody tr:hover {
+                    background-color: #e9ecef; /* Lighter highlight on hover */
+                }
+
+            .table tbody td {
+                vertical-align: middle; /* Center cell content vertically */
+                padding: 0.85rem;
+                border-color: #dee2e6;
+            }
+
+            .table .btn-sm {
+                padding: 0.3rem 0.8rem; /* Smaller padding for table buttons */
+                font-size: 0.875rem;
+                border-radius: 0.5rem; /* More rounded for small buttons */
+                margin: 0 0.2rem; /* Space between action buttons */
+            }
+
+            .table .btn-info {
+                background-color: #17a2b8;
+                border-color: #17a2b8;
+                color: white;
+            }
+
+                .table .btn-info:hover {
+                    background-color: #138496;
+                    border-color: #117a8b;
+                }
+
+            .table .btn-danger {
+                background-color: #dc3545;
+                border-color: #dc3545;
+                color: white;
+            }
+
+                .table .btn-danger:hover {
+                    background-color: #c82333;
+                    border-color: #bd2130;
+                }
+
+            .table .btn-warning { /* Added styling for warning/edit button */
+                background-color: #ffc107;
+                border-color: #ffc107;
+                color: #212529; /* Dark text for warning button */
+            }
+
+                .table .btn-warning:hover {
+                    background-color: #e0a800;
+                    border-color: #d39e00;
+                }
+
+        .text-muted {
+            font-style: italic; /* Emphasize "no records" message */
+            color: #6c757d !important;
+            padding: 1.5rem; /* More padding for this row */
+        }
+
+        /* Responsive adjustments */
+        @@media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            /* .form-control, .btn { */
+            /* width: 100%; Remove this rule to allow custom search input width */
+            /* } */
+            .mb-4.row.g-2.justify-content-end {
+                flex-direction: column; /* Stack search elements vertically */
+                align-items: stretch;
+            }
+
+            .col-auto {
+                width: 100%;
+                margin-bottom: 0.5rem; /* Space between stacked search elements */
+            }
+
+            .table-responsive { /* Add a wrapper for horizontal scrolling on small screens */
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        /* Pagination specific styles */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .pagination-button {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #0f2c54;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+            .pagination-button:hover {
+                background-color: #e9ecef;
+                border-color: #d6e0e9;
+            }
+
+            .pagination-button.active {
+                background-color: #0f2c54;
+                color: white;
+                border-color: #0f2c54;
+                font-weight: bold;
+            }
+
+            .pagination-button.disabled {
+                cursor: not-allowed;
+                opacity: 0.5;
+            }
+
+        /* --- NEW/MODIFIED STYLES FOR SEARCH INPUT --- */
+        .search-input-col {
+            flex-grow: 1; /* Allows the column to take up available space */
+            max-width: 400px; /* Set a maximum width for the search input */
+            min-width: 200px; /* Ensure it's not too small on larger screens */
+        }
+
+        /* On larger screens, ensure the search input is wider */
+        @@media (min-width: 769px) {
+            .search-input-col {
+                width: auto; /* Allow auto width based on flex-grow */
+            }
+
+            #searchInput {
+                width: 100%; /* Make input fill its column */
+            }
+        }
+        /* --- END NEW/MODIFIED STYLES --- */
+    </style>
+</head>
+<body>
+
+    <div class="container text-end">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-stethoscope"></i> قائمة الفحوصات الطبية</h2>
+            <a href="/HealthProfile/AddMedicalTest" class="btn btn-success">
+                <i class="fas fa-plus me-2"></i> إضافة فحص جديد
+            </a>
+        </div>
+
+        <form id="searchForm" class="mb-5 row g-3 align-items-center justify-content-end">
+            <div class="col-md-auto search-input-col">
+                <input type="text" id="searchInput" class="form-control" placeholder="بحث (رقم الفحص،  رقم الملف الصحي ، النوع الفحص )..." />
+            </div>
+            <div class="col-md-auto">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search me-2"></i> بحث
+                </button>
+            </div>
+            <div class="col-md-auto">
+                <button type="button" id="clearSearchBtn" class="btn btn-secondary">
+                    <i class="fas fa-redo-alt me-2"></i> مسح البحث
+                </button>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped text-center" id="medicalTestsTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>رقم الفحص</th>
+                        <th>نوع الفحص</th>
+                        <th>النتيجة</th>
+                        <th>الوحدة</th>
+                        <th>التاريخ</th>
+                        <th>رقم الملف الصحي</th>
+                        <th>الخيارات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.MedicalTestId</td>
+                                <td>@item.ExaminationType</td>
+                                <td>@item.Result</td>
+                                <td>@item.MeasruingUnit</td>
+                                <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                                <td>@item.HealthProfileId</td>
+                                <td>
+                                    <a href="/MedicalTests/Details/@item.MedicalTestId" class="btn btn-info btn-sm" title="عرض التفاصيل">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/MedicalTests/Delete/@item.MedicalTestId" class="btn btn-danger btn-sm" title="حذف الفحص"
+                                       onclick="return confirm('هل أنت متأكد أنك تريد حذف هذا الفحص؟');">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-muted" id="noDataRow">
+                                <i class="fas fa-exclamation-circle me-2"></i> لا توجد فحوصات مطابقة أو لا توجد بيانات.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-container" id="paginationControls">
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const table = document.getElementById("medicalTestsTable");
+            const tbody = table.querySelector("tbody");
+            // Store all original rows from the server
+            const allOriginalRows = Array.from(tbody.querySelectorAll("tr"));
+            const noDataRow = document.getElementById("noDataRow"); // Get the no data row if it exists
+
+            const paginationControls = document.getElementById("paginationControls");
+            const rowsPerPage = 10;
+            let currentPage = 1;
+            let filteredRows = []; // This array will hold rows visible after filtering (search)
+
+            const searchInput = document.getElementById("searchInput");
+            const searchForm = document.getElementById("searchForm");
+            const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+            // Function to perform filtering (search)
+            function filterTable() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+
+                // If there's a "no data" row from the server, we need to treat it as empty
+                if (allOriginalRows.length === 1 && allOriginalRows[0].id === 'noDataRow') {
+                    filteredRows = []; // No data to filter
+                } else {
+                    filteredRows = allOriginalRows.filter(row => {
+                        // Skip the "no data" row if it's somehow included in allOriginalRows
+                        if (row.id === 'noDataRow') return false;
+
+                        const medicalTestId = row.cells[0]?.textContent.toLowerCase() || '';
+                        const examinationType = row.cells[1]?.textContent.toLowerCase() || '';
+                        const healthProfileId = row.cells[5]?.textContent.toLowerCase() || ''; // Assuming HealthProfileId is the 6th column (index 5)
+
+                        // Check if any of the columns contain the search term
+                        return medicalTestId.includes(searchTerm) ||
+                               examinationType.includes(searchTerm) ||
+                               healthProfileId.includes(searchTerm);
+                    });
+                }
+
+                currentPage = 1; // Reset to first page after filtering
+                updateTableDisplay();
+            }
+
+            // Function to update the table display (show/hide rows) and pagination controls
+            function updateTableDisplay() {
+                // Hide the original "no data" row if it exists
+                if (noDataRow) {
+                    noDataRow.style.display = 'none';
+                }
+
+                if (filteredRows.length === 0) {
+                    // If no results after filter, show a new "No matching data" row
+                    let currentNoDataRow = document.getElementById('noDataRow'); // Check again in case it was created
+                    if (!currentNoDataRow) { // Create it if it doesn't exist (e.g. if model had data, but search returns nothing)
+                         currentNoDataRow = tbody.insertRow();
+                         currentNoDataRow.id = 'noDataRow';
+                         currentNoDataRow.classList.add('text-muted');
+                         const cell = currentNoDataRow.insertCell();
+                         cell.colSpan = 7; // Span all columns
+                         currentNoDataRow.appendChild(cell); // Append cell to row
+                         tbody.appendChild(currentNoDataRow); // Append row to tbody
+                    }
+                    currentNoDataRow.cells[0].innerHTML = '<i class="fas fa-exclamation-circle me-2"></i> لا توجد فحوصات مطابقة لبحثك.';
+                    currentNoDataRow.style.display = ''; // Show the "no data" row
+                    paginationControls.style.display = 'none'; // Hide pagination
+                    return;
+                } else {
+                     // Ensure the original "no data" row is hidden if there are filtered results
+                     if (noDataRow) {
+                         noDataRow.style.display = 'none';
+                     }
+                }
+
+                // Hide all rows initially for the current display cycle
+                allOriginalRows.forEach(row => row.style.display = 'none');
+
+                // Calculate start and end index for the current page from filteredRows
+                const startIndex = (currentPage - 1) * rowsPerPage;
+                const endIndex = startIndex + rowsPerPage;
+
+                // Display only rows for the current page from the filtered results
+                for (let i = startIndex; i < endIndex && i < filteredRows.length; i++) {
+                    filteredRows[i].style.display = ''; // Show filtered row
+                }
+
+                // Update pagination buttons based on filteredRows
+                updatePaginationButtons();
+            }
+
+            // Function to update pagination buttons based on filteredRows
+            function updatePaginationButtons() {
+                paginationControls.innerHTML = ''; // Clear existing buttons
+                const numPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+                if (numPages <= 1 && filteredRows.length > 0) { // Hide pagination if only one page of results
+                    paginationControls.style.display = 'none';
+                    return;
+                } else if (filteredRows.length === 0) { // If no results at all
+                     paginationControls.style.display = 'none';
+                     return;
+                }
+
+                paginationControls.style.display = 'flex'; // Show pagination
+
+                // Previous button
+                const prevButton = document.createElement('button');
+                prevButton.classList.add('pagination-button');
+                prevButton.textContent = 'السابق';
+                prevButton.classList.toggle('disabled', currentPage === 1);
+                prevButton.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        updateTableDisplay();
+                    }
+                });
+                paginationControls.appendChild(prevButton);
+
+                // Page number buttons
+                for (let i = 1; i <= numPages; i++) {
+                    const button = document.createElement('button');
+                    button.classList.add('pagination-button');
+                    button.textContent = i;
+                    button.classList.toggle('active', i === currentPage);
+                    button.addEventListener('click', () => {
+                        currentPage = i;
+                        updateTableDisplay();
+                    });
+                    paginationControls.appendChild(button);
+                }
+
+                // Next button
+                const nextButton = document.createElement('button');
+                nextButton.classList.add('pagination-button');
+                nextButton.textContent = 'التالي';
+                nextButton.classList.toggle('disabled', currentPage === numPages);
+                nextButton.addEventListener('click', () => {
+                    if (currentPage < numPages) {
+                        currentPage++;
+                        updateTableDisplay();
+                    }
+                });
+                paginationControls.appendChild(nextButton);
+            }
+
+            // Event Listeners for Search and Clear
+            searchForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent default form submission (page reload)
+                filterTable();
+            });
+
+            clearSearchBtn.addEventListener('click', function() {
+                searchInput.value = ''; // Clear search input
+                filterTable(); // Re-filter to show all original data
+            });
+
+            // Initial load: set filteredRows to allOriginalRows and display the first page
+            filterTable(); // This will perform the initial display and pagination setup
+        });
+    </script>
+</body>
+</html>

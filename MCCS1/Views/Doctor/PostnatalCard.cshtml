@@ -1,0 +1,91 @@
+﻿@model MCCS1.ViewModels.PostnatalCardViewModel
+@{
+    ViewData["Title"] = "Postnatal Card";
+}
+
+<h2>Postnatal Card</h2>
+
+
+
+@if (Model.Birth != null)
+{
+    <section>
+        <h3>Birth Info</h3>
+        <p><strong>Type of Birth:</strong> @Model.Birth.TypeOfBirth</p>
+        <p><strong>Date:</strong> @Model.Birth.DateOfBirth.ToShortDateString()</p>
+        <p><strong>Place:</strong> @Model.Birth.PlaceOfBirth</p>
+        <p><strong>Folic Acid:</strong> @(Model.Birth.FolicAcid ? "Yes" : "No")</p>
+    </section>
+
+    <section>
+        <h3>Newborns</h3>
+        @if (Model.Newborns.Any())
+        {
+            <ul>
+                @foreach (var nb in Model.Newborns)
+                {
+                    <li>
+                        <strong>Birth #@nb.NumberOfBirths</strong> - @nb.BirthResult
+                        <br />
+                        Weight: @nb.Weights kg, Height: @nb.Height cm, Nutrition: @nb.Nutrition
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No newborn records.</p>
+        }
+    </section>
+
+    <section>
+        <h3>Postnatal Visits</h3>
+        @if (Model.PostnatalVisits.Any())
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>MUAC</th>
+                        <th>Hemoglobin</th>
+                        <th>Previous Visits</th>
+                        <th>Complications</th>
+                        <th>Interventions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var visit in Model.PostnatalVisits)
+                    {
+                        <tr>
+                            <td>@visit.CurrentDates.ToShortDateString()</td>
+                            <td>@visit.Muac</td>
+                            <td>@visit.Hemoglobin</td>
+                            <td>@visit.PreviousVisits</td>
+                            <td>
+                                @foreach (var comp in visit.Complications)
+                                {
+                                    <div>@comp.Reason</div>
+                                }
+                            </td>
+                            <td>
+                                @foreach (var intv in visit.Interventions)
+                                {
+                                    <div>@intv.Reason</div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No postnatal visits recorded.</p>
+        }
+    </section>
+}
+else
+{
+    <p>No birth record found for this health profile.</p>
+}
+

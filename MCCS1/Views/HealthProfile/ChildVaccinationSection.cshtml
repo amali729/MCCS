@@ -1,0 +1,317 @@
+﻿@* @model MCCS1.ViewModels.ChildVaccinationViewModel *@
+@* @{ *@
+@*     ViewData["Title"] = "Child Vaccination"; *@
+@* } *@
+
+@* <div class="child-vaccination-container"> *@
+@*     <!-- Left: Children List --> *@
+@*     <div class="child-list"> *@
+@*         <h3><a href="/HealthProfile/VaccinationSchedule">standred vaccination program</a></h3> *@
+@*         <h3>Children</h3> *@
+@*         <ul> *@
+@*             @foreach (var child in Model.Children) *@
+@*             { *@
+@*                 var isSelected = Model.SelectedChildId == child.ChildId; *@
+@*                 <li> *@
+@*                     <a href="@Url.Action("ChildVaccinationSection", new { childId = child.ChildId })" *@
+@*                        style="@(isSelected ? "font-weight: bold; color: darkgreen;" : "")"> *@
+@*                         @child.FullName *@
+@*                     </a> *@
+
+@*                 </li> *@
+@*             } *@
+@*         </ul> *@
+
+@*     </div> *@
+
+@*     <!-- Right: Selected Child Details & Vaccines --> *@
+@*     <div class="child-details"> *@
+@*         @if (Model.SelectedChild != null) *@
+@*         { *@
+@*             <h2>@Model.SelectedChild.FullName (@Model.SelectedChild.Sex)</h2> *@
+@*             <p><strong>Age:</strong> @Model.SelectedChild.Age</p> *@
+@*             <p><strong>Date of Birth:</strong> @Model.SelectedChild.DateOfBirth.ToShortDateString()</p> *@
+@*             <hr /> *@
+@*         } *@
+
+@*         <h3>Vaccination Records</h3> *@
+@*         <form method="get" asp-action="ChildVaccinationSection" style="margin-bottom: 20px;"> *@
+@*             <input type="hidden" name="childId" value="@Model.SelectedChildId" /> *@
+@*             <input type="text" name="search" placeholder="Search by vaccine..." value="@(Context.Request.Query["search"])" /> *@
+@*             <button type="submit">Search</button> *@
+@*         </form> *@
+
+
+@*         @if (!Model.VaccinationRecords.Any()) *@
+@*         { *@
+@*             <p>No vaccination records found.</p> *@
+@*         } *@
+@*         else *@
+@*         { *@
+@*             foreach (var record in Model.VaccinationRecords) *@
+@*             { *@
+@*                 <div class="vaccination-card" > *@
+@*                     <p><strong>Vaccine:</strong> @record.VaccineName</p> *@
+@*                     <p><strong>Age Category:</strong> @record.AgeCategory</p> *@
+@*                     <p><strong>Date of Dose:</strong> @record.DoseDate.ToShortDateString()</p> *@
+@*                     <p><strong>Date of Back:</strong> @record.DateOfBack.ToShortDateString()</p> *@
+@*                     <p><strong>Facility:</strong> @record.NameOfFacility</p> *@
+@*                     <p><strong>Doctor:</strong> @record.DoctorName</p> *@
+@*                 </div> *@
+@*             } *@
+@*         } *@
+@*     </div> *@
+@* </div> *@
+
+@model MCCS1.ViewModels.ChildVaccinationViewModel
+@{
+    ViewData["Title"] = "سجلات تطعيم الطفل";
+    Layout = null;
+}
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+        background-color: #f4fafd;
+        color: #333;
+        direction: rtl;
+        text-align: right;
+        line-height: 1.9;
+    }
+
+
+
+    .main-header {
+        background-color: #3d8fb1;
+        color: #fff;
+        padding: 30px 15px;
+        text-align: center;
+        border-radius: 0 0 20px 20px;
+        margin-bottom: 30px;
+    }
+
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .main-header p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+    .child-vaccination-container {
+        display: flex;
+        gap: 40px;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .child-list {
+        width: 30%;
+        background: #f0faff;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+        .child-list h3 {
+            color: #3d8fb1;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .child-list a {
+            display: block;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            border: 1px solid #d0e9f1;
+            color: #3d8fb1;
+            transition: all 0.3s ease;
+        }
+
+            .child-list a:hover {
+                background-color: #3d8fb1;
+                color: #fff;
+            }
+
+    .child-details {
+        width: 70%;
+    }
+
+        .child-details h2 {
+            font-size: 26px;
+            color: #3d8fb1;
+            margin-bottom: 10px;
+        }
+
+        .child-details p {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .child-details hr {
+            border-top: 2px solid #3d8fb1;
+            margin: 25px 0;
+        }
+
+    form {
+        margin-bottom: 30px;
+        display: flex;
+        gap: 10px;
+    }
+
+        form input[type="text"] {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+        }
+
+        form button {
+            background-color: #3d8fb1;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+            form button:hover {
+                background-color: #2a6d85;
+            }
+
+    .vaccination-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(6px);
+        border: 1px solid #d7eaf2;
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+        .vaccination-card p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+
+    .back-btn {
+        display: inline-block;
+        background-color: #2c6d88;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+        .back-btn:hover {
+            background-color: #337a94;
+            transform: translateX(-5px);
+            color: #fff;
+            transform: scale(1.05); /* تكبير بسيط عند المرور */
+        }
+
+    footer {
+        background-color: #3d8fb1;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+    }
+
+    .footer {
+        background-color: #3d8fb1;
+    }
+
+    
+</style>
+
+    <section class="hero-section">
+        <div class="main-header">
+            <h1>قسم التطعيم</h1>
+            <p>لمحة شاملة عن صحتك. راقبي أحدث السجلات الطبية، المواعيد، وتفاصيل العناية الشخصية في مكان واحد.</p>
+            <div class="container mt-3">
+                @if (Model.MotherId != null)
+                {
+                    <a asp-controller="Users1" asp-action="DetailsWithMother" asp-route-id="@Model.MotherId" class="back-btn">
+                        العودة الى سجلات طبية
+                    </a>
+                }
+
+            </div>
+        </div>
+    </section>
+
+<div class="child-vaccination-container">
+    <!-- قائمة الأطفال -->
+    <div class="child-list">
+        <h3><a href="/HealthProfile/VaccinationSchedule">برنامج التطعيم الأساسي</a></h3>
+        <h3>الأطفال</h3>
+        @foreach (var child in Model.Children)
+        {
+            var isSelected = Model.SelectedChildId == child.ChildId;
+            <a href="@Url.Action("ChildVaccinationSection", new { childId = child.ChildId })"
+               style="@(isSelected ? "background-color: #3d8fb1; color: white;" : "")">
+                @child.FullName
+            </a>
+        }
+    </div>
+
+    <!-- تفاصيل الطفل -->
+    <div class="child-details">
+        @if (Model.SelectedChild != null)
+        {
+            <h2>@Model.SelectedChild.FullName (@Model.SelectedChild.Sex)</h2>
+            <p><strong>العمر:</strong> @Model.SelectedChild.Age</p>
+            <p><strong>تاريخ الميلاد:</strong> @Model.SelectedChild.DateOfBirth.ToShortDateString()</p>
+            <hr />
+        }
+
+        <h3 style="color:#3d8fb1;">سجلات التطعيم</h3>
+        <form method="get" asp-action="ChildVaccinationSection">
+            <input type="hidden" name="childId" value="@Model.SelectedChildId" />
+            <input type="text" name="search" placeholder="ابحث باسم اللقاح..." value="@(Context.Request.Query["search"])" />
+            <button type="submit">بحث</button>
+        </form>
+
+        @if (!Model.VaccinationRecords.Any())
+        {
+            <p>لا توجد سجلات تطعيم متاحة لهذا الطفل.</p>
+        }
+        else
+        {
+            foreach (var record in Model.VaccinationRecords)
+            {
+                <div class="vaccination-card">
+                    <p><strong>اللقاح:</strong> @record.VaccineName</p>
+                    @* <p><strong>الفئة العمرية:</strong> @record.AgeCategory</p> *@
+                    <p><strong>تاريخ الجرعة:</strong> @record.DoseDate.ToShortDateString()</p>
+                    <p><strong>موعد المراجعة:</strong> @record.DateOfBack.ToShortDateString()</p>
+                    <p><strong>المنشأة:</strong> @record.NameOfFacility</p>
+                    <p><strong>الطبيب:</strong> @record.DoctorName</p>
+                </div>
+            }
+        }
+    </div>
+</div>
+<footer>
+    © 2025 برنامج رعاية الأم والطفل | جميع الحقوق محفوظة
+</footer>

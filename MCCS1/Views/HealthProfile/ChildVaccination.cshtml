@@ -1,0 +1,276 @@
+﻿<div class="vaccination-container">
+    <div class="child-list">
+        <h4>Children</h4>
+        @foreach (var child in Model.Children)
+        {
+            <form method="get" asp-action="ChildVaccination">
+                <input type="hidden" name="motherId" value="@child.MotherId" />
+                <input type="hidden" name="childId" value="@child.ChildId" />
+                <button type="submit">@child.Fname @child.Lname</button>
+            </form>
+        }
+    </div>
+
+    <div class="child-details">
+        @if (Model.SelectedChild != null)
+        {
+            <h3>General Info</h3>
+            <p><strong>Name:</strong> @Model.SelectedChild.Fname @Model.SelectedChild.Lname</p>
+            <p><strong>Gender:</strong> @Model.SelectedChild.Gender</p>
+            <p><strong>Birth Date:</strong> @Model.SelectedChild.BirthDate.ToShortDateString()</p>
+
+            <h3>Vaccination Records</h3>
+            <table>
+                <tr>
+                    <th>Vaccine</th>
+                    <th>Age Group</th>
+                    <th>Date Given</th>
+                    <th>Return Date</th>
+                    <th>Facility</th>
+                    <th>Doctor</th>
+                    <th>Status</th>
+                </tr>
+                @foreach (var v in Model.VaccinationRecords)
+                {
+                    <tr>
+                        <td>@v.VaccineName</td>
+                        <td>@v.AgeCategory</td>
+                        <td>@v.DateOfDose?.ToShortDateString()</td>
+                        <td>@v.DateOfBack?.ToShortDateString()</td>
+                        <td>@v.FacilityName</td>
+                        <td>@v.DoctorName</td>
+                        <td>
+                            @if (v.IsCompleted)
+                            {
+                                <span class="badge completed">✔️</span>
+                            }
+                            else
+                            {
+                                <span class="badge pending">❌</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+        }
+        else
+        {
+            <p>Select a child to view their vaccination details.</p>
+        }
+    </div>
+</div>
+
+<style>
+.vaccination-container {
+    display: flex;
+}
+.child-list {
+    width: 25%;
+    padding: 10px;
+    background-color: #f2f2f2;
+}
+.child-details {
+    width: 75%;
+    padding: 20px;
+}
+.badge.completed {
+    color: cornflowerblue;
+}
+.badge.pending {
+    color: lightskyblue;
+}
+</style>
+
+
+
+
+
+
+
+@* تأكد من ضبط اللغة العربية في اللAYOUT *@
+@* <div class="vaccination-container"> *@
+@*     <!-- قائمة الأطفال --> *@
+@*     <div class="child-list"> *@
+@*         <h3>الأطفال</h3> *@
+@*         @foreach (var child in Model.Children) *@
+@*         { *@
+@*             <form method="get" asp-action="ChildVaccination" class="child-form"> *@
+@*                 <input type="hidden" name="motherId" value="@child.MotherId" /> *@
+@*                 <input type="hidden" name="childId" value="@child.ChildId" /> *@
+@*                 <button type="submit">@child.Fname @child.Lname</button> *@
+@*             </form> *@
+@*         } *@
+@*     </div> *@
+
+@*     <!-- تفاصيل الطفل والتطعيمات --> *@
+@*     <div class="child-details"> *@
+@*         @if (Model.SelectedChild != null) *@
+@*         { *@
+@*             <div class="info-card"> *@
+@*                 <h3>معلومات عامة</h3> *@
+@*                 <p><strong>الاسم:</strong> @Model.SelectedChild.Fname @Model.SelectedChild.Lname</p> *@
+@*                 <p><strong>الجنس:</strong> @Model.SelectedChild.Gender</p> *@
+@*                 <p><strong>تاريخ الميلاد:</strong> @Model.SelectedChild.BirthDate.ToShortDateString()</p> *@
+@*             </div> *@
+
+@*             <h3 class="section-title">سجل التطعيمات</h3> *@
+@*             <div class="table-container"> *@
+@*                 <table> *@
+@*                     <thead> *@
+@*                         <tr> *@
+@*                             <th>اللقاح</th> *@
+@*                             <th>الفئة العمرية</th> *@
+@*                             <th>تاريخ الجرعة</th> *@
+@*                             <th>تاريخ المراجعة</th> *@
+@*                             <th>المنشأة</th> *@
+@*                             <th>الطبيب</th> *@
+@*                             <th>الحالة</th> *@
+@*                         </tr> *@
+@*                     </thead> *@
+@*                     <tbody> *@
+@*                         @foreach (var v in Model.VaccinationRecords) *@
+@*                         { *@
+@*                             <tr> *@
+@*                                 <td>@v.VaccineName</td> *@
+@*                                 <td>@v.AgeCategory</td> *@
+@*                                 <td>@v.DateOfDose?.ToShortDateString()</td> *@
+@*                                 <td>@v.DateOfBack?.ToShortDateString()</td> *@
+@*                                 <td>@v.FacilityName</td> *@
+@*                                 <td>@v.DoctorName</td> *@
+@*                                 <td> *@
+@*                                     @if (v.IsCompleted) *@
+@*                                     { *@
+@*                                         <span class="badge completed">تم ✅</span> *@
+@*                                     } *@
+@*                                     else *@
+@*                                     { *@
+@*                                         <span class="badge pending">قيد الانتظار ⏳</span> *@
+@*                                     } *@
+@*                                 </td> *@
+@*                             </tr> *@
+@*                         } *@
+@*                     </tbody> *@
+@*                 </table> *@
+@*             </div> *@
+@*         } *@
+@*         else *@
+@*         { *@
+@*             <div class="info-card"> *@
+@*                 <p>يرجى اختيار طفل لعرض تفاصيل التطعيم الخاصة به.</p> *@
+@*             </div> *@
+@*         } *@
+@*     </div> *@
+@* </div> *@
+
+@* <style> *@
+@*     body { *@
+@*         direction: rtl; *@
+@*         font-family: 'Cairo', sans-serif; *@
+@*         background: linear-gradient(135deg, #eaf4f8, #ffffff); *@
+@*         color: #333; *@
+@*         padding: 40px; *@
+@*     } *@
+
+@*     .vaccination-container { *@
+@*         display: flex; *@
+@*         gap: 30px; *@
+@*         padding: 30px; *@
+@*         border-radius: 25px; *@
+@*         background: rgba(255, 255, 255, 0.75); *@
+@*         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); *@
+@*     } *@
+
+@*     .child-list { *@
+@*         width: 25%; *@
+@*         background: #e8f6fb; *@
+@*         padding: 25px; *@
+@*         border-radius: 20px; *@
+@*         box-shadow: inset 0 0 10px rgba(61, 143, 177, 0.15); *@
+@*     } *@
+
+@*         .child-list h3 { *@
+@*             color: #3d8fb1; *@
+@*             margin-bottom: 20px; *@
+@*         } *@
+
+@*     .child-form button { *@
+@*         display: block; *@
+@*         width: 100%; *@
+@*         margin-bottom: 15px; *@
+@*         background-color: #3d8fb1; *@
+@*         color: white; *@
+@*         border: none; *@
+@*         padding: 12px; *@
+@*         border-radius: 15px; *@
+@*         font-size: 16px; *@
+@*         transition: background 0.3s; *@
+@*     } *@
+
+@*         .child-form button:hover { *@
+@*             background-color: #2a6d85; *@
+@*         } *@
+
+@*     .child-details { *@
+@*         width: 75%; *@
+@*     } *@
+
+@*     .info-card { *@
+@*         background: #ffffff; *@
+@*         padding: 20px 25px; *@
+@*         border-radius: 15px; *@
+@*         box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05); *@
+@*         margin-bottom: 25px; *@
+@*     } *@
+
+@*         .info-card h3 { *@
+@*             color: #3d8fb1; *@
+@*             margin-bottom: 15px; *@
+@*         } *@
+
+@*     .section-title { *@
+@*         color: #3d8fb1; *@
+@*         margin: 20px 0 15px; *@
+@*         font-size: 22px; *@
+@*     } *@
+
+@*     .table-container { *@
+@*         overflow-x: auto; *@
+@*     } *@
+
+@*     table { *@
+@*         width: 100%; *@
+@*         border-collapse: collapse; *@
+@*         background: white; *@
+@*         border-radius: 15px; *@
+@*         overflow: hidden; *@
+@*         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); *@
+@*     } *@
+
+@*         table th, table td { *@
+@*             padding: 12px 15px; *@
+@*             text-align: center; *@
+@*             border-bottom: 1px solid #e0e0e0; *@
+@*         } *@
+
+@*         table th { *@
+@*             background-color: #3d8fb1; *@
+@*             color: white; *@
+@*         } *@
+
+@*     .badge { *@
+@*         padding: 5px 12px; *@
+@*         border-radius: 15px; *@
+@*         font-size: 14px; *@
+@*         font-weight: bold; *@
+@*     } *@
+
+@*         .badge.completed { *@
+@*             background-color: #a3e4b7; *@
+@*             color: #1c7a2e; *@
+@*         } *@
+
+@*         .badge.pending { *@
+@*             background-color: #fcd6d6; *@
+@*             color: #b80000; *@
+@*         } *@
+@* </style> *@

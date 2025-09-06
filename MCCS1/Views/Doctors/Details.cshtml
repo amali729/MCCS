@@ -1,0 +1,101 @@
+﻿@model MCCS1.Models.Doctor
+
+
+@{
+    ViewData["Title"] = "Details";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - YourProjectName</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+    <style>
+
+.body{
+             background: radial-gradient(circle, #A1D2FF, #003465);
+        }
+        .profile-header {
+            background-color: #003465;
+            color: #fff;
+            padding: 1.5rem;
+        }
+
+        .profile-img {
+            max-width: 30%;
+            height: auto;
+            border-radius: 50%;
+            border: 3px solid #003465;
+        }
+
+        .profile-title {
+            margin-top: 0.5rem;
+        }
+
+        .profile-details dt {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card shadow">
+            <!-- Card Header -->
+            <div class="card-header profile-header text-center">
+                <h1>Doctor Profile Details</h1>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body">
+                <div class="row">
+                    <!-- Profile Image Section -->
+                    <div class="col-md-4 text-center mb-4">
+                        <!-- Replace the image path below with your actual image if available -->
+                        <img src="~/images/doctor-placeholder.jfif" alt="Doctor Image" class="profile-img" />
+                        <h3 class="profile-title mt-3">
+                            @Html.DisplayFor(model => model.Users.Fname) @Html.DisplayFor(model => model.Users.Lname)
+                        </h3>
+                    </div>
+
+                    <!-- Profile Details Section -->
+                    <div class="col-md-8">
+                        <dl class="row profile-details">
+                            <dt class="col-sm-4">
+                                @Html.DisplayNameFor(model => model.Users.Sex)
+                            </dt>
+                            <dd class="col-sm-8">
+                                @Html.DisplayFor(model => model.Users.Sex)
+                            </dd>
+
+                            <dt class="col-sm-4">
+                                @Html.DisplayNameFor(model => model.Users.Phone)
+                            </dt>
+                            <dd class="col-sm-8">
+                                @Html.DisplayFor(model => model.Users.Phone)
+                            </dd>
+
+                            <dt class="col-sm-4">
+                                @Html.DisplayNameFor(model => model.TypeOfDoctor)
+                            </dt>
+                            <dd class="col-sm-8">
+                                @Html.DisplayFor(model => model.TypeOfDoctor.TypeOfDoctor1)
+                            </dd>
+
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer text-right">
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>

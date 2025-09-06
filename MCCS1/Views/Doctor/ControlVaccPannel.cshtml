@@ -1,0 +1,195 @@
+﻿@{
+    Layout = "/Views/Shared/DoctorVaccLayout.cshtml";
+}
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .doctor-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        border: none;
+        border-radius: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .doctor-card .card-body {
+            text-align: right;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .doctor-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ffffffcc;
+        }
+
+        .doctor-card .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-card .card-text {
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-card .btn {
+            align-self: flex-start;
+        }
+
+    #doctorChart {
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+</style>
+
+<div class="container-sm py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">لوحة تحكم الطبيب</h2>
+
+    <div class="row g-4">
+        <!-- ملفات صحية للأمهات -->
+        <div class="col-md-4">
+            <div class="card doctor-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-file-medical-alt"></i>
+                        <h5 class="card-title">الملف الصحي للأم</h5>
+                        <p class="card-text">عرض وتحديث الحالة الصحية للأم والمتابعة الدورية.</p>
+                    </div>
+                    <a href="/Doctor/MotherHealthProfiles" class="btn btn-light btn-sm rounded-pill px-4">عرض</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ملفات صحية للأطفال -->
+        <div class="col-md-4">
+            <div class="card doctor-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-baby"></i>
+                        <h5 class="card-title">الملف الصحي للطفل</h5>
+                        <p class="card-text">الوصول السريع لحالة الطفل الصحية قبل التطعيم.</p>
+                    </div>
+                    <a href="/Doctor/ChildHealthProfiles" class="btn btn-light btn-sm rounded-pill px-4">عرض</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- سجلات ما بعد الولادة -->
+        <div class="col-md-4">
+            <div class="card doctor-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-notes-medical"></i>
+                        <h5 class="card-title">رعاية ما بعد الولادة</h5>
+                        <p class="card-text">متابعة الأمهات بعد الولادة وضمان الرعاية الكاملة.</p>
+                    </div>
+                    <a href="/Doctor/PostnatalRecords" class="btn btn-light btn-sm rounded-pill px-4">إدارة</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- تقارير واستخدام الموارد -->
+        <div class="col-md-4">
+            <div class="card doctor-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-chart-line"></i>
+                        <h5 class="card-title">تقارير الحالات</h5>
+                        <p class="card-text">توثيق الحالات والموارد كعدد وسائل منع الحمل المستخدمة.</p>
+                    </div>
+                    <a href="/Doctor/Reports" class="btn btn-light btn-sm rounded-pill px-4">عرض</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- التواصل مع الأمهات -->
+        <div class="col-md-4">
+            <div class="card doctor-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-comments"></i>
+                        <h5 class="card-title">التواصل مع الأمهات</h5>
+                        <p class="card-text">إرسال استشارات ومتابعة استفسارات الأمهات عن بُعد.</p>
+                    </div>
+                    <a href="/Doctor/Chat" class="btn btn-light btn-sm rounded-pill px-4">تواصل</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- المواعيد المجدولة -->
+        <div class="col-md-4">
+            <div class="card doctor-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-calendar-check"></i>
+                        <h5 class="card-title">مواعيدي</h5>
+                        <p class="card-text">عرض مواعيد المرضى القادمين وتنظيم جدول الزيارات.</p>
+                    </div>
+                    <a href="/Doctor/Appointments" class="btn btn-light btn-sm rounded-pill px-4">عرض</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الرسم البياني -->
+    <div class="mt-5">
+        <h4 class="text-end fw-bold mb-3" style="color:#0f2c54;">إحصائيات عامة</h4>
+        <canvas id="doctorChart" width="600" height="300"></canvas>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('doctorChart').getContext('2d');
+    const doctorChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['ملفات الأمهات', 'ملفات الأطفال', 'التقارير'],
+            datasets: [{
+                label: 'عدد العناصر',
+                data: [22, 17, 9],
+                backgroundColor: ['#0f2c54', '#3d8fb1', '#79c2d0'],
+                borderRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: { font: { family: 'Tajawal' } }
+                },
+                title: {
+                    display: true,
+                    text: 'إحصائيات الطبيب',
+                    font: {
+                        size: 18,
+                        family: 'Tajawal'
+                    }
+                }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>

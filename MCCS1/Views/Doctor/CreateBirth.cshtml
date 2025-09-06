@@ -1,0 +1,420 @@
+﻿@* @model MCCS1.ViewModels.CreateBirthViewModel
+
+@{
+    ViewData["Title"] = "Create New Birth";
+}
+@if (TempData["ModelErrors"] != null)
+{
+    <div class="alert alert-danger">@TempData["ModelErrors"]</div>
+}
+
+
+<h2 class="form-title">Create New Birth</h2>
+
+<form asp-action="CreateBirth" method="post" class="styled-form">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="MotherId" />
+
+    <fieldset>
+        <legend>Birth Details</legend>
+        <label>Type of Birth:</label>
+        <input asp-for="TypeOfBirth" />
+        <label>Folic Acid:</label>
+        <input asp-for="FolicAcid" type="checkbox" />
+        <label>Result:</label>
+        <input asp-for="Result" />
+        <label>Place of Birth:</label>
+        <input asp-for="PlaceOfBirth" />
+        <label>Date of Birth:</label>
+        <input asp-for="DateOfBirth" type="date" />
+    </fieldset>
+
+    <fieldset>
+        <legend>Newborn(s)</legend>
+        <div id="newborns-container">
+            @for (int i = 0; i < Model.Newborns.Count; i++)
+            {
+                <div class="newborn-entry">
+                    <label>Age:</label>
+                    <input asp-for="Newborns[@i].AgeAtBirth" />
+                    <label>Weight:</label>
+                    <input asp-for="Newborns[@i].Weights" />
+                    <label>Height:</label>
+                    <input asp-for="Newborns[@i].Height" />
+                    <label>Birth Result:</label>
+                    <input asp-for="Newborns[@i].BirthResult" class="form-control" />
+                    <label>Nutrition:</label>
+                    <input asp-for="Newborns[@i].Nutrition" class="form-control" />
+                    <hr />
+                </div>
+            }
+        </div>
+        <button type="button" onclick="addNewborn()" class="add-button">+ Add Another Newborn</button>
+    </fieldset>
+
+    <fieldset>
+        <legend>Postnatal Visit</legend>
+        <label>Previous Visits:</label>
+        <input asp-for="PreviousVisits" />
+        <label>Visit Date:</label>
+        <input asp-for="CurrentDates" type="date" />
+        <label>MUAC:</label>
+        <input asp-for="Muac" />
+        <label>Hemoglobin:</label>
+        <input asp-for="Hemoglobin" />
+    </fieldset>
+
+    <fieldset>
+        <legend>Complications</legend>
+        @foreach (var c in Model.AvailableComplications)
+        {
+            <label class="checkbox-label">
+                <input type="checkbox" name="SelectedComplicationIds" value="@c.ComplicationsId" />
+                @c.Reason
+            </label>
+            <br />
+        }
+    </fieldset>
+
+    <fieldset>
+        <legend>Interventions</legend>
+        @foreach (var i in Model.AvailableInterventions)
+        {
+            <label class="checkbox-label">
+                <input type="checkbox" name="SelectedInterventionIds" value="@i.InterventionsId" />
+                @i.Reason
+            </label>
+            <br />
+        }
+    </fieldset>
+
+    <button type="submit" class="submit-button">💾 Save Birth Record</button>
+</form> *@
+
+@model MCCS1.ViewModels.CreateBirthViewModel
+
+@{
+    ViewData["Title"] = "إنشاء سجل مولود جديد";
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+
+}
+
+@if (TempData["ModelErrors"] != null)
+{
+    <div class="alert alert-danger">@TempData["ModelErrors"]</div>
+}
+
+<h2 class="form-title">إنشاء سجل مولود جديد</h2>
+
+<form asp-action="CreateBirth" method="post" class="styled-form" dir="rtl">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="MotherId" />
+
+    <fieldset>
+        <legend>تفاصيل الولادة</legend>
+
+        <label>نوع الولادة:</label>
+        <select asp-for="TypeOfBirth" class="form-control" asp-items="@(new SelectList(Model.TypeOfBirthOptions))">
+            <option value="">-- اختر نوع الولادة --</option>
+        </select>
+
+        <label>حمض الفوليك:</label>
+        <input asp-for="FolicAcid" type="checkbox" />
+
+        <label>النتيجة:</label>
+        <select asp-for="Result" class="form-control" asp-items="@(new SelectList(Model.ResultOptions))">
+            <option value="">-- اختر النتيجة --</option>
+        </select>
+
+        <label>مكان الولادة:</label>
+        <input asp-for="PlaceOfBirth" class="form-control" />
+
+        <label>تاريخ الولادة:</label>
+        <input asp-for="DateOfBirth" type="date" class="form-control" />
+    </fieldset>
+
+    <fieldset>
+        <legend>المواليد</legend>
+        <div id="newborns-container">
+            @for (int i = 0; i < Model.Newborns.Count; i++)
+            {
+                <div class="newborn-entry">
+                    <label>العمر عند الولادة:</label>
+                    <input asp-for="Newborns[@i].AgeAtBirth" class="form-control" />
+
+                    <label>الوزن:</label>
+                    <input asp-for="Newborns[@i].Weights" class="form-control" />
+
+                    <label>الطول:</label>
+                    <input asp-for="Newborns[@i].Height" class="form-control" />
+
+                    <label>نتيجة الولادة:</label>
+                    <select asp-for="Newborns[@i].BirthResult" class="form-control" asp-items="@(new SelectList(Model.NewbornBirthResultOptions))">
+                        <option value="">-- اختر نتيجة الولادة --</option>
+                    </select>
+
+                    <label>التغذية:</label>
+                    <select asp-for="Newborns[@i].Nutrition" class="form-control" asp-items="@(new SelectList(Model.NewbornNutritionOptions))">
+                        <option value="">-- اختر نوع التغذية --</option>
+                    </select>
+
+                    <hr />
+                </div>
+            }
+        </div>
+        <button type="button" onclick="addNewborn()" class="add-button">+ إضافة مولود جديد</button>
+    </fieldset>
+
+    <fieldset>
+        <legend>زيارة ما بعد الولادة</legend>
+
+        @* <label>عدد الزيارات السابقة:</label>
+        <input asp-for="PreviousVisits" class="form-control" /> *@
+
+        <label>تاريخ الزيارة:</label>
+        <input asp-for="CurrentDates" type="date" class="form-control" />
+
+        <label>قياس MUAC:</label>
+        <input asp-for="Muac" class="form-control" />
+
+        <label>الهيموغلوبين:</label>
+        <input asp-for="Hemoglobin" class="form-control" />
+    </fieldset>
+    <fieldset>
+        <legend>الفحوصات</legend>
+        <label>المضاعفات:</label>
+        <input asp-for="complicationNotes" class="form-control" />
+    </fieldset>
+    <fieldset>
+        <legend>الفحوصات</legend>
+        <label>التدخلات:</label>
+        <input asp-for="interventionNotes" class="form-control" />
+    </fieldset>
+
+    @* <fieldset>
+        <legend>المضاعفات</legend>
+        @foreach (var c in Model.AvailableComplications)
+        {
+            <label class="checkbox-label">
+                <input type="checkbox" name="SelectedComplicationIds" value="@c.ComplicationsId" />
+                @c.Reason
+            </label>
+            <br />
+        }
+    </fieldset> *@
+
+    @* <fieldset>
+        <legend>التدخلات</legend>
+        @foreach (var i in Model.AvailableInterventions)
+        {
+            <label class="checkbox-label">
+                <input type="checkbox" name="SelectedInterventionIds" value="@i.InterventionsId" />
+                @i.Reason
+            </label>
+            <br />
+        }
+    </fieldset> *@
+    <form ... dir="rtl">
+        <div class="button-group">
+            <button type="submit" class="btn btn-gradient">حفظ</button>
+            <a asp-action="MothersWithoutBirths" class="btn btn-cancel">إلغاء</a>
+        </div>
+    </form>
+
+
+
+
+
+
+
+</form>
+
+<style>
+    .btn-gradient {
+        background: linear-gradient(to right, #0f2c54, #3d8fb1);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .btn-cancel {
+        background-color: #dc3545;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    body {
+        font-family: Arial, sans-serif;
+        direction: rtl;
+    }
+
+    .form-title {
+        color: #1f4e79;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .styled-form {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #d0e2f2;
+        border-radius: 12px;
+        background-color: #f4f9fc;
+        box-sizing: border-box;
+    }
+
+    fieldset {
+        border: 1px solid #c4daf1;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 25px;
+        background-color: #eaf3fb;
+    }
+
+    legend {
+        font-weight: bold;
+        color: #0b3c5d;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    input[type="checkbox"] {
+        width: 100%;
+        padding: 6px;
+        margin-top: 3px;
+        border: 1px solid #aacce8;
+        border-radius: 4px;
+        font-size: 14px;
+        box-sizing: border-box;
+        direction: rtl;
+        text-align: right;
+    }
+
+    input[type="checkbox"] {
+        width: auto;
+        margin-top: 10px;
+    }
+
+    .newborn-entry {
+        padding: 10px;
+        margin-top: 15px;
+        background-color: #f0f7fd;
+        border-radius: 8px;
+        border: 1px dashed #8ab6d6;
+    }
+
+    .checkbox-label {
+        margin-left: 10px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .button-group {
+        display: flex !important;
+        justify-content: flex-end !important;
+        gap: 10px;
+        width: 100%;
+    }
+
+
+    .btn-save {
+        padding: 10px 20px;
+        background-color: #0d47a1;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        min-width: 100px;
+        text-align: center;
+    }
+
+        .btn-save:hover {
+            background-color: #08306b;
+        }
+
+    .btn-cancel {
+        padding: 10px 20px;
+        background-color: #d9534f;
+        color: white;
+        font-weight: bold;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 100px;
+        cursor: pointer;
+    }
+
+        .btn-cancel:hover {
+            background-color: #b52b27;
+        }
+</style>
+
+
+<script>
+    function addNewborn() {
+        const index = document.querySelectorAll(".newborn-entry").length;
+        const container = document.getElementById("newborns-container");
+
+        const template = `
+            <div class="newborn-entry">
+                <label>العمر عند الولادة:</label>
+                <input name="Newborns[${index}].AgeAtBirth" type="number" class="form-control" />
+
+                <label>الوزن:</label>
+                <input name="Newborns[${index}].Weights" type="number" class="form-control" />
+
+                <label>الطول:</label>
+                <input name="Newborns[${index}].Height" type="number" class="form-control" />
+
+                <label>نتيجة الولادة:</label>
+                <select name="Newborns[${index}].BirthResult" class="form-control">
+                    <option value="">-- اختر نتيجة الولادة --</option>
+                    @foreach (var option in Model.NewbornBirthResultOptions)
+                    {
+                            <option value="@option">@option</option>
+                    }
+                </select>
+
+                <label>التغذية:</label>
+                <select name="Newborns[${index}].Nutrition" class="form-control">
+                    <option value="">-- اختر نوع التغذية --</option>
+                    @foreach (var option in Model.NewbornNutritionOptions)
+                    {
+                            <option value="@option">@option</option>
+                    }
+                </select>
+
+                <hr />
+            </div>`;
+
+        container.insertAdjacentHTML("beforeend", template);
+    }
+</script>
+

@@ -1,0 +1,158 @@
+﻿@{
+    Layout = "~/Views/Shared/LabLayout.cshtml";
+    ViewData["Title"] = "لوحة تحكم أخصائي المختبر";
+
+    var samplesCount = ViewBag.SamplesCount ?? 0;
+    var testTypeCounts = ViewBag.TestTypeCounts as IEnumerable<dynamic> ?? new List<dynamic>();
+}
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .lab-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        border: none;
+        border-radius: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .lab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .lab-card .card-body {
+            text-align: right;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .lab-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ffffffcc;
+        }
+
+        .lab-card .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .lab-card .card-text {
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .lab-card .btn {
+            align-self: flex-start;
+        }
+
+    /* تنسيق الرسم البياني */
+    #labChart {
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+</style>
+
+<div class="container-sm py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">
+        <i class="fas fa-flask"></i> لوحة تحكم المختبر
+    </h2>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-5">
+            <div class="card lab-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-plus-circle"></i>
+                        <h5 class="card-title">إضافة فحص جديد</h5>
+                        <p class="card-text">أدخل بيانات فحص طبي جديد وأضف العينة المرتبطة به.</p>
+                    </div>
+                    <a href="/HealthProfile/AddMedicalTest" class="btn btn-light btn-sm rounded-pill px-4">إضافة فحص</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card lab-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-list-alt"></i>
+                        <h5 class="card-title">عرض الفحوصات</h5>
+                        <p class="card-text">استعرض جميع الفحوصات، حالتها، نتائجها، وتفاصيلها.</p>
+                    </div>
+                    <a href="/MedicalTests/Index" class="btn btn-light btn-sm rounded-pill px-4">عرض الفحوصات</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h4 class="text-end fw-bold mb-3" style="color:#0f2c54;">إحصائيات الفحوصات حسب النوع (إجمالي العينات: @samplesCount)</h4>
+        <canvas id="labChart" width="600" height="300"></canvas>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const ctx = document.getElementById("labChart").getContext("2d");
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [@Html.Raw(string.Join(",", testTypeCounts.Select(t => $"'{t.Type}'")))],
+                datasets: [{
+                    label: "عدد الفحوصات",
+                    data: [@Html.Raw(string.Join(",", testTypeCounts.Select(t => t.Count)))],
+                    backgroundColor: [
+                        '#0f2c54',
+                        '#3d8fb1',
+                        '#79c2d0',
+                        '#c7ecee',
+                        '#a2d9ce'
+                    ],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: { family: 'Tajawal' }
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: "أنواع الفحوصات",
+                        font: { family: 'Tajawal', size: 18 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    },
+                    x: {
+                        ticks: {
+                            font: { family: 'Tajawal' }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>

@@ -1,0 +1,106 @@
+﻿@{
+    Layout = "/Views/Shared/AdminLayout.cshtml";
+}
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .report-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1);
+        color: white;
+        border: none;
+        border-radius: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .report-card .card-body {
+            /* تم التعديل هنا: */
+            text-align: center; /* لجعل النص في المنتصف */
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .report-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ffffffcc;
+        }
+
+        .report-card .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-card .card-text {
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .report-card .btn {
+            /* تم التعديل هنا: */
+            align-self: center; /* لجعل الزر في المنتصف */
+        }
+</style>
+<div class="container-sm py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">
+        <i class="fas fa-file-alt"></i> انشاء التقارير
+    </h2>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-md-4 col-sm-6">
+            <div class="card report-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-user-friends"></i>
+                        <h5 class="card-title">زيارات الأمهات</h5>
+                        <p class="card-text">عرض وتحليل زيارات الأمهات للمراكز الصحية.</p>
+                    </div>
+                    <a href="/Admin/MotherChildStats" class="btn btn-light btn-sm rounded-pill px-4">انشاء</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="card report-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-baby"></i>
+                        <h5 class="card-title">تطعيم الأطفال</h5>
+                        <p class="card-text">تفاصيل حول الأطفال الذين تلقوا اللقاحات.</p>
+                    </div>
+                    <a href="/Admin/VaccineUsageReport" class="btn btn-light btn-sm rounded-pill px-4">انشاء</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="card report-card">
+                <div class="card-body">
+                    <div>
+                        <i class="fas fa-stethoscope"></i>
+                        <h5 class="card-title">الفحوصات الطبية</h5>
+                        <p class="card-text">إحصائيات الفحوصات المجراة للأمهات والأطفال.</p>
+                    </div>
+                    <a href="/Admin/MedicalTestReport" class="btn btn-light btn-sm rounded-pill px-4">انشاء</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

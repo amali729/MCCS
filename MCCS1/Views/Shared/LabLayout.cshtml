@@ -1,0 +1,224 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - لوحة تحكم أخصائي المختبر</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #0f2c54;
+            --secondary: #3d8fb1;
+            --glass: rgba(255,255,255,0.1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: white;
+            min-height: 100vh;
+            padding: 1.5rem 0;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 20px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+            .sidebar.collapsed {
+                width: 70px;
+            }
+
+            .sidebar .collapse-btn {
+                background: transparent;
+                border: none;
+                color: white;
+                font-size: 1.25rem;
+                transition: transform 0.3s;
+                position: absolute;
+                top: 1.5rem;
+                right: 1.5rem;
+                z-index: 10;
+            }
+
+            .sidebar.collapsed .collapse-btn {
+                transform: rotate(180deg);
+                right: 0;
+                left: 0;
+                margin: auto;
+                top: 1.5rem;
+            }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+            .sidebar-header h5 {
+                color: white;
+                font-weight: bold;
+                margin-bottom: 0.5rem;
+            }
+
+            .sidebar-header hr {
+                border-color: rgba(255,255,255,0.3);
+                width: 60%;
+                margin: 0.5rem auto;
+            }
+
+        .sidebar .nav-link {
+            color: white;
+            direction: rtl;
+            text-align: right;
+            justify-content: flex-start;
+            padding: 0.75rem 1.25rem;
+            margin: 0.25rem 0;
+            border-radius: 10px;
+            transition: background 0.3s, transform 0.2s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .sidebar .nav-link i {
+                width: auto;
+            }
+
+            .sidebar .nav-link:hover,
+            .sidebar .nav-link.active {
+                background: var(--glass);
+                backdrop-filter: blur(8px);
+                transform: translateX(8px);
+            }
+
+        .sidebar.collapsed .nav-link span,
+        .sidebar.collapsed .sidebar-header,
+        .sidebar.collapsed hr {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding: 0.75rem 0;
+        }
+
+
+        .navbar {
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+            position: sticky;
+            top: 0;
+        }
+
+            .navbar .navbar-brand {
+                font-size: 1.3rem;
+            }
+
+            .navbar .btn-outline-light {
+                border-radius: 20px;
+                transition: all 0.3s;
+            }
+
+                .navbar .btn-outline-light:hover {
+                    background-color: white;
+                    color: var(--primary);
+                }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 2rem;
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--primary);">
+        <div class="container-fluid justify-content-between">
+            <span class="navbar-brand fw-bold">لوحة تحكم المختبر</span>
+            <div class="d-flex align-items-center">
+                <span class="text-white me-3"><i class="fas fa-user-tag ms-1"></i> أخصائي المختبر</span>
+                <a href="/Account/Logout" class="btn btn-sm btn-outline-light ms-3">تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="d-flex">
+        <nav id="lab-sidebar" class="sidebar d-flex flex-column align-items-center">
+            <button id="sidebar-toggle" class="btn btn-icon collapse-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="sidebar-header text-center mb-4">
+                <h5>القائمة الرئيسية</h5>
+                <hr />
+            </div>
+
+            <ul class="nav flex-column w-100">
+                <li class="nav-item">
+                    <a class="nav-link @IsActive("Lab", "Index", "LabDashboard")" asp-area="LabDashboard" asp-controller="Lab" asp-action="Index">
+                        <i class="fas fa-tachometer-alt me-2"></i> <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @IsActive("HealthProfile", "AddMedicalTest", "")" asp-area="HealthProfile" asp-controller="HealthProfile" asp-action="AddMedicalTest">
+                        <i class="fas fa-plus-circle me-2"></i> <span>إضافة فحص جديد</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @IsActive("MedicalTests", "Index")" asp-area="MedicalTests" asp-controller="MedicalTests" asp-action="Index">
+                        <i class="fas fa-list-alt me-2"></i> <span>عرض الفحوصات</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="flex-grow-1 main-content">
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sidebar = document.getElementById("lab-sidebar");
+            const btn = document.getElementById("sidebar-toggle");
+
+            btn.addEventListener("click", () => {
+                sidebar.classList.toggle("collapsed");
+            });
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+
+
+    @functions {
+        private string IsActive(string controller, string action, string area = null)
+        {
+            var routeData = HttpContextAccessor.HttpContext.GetRouteData();
+            var currentController = routeData.Values["Controller"]?.ToString();
+            var currentAction = routeData.Values["Action"]?.ToString();
+            var currentArea = routeData.Values["Area"]?.ToString();
+
+            bool isControllerMatch = currentController == controller;
+            bool isActionMatch = currentAction == action;
+            bool isAreaMatch = string.IsNullOrEmpty(area) || currentArea == area;
+
+            return (isControllerMatch && isActionMatch && isAreaMatch) ? "active" : "";
+        }
+    }
+</body>
+</html>

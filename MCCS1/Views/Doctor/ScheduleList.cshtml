@@ -1,0 +1,137 @@
+﻿@model List<MCCS1.ViewModels.FlatScheduleViewModel>
+@{
+    ViewData["Title"] = "جدول المواعيد للأسبوع القادم";
+    Layout = null;
+}
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts: Arabic Stylish -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f6f9fb;
+            font-family: 'Cairo', sans-serif;
+            color: #333;
+        }
+
+        h2 {
+            color: #3d8fb1;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .custom-table {
+            border: 1px solid #dee2e6;
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(61, 143, 177, 0.2);
+        }
+
+            .custom-table thead {
+                background-color: #3d8fb1;
+                color: white;
+            }
+
+            .custom-table th, .custom-table td {
+                vertical-align: middle;
+                padding: 12px 15px;
+            }
+
+        .btn-custom {
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+
+        .alert {
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container text-center">
+
+        <h2>@ViewData["Title"]</h2>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success shadow">@TempData["Message"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger shadow">@TempData["Error"]</div>
+        }
+
+        <table class="table custom-table text-center mt-4">
+            <thead>
+                <tr>
+                    <th>التاريخ</th>
+                    <th>الوقت</th>
+                    <th>الفترة</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    string period = item.StartTime.Hour >= 8 && item.StartTime.Hour < 13 ? "صباح" :
+                    item.StartTime.Hour >= 16 && item.StartTime.Hour < 22 ? "مساء" : "غير محدد";
+
+                    string timeRange = item.StartTime.Hour >= 8 && item.StartTime.Hour < 13 ? "08:00 - 01:00" :
+                    item.StartTime.Hour >= 16 && item.StartTime.Hour < 22 ? "04:00 - 10:00" : "غير محدد";
+
+                    <tr>
+                        <td>@item.StartTime.ToString("yyyy-MM-dd")</td>
+                        <td>@timeRange</td>
+                        <td>@period</td>
+                        <td class="fw-bold @(item.IsAvailable ? "text-success" : "text-danger")">
+                            @(item.IsAvailable ? "متاح" : "غير متاح")
+                        </td>
+                        <td>
+                            <form asp-action="ToggleScheduleAvailability" method="post" style="display:inline;">
+                                <input type="hidden" name="scheduleId" value="@item.ScheduleId" />
+                                <button type="submit" class="btn btn-sm btn-custom @(item.IsAvailable ? "btn-danger" : "btn-success")"
+                                        onclick="return confirm('@(item.IsAvailable ? "هل أنت متأكد من إلغاء هذا الموعد؟" : "هل أنت متأكد من إعادة تفعيل هذا الموعد؟")');">
+                                    @(item.IsAvailable ? "إلغاء" : "تفعيل")
+                                </button>
+                            </form>
+
+                            <form asp-action="DeleteSchedule" method="post" style="display:inline;">
+                                <input type="hidden" name="scheduleId" value="@item.ScheduleId" />
+                                <button type="submit" class="btn btn-danger btn-sm btn-custom" onclick="return confirm('هل أنت متأكد من حذف هذا الموعد؟');">
+                                    حذف
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+﻿@model List<MCCS1.Models.Message>
+
+@{
+    ViewData["Title"] = "الرسائل";
+}
+@{
+    var userId = ViewBag.UserId as int?;
+}
+
+<h1>الرسائل</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>المرسل</th>
+            <th>المحتوى</th>
+            <th>التاريخ</th>
+            <th>تم قراءتها؟</th>
+            <th>الرد</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var message in Model)
+        {
+            <tr>
+                <td>@message.SenderId</td>
+                <td>@message.Content</td>
+                <td>@message.SentAt</td>
+                <td>@(message.IsRead ? "نعم" : "لا")</td>
+                <td>
+                    @if (userId != null && message.IsRead == false && message.ReceiverId == userId)
+                    {
+                        <a href="@Url.Action("Reply", "Messages", new { messageId = message.MessageId })">رد</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Create", "Messages")" class="btn btn-primary">إرسال رسالة جديدة</a>

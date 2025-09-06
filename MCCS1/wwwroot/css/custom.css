@@ -1,0 +1,94 @@
+﻿
+.transparent-img {
+    opacity: 0.6;
+}
+
+body {
+    background-color: #5882C1;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+    body::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 700px;
+        height: 100%;
+        background-image: url('/images/OIP__1_-removebg-preview.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: left;
+        opacity: 0.1;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+.card {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+    color: white;
+    padding: 30px;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-label {
+    color: white !important;
+}
+
+.form-control,
+.form-select {
+    background-color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: black !important;
+}
+
+    .form-control::placeholder {
+        color: darkgrey;
+    }
+
+.btn-primary-custom {
+    background-color: #003465;
+    border-color: #003465;
+    color: white;
+}
+
+    .btn-primary-custom:hover {
+        background-color: #001f3f;
+        border-color: #001f3f;
+        color: white !important;
+    }
+
+.glass-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.table th, .table td {
+    color: white;
+    vertical-align: middle;
+}
+
+.btn-sm {
+    margin-right: 5px;
+}
+
+/* تغيير لون النص إلى الأبيض */
+.btn-outline-secondary {
+    color: white; /* تعيين لون النص إلى الأبيض */
+    border-color: white; /* تعيين لون الحدود إلى الأبيض */
+}
+
+    /* تغيير لون الخلفية والنص عند التمرير */
+    .btn-outline-secondary:hover {
+        background-color: #001f3f; /* تغيير لون الخلفية عند التمرير */
+        color: white; /* ضمان أن النص يبقى باللون الأبيض */
+        border-color: white; /* تعيين لون الحدود إلى الأبيض عند التمرير */
+    }
+

@@ -1,0 +1,10 @@
+{
+  "MessageId": 1123,
+  "SenderId": 45,
+  "ReceiverId": 42,
+  "Content": "\u062A\u0645\u0627\u0645.",
+  "AudioFilePath": null,
+  "ImagePath": null,
+  "SentAt": "2025-06-28T08:30:26.45",
+  "IsRead": true
+}

@@ -1,0 +1,99 @@
+﻿@{
+    Layout = null; // تأكد من أن هذه الصفحة لا تستخدم أي قالب تخطيط (Layout)
+    ViewBag.Title = "فشل التحقق";
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fef3f2; /* لون خلفية ناعم متناسق */
+            color: #b91c1c; /* لون نص أحمر داكن للحالة السلبية */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* استخدام min-height لضمان أن المحتوى يظهر في المنتصف حتى لو كان قصيراً */
+            margin: 0;
+            padding: 20px; /* لضمان وجود مسافة بادئة على الشاشات الصغيرة */
+            box-sizing: border-box; /* لضمان أن الحشوة لا تزيد من حجم العنصر */
+            text-align: center; /* لمحاذاة النص في المنتصف داخل الصفحة */
+        }
+
+        .card {
+            background-color: #fff; /* خلفية البطاقة بيضاء */
+            padding: 2.5rem 3.5rem; /* حشوة أكبر للبطاقة */
+            border: 2px solid #fca5a5; /* حدود حمراء فاتحة */
+            border-radius: 15px; /* زوايا أكثر استدارة */
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1); /* ظل أكبر وأكثر وضوحاً */
+            max-width: 500px; /* تحديد أقصى عرض للبطاقة */
+            width: 100%; /* اجعلها مرنة على الشاشات الأصغر */
+            box-sizing: border-box;
+            direction: rtl; /* لضمان أن المحتوى داخل البطاقة يبدأ من اليمين ليتوافق مع اللغة العربية */
+        }
+
+        h1 {
+            font-size: 2.2rem; /* حجم أكبر للعنوان الرئيسي */
+            color: #b91c1c; /* لون أحمر داكن للعنوان */
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px; /* مسافة بين النص والرمز */
+        }
+
+        p {
+            font-size: 1.1rem; /* حجم خط أكبر للفقرات */
+            color: #4a4a4a; /* لون رمادي داكن للفقرات العادية */
+            line-height: 1.6; /* تباعد الأسطر لتحسين القراءة */
+            margin-bottom: 1.5rem;
+        }
+
+        .emoji {
+            font-size: 3.5rem; /* حجم كبير للرمز التعبيري */
+            margin-bottom: 1.5rem;
+            color: #ef4444; /* لون أحمر زاهي للرمز التعبيري */
+        }
+
+        .btn-primary {
+            background-color: #ef4444; /* لون زر أحمر جميل */
+            color: white;
+            border: none;
+            padding: 0.9rem 2.2rem; /* حشوة أكبر للزر */
+            border-radius: 8px; /* زوايا مستديرة للزر */
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none; /* إزالة أي خطوط تحت النص إذا كان الزر رابطاً */
+            display: inline-block; /* لضمان تطبيق الهامش والحشوة بشكل صحيح */
+        }
+
+        .btn-primary:hover {
+            background-color: #dc2626; /* لون أغمق عند المرور بالماوس */
+            transform: translateY(-2px); /* تأثير رفع خفيف عند المرور */
+        }
+
+        /* تعديلات على تصميم الفورم لضمان التناسق */
+        form {
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="emoji">😔</div>
+        <h1>رابط التحقق غير صالح أو منتهي</h1>
+        <p>يبدو أن الرابط الذي حاولت استخدامه قد انتهت صلاحيته أو غير صحيح.</p>
+        <p>يرجى المحاولة مرة أخرى من خلال طلب رابط جديد، أو التسجيل من جديد.</p>
+        <form asp-action="ResendVerification" method="post">
+            <input type="hidden" name="token" value="@ViewBag.Token" />
+            <button type="submit" class="btn btn-primary">إعادة إرسال رابط التحقق</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+﻿@model MCCS1.ViewModels.EditDoctorProfileViewModel
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+}
+
+@section Styles {
+    <style>
+        body {
+            background: #f4f9fc;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .profile-wrapper {
+            max-width: 1000px;
+            margin: 60px auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px 30px;
+        }
+
+        .profile-header h2 {
+            font-size: 28px;
+            color: #3d8fb1;
+            font-weight: 800;
+            border-bottom: 2px solid #3d8fb1;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        label {
+            font-weight: bold;
+            color: #3d8fb1;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-primary {
+            background-color: #3d8fb1;
+            border-color: #3d8fb1;
+            border-radius: 10px;
+            min-width: 150px;
+        }
+
+        .btn-secondary {
+            border-radius: 10px;
+            min-width: 150px;
+        }
+
+        .btn-primary:hover {
+            background-color: #2c6d8f;
+        }
+    </style>
+}
+
+<div class="container profile-wrapper">
+    <div class="profile-header text-center mb-4">
+        <h2>تعديل بيانات الطبيب</h2>
+    </div>
+
+    <form asp-action="EditProfile" asp-controller="Doctor" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="UsersId" />
+        <input type="hidden" asp-for="DoctorId" />
+        <input type="hidden" asp-for="TypeOfDoctorId" />
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="Fname"></label>
+                <input asp-for="Fname" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Mname"></label>
+                <input asp-for="Mname" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Lname"></label>
+                <input asp-for="Lname" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Sex"></label>
+                <select asp-for="Sex" class="form-control">
+                    <option value="ذكر">ذكر</option>
+                    <option value="أنثى">أنثى</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Age"></label>
+                <input asp-for="Age" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="DateOfBirth"></label>
+                <input asp-for="DateOfBirth" type="date" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Street"></label>
+                <input asp-for="Street" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="City"></label>
+                <input asp-for="City" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Country"></label>
+                <input asp-for="Country" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-start gap-3">
+            <button type="submit" class="btn btn-primary">
+                <i class="lni lni-save"></i> حفظ التعديلات
+            </button>
+            <a asp-action="DoctorAccount" class="btn btn-secondary">
+                <i class="lni lni-close"></i> إلغاء
+            </a>
+        </div>
+    </form>
+</div>

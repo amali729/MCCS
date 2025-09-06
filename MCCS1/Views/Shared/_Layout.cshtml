@@ -1,0 +1,409 @@
+﻿<!doctype html>
+<html class="no-js" lang="">
+<style>
+	/* الخلفية السوداء الشفافة */
+	#feedbackContainer {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 2000;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: auto;
+		background: transparent;
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		direction: rtl;
+	}
+
+	#feedbackModalBackdrop {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: rgba(61, 143, 177, 0.6); /* خلفية بلون هادي مع شفافية */
+		z-index: 1990;
+		cursor: pointer;
+	}
+
+	#feedbackModalContent {
+		position: relative;
+		background: #ffffff;
+		border-radius: 12px;
+		box-shadow: 0 8px 20px rgba(61, 143, 177, 0.3);
+		max-width: 460px;
+		width: 90%;
+		padding: 25px 30px 30px 30px;
+		color: #3d8fb1;
+		z-index: 2010;
+		text-align: right;
+		animation: fadeInUp 0.35s ease forwards;
+		font-size: 1rem;
+	}
+
+
+
+	/* زر الإغلاق */
+	#feedbackModalClose {
+		position: absolute;
+		top: 0px; /* تقليل المسافة من الأعلى */
+		right: 6px;
+		background: transparent;
+		border: none;
+		font-size: 1.8rem;
+		color: #3d8fb1;
+		cursor: pointer;
+		transition: color 0.3s ease;
+	}
+
+
+		#feedbackModalClose:hover {
+			color: #1f5c70;
+		}
+
+	/* استايل الفورم */
+	#feedbackModalContent form {
+		background: #f0f8fb;
+		border-radius: 8px;
+		padding: 18px 20px;
+		box-shadow: inset 0 0 8px rgba(61, 143, 177, 0.15);
+	}
+
+	#feedbackModalContent label {
+		font-weight: 600;
+		margin-bottom: 6px;
+		display: block;
+		font-size: 1.05rem;
+		color: #2f6370;
+	}
+
+	#feedbackModalContent textarea.form-control {
+		width: 100%;
+		min-height: 110px;
+		padding: 12px;
+		border: 1px solid #a9d0df;
+		border-radius: 6px;
+		resize: vertical;
+		font-size: 1rem;
+		background: #ffffff;
+		color: #3d8fb1;
+		box-shadow: none;
+		transition: border-color 0.3s ease;
+	}
+
+		#feedbackModalContent textarea.form-control:focus {
+			outline: none;
+			border-color: #3d8fb1;
+			box-shadow: 0 0 8px rgba(61, 143, 177, 0.4);
+		}
+
+	#feedbackModalContent .text-danger {
+		color: #d9534f;
+		font-size: 0.9rem;
+		margin-top: 5px;
+		display: block;
+	}
+
+	#feedbackModalContent button.btn-primary {
+		background-color: #3d8fb1;
+		border: none;
+		padding: 10px 24px;
+		border-radius: 8px;
+		color: white;
+		font-weight: 600;
+		cursor: pointer;
+		margin-top: 18px;
+		width: 100%;
+		font-size: 1.1rem;
+		transition: background-color 0.3s ease;
+	}
+
+		#feedbackModalContent button.btn-primary:hover {
+			background-color: #2b6b85;
+		}
+
+	/* رسالة النجاح */
+	#feedbackModalContent .alert-success {
+		background: #d1e7dd;
+		color: #0f5132;
+		padding: 15px;
+		border-radius: 8px;
+		font-weight: 600;
+		font-size: 1.1rem;
+		text-align: center;
+	}
+
+	
+</style>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>Medic - HTML5 Hospital and Clinic Template</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+	<link rel="stylesheet" href="assets/css/bootstrap-5.0.5-alpha.min.css">
+	<link rel="stylesheet" href="assets/css/LineIcons.2.0.css">
+	<link rel="stylesheet" href="assets/css/animate.css">
+	<link rel="stylesheet" href="assets/css/tiny-slider.css">
+	<link rel="stylesheet" href="assets/css/main.css">
+
+
+</head>
+
+
+<body>
+
+	<header id="home" class="header">
+
+		<div class="header-wrapper">
+			<div class="header-top theme-bg">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-8">
+							<div class="header-top-left text-center text-md-left">
+								<ul>
+									<li><a href="#"><i class="lni lni-phone"></i> +463281626556</a></li>
+									<li><a href="#"><i class="lni lni-envelope"></i> hellomedic@gmail.com</a></li>
+								</ul>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="header-top-right d-none d-md-block">
+								<ul>
+									<li><a href="/Account/Login" title="تسجيل الدخول / الخروج"><i class="lni lni-exit"></i></a></li>
+									<li>
+										<a href="@Url.Action("MyNotifications", "Notification")" title="الإشعارات">
+											@await Component.InvokeAsync("NotificationBell")
+										</a>
+									</li>
+									<li title="الرسائل غير المقروءة">
+										@await Component.InvokeAsync("UnreadMessages")
+									</li>
+									<li>
+										<a href="#" id="openFeedbackForm" title="أضف تعليقك عن الموقع">
+											<i class="lni lni-pencil-alt"></i>
+										</a>
+									</li>
+
+									<li><a href="/mothers/personalaccount" title="الحساب الشخصي"><i class="lni lni-user"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="feedbackContainer" style="display:none;" dir="rtl" lang="ar">
+				<div id="feedbackModalBackdrop"></div>
+				<div id="feedbackModalContent" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+					<button id="feedbackModalClose" aria-label="إغلاق">×</button>
+					<h2 id="feedbackModalTitle" class="modal-title"></h2>
+					<!-- سيتم تحميل النموذج هنا -->
+				</div>
+			</div>
+
+
+
+			<div class="navbar-area">
+				<div class="container">
+					<div class="row">
+						<div class="col-lg-12">
+							<nav class="navbar navbar-expand-lg">
+								<a class="navbar-brand" href="index.html">
+									<img src="assets/img/logo/logos.png" alt="Logo" style="height: 70px">
+								</a>
+								<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+										aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+									<span class="toggler-icon"></span>
+									<span class="toggler-icon"></span>
+									<span class="toggler-icon"></span>
+								</button>
+
+								<div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
+									<ul id="nav" class="navbar-nav ml-auto">
+										<li class="nav-item">
+											<a class="page-scroll" href="#home">التواصل</a>
+										</li>
+										<li class="nav-item">
+											<a class="page-scroll" href="#about">الاعلانات</a>
+										</li>
+										<li class="nav-item">
+											<a class="page-scroll" href="#services">النصائح</a>
+										</li>
+										<li class="nav-item">
+											<a class="page-scroll" href="#team">الممرضين</a>
+										</li>
+										<li class="nav-item">
+											<a class="page-scroll" href="#blog">الخدمات</a>
+										</li>
+										<li class="nav-item">
+											<a class="page-scroll active" href="#contact">الصفحة الرئيسية</a>
+										</li>
+									</ul>
+								</div> <!-- navbar collapse -->
+							</nav> <!-- navbar -->
+						</div>
+					</div> <!-- row -->
+				</div> <!-- container -->
+			</div> <!-- navbar area -->
+		</div>
+
+		@Html.Partial("_Slider")
+
+	</header>
+	<!-- ========================= header end ========================= -->
+	<!-- Header End -->
+	<div class="container">
+		<main role="main" class="pb-3">
+			@RenderBody()
+		</main>
+	</div>
+
+	<!-- ========================= footer start ========================= -->
+	<footer class="footer pt-100 img-bg" style="background-image:url('assets/img/bg/footer-bg.jpg');">
+		<div class="container">
+			<div class="footer-widget-wrapper">
+				<div class="row">
+					<div class="col-xl-4 col-lg-5 col-md-6">
+						<div class="footer-widget mb-30">
+							<a href="index.html" class="logo"><img src="assets/img/logo/logos-removebg-preview.png" alt="Logo" style="height: 80px"></a>
+							<p>
+								Lorem ipsum dolor serit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut
+								labore dolore magna
+								aliquyam erat diam voluptua.
+							</p>
+							<div class="footer-social-links">
+								<ul>
+									<li><a href="#"><i class="lni lni-facebook-filled"></i></a></li>
+									<li><a href="#"><i class="lni lni-twitter-filled"></i></a></li>
+									<li><a href="#"><i class="lni lni-linkedin-original"></i></a></li>
+									<li><a href="#"><i class="lni lni-instagram-original"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-2 col-lg-3 col-md-6">
+						<div class="footer-widget mb-30">
+							<h4>Quick Link</h4>
+							<ul class="footer-links">
+								<li><a href="#">Home</a></li>
+								<li><a href="#">About</a></li>
+								<li><a href="#">Services</a></li>
+								<li><a href="#">Doctor</a></li>
+								<li><a href="#">Blog</a></li>
+								<li><a href="#">Contact</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xl-2 col-lg-3 col-md-5">
+						<div class="footer-widget mb-30">
+							<h4>Quick Link</h4>
+							<ul class="footer-links">
+								<li><a href="#">Cardiology</a></li>
+								<li><a href="#">Neurology</a></li>
+								<li><a href="#">Gastroenterology</a></li>
+								<li><a href="#">Routine Checkup</a></li>
+								<li><a href="#">Orthopedics</a></li>
+								<li><a href="#">Dental Surgery</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xl-4 col-lg-12 col-md-7">
+						<div class="footer-widget mb-30">
+							<h4>Medical Location</h4>
+							<div class="map-canvas">
+								<iframe class="map" id="gmap_canvas"
+										src="https://maps.google.com/maps?q=Mission%20District%2C%20San%20Francisco%2C%20CA%2C%20USA&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="copyright-area">
+				<p class="mb-0 text-center">Designed and Developed By <a href="https://uideck.com/" rel="nofollow">UIdeck</a></p>
+			</div>
+		</div>
+	</footer>
+	<!-- ========================= footer end ========================= -->
+	<!-- ========================= scroll-top ========================= -->
+	<a href="#" class="scroll-top">
+		<i class="lni lni-arrow-up"></i>
+	</a>
+
+	<!-- ========================= JS here ========================= -->
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="assets/js/bootstrap.bundle-5.0.0.alpha-min.js"></script>
+	<script src="assets/js/wow.min.js"></script>
+	<script src="assets/js/tiny-slider.js"></script>
+	<script src="assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script> 
+    <script> 
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/notificationHub") 
+            .build(); 
+   
+        connection.start().catch(function (err) { 
+            return console.error(err.toString()); 
+        }); 
+   
+        // عند استقبال إشعار جديد 
+        connection.on("ReceiveNotification", function () { 
+            // إعادة تحميل عدد الإشعارات من السيرفر 
+            $.get("/Notification/NotificationCount", function (count) { 
+                $("#unreadCount").text(count); 
+            }); 
+        });
+
+
+
+
+						$(document).ready(function () {
+			$("#openFeedbackForm").click(function (e) {
+				e.preventDefault();
+				$("#feedbackContainer").fadeIn(200);
+				$("#feedbackModalContent form, #feedbackModalContent .alert-success").remove();
+				// $("#feedbackModalContent").append('<button id="feedbackModalClose" aria-label="إغلاق">×</button><h2 id="feedbackModalTitle" class="modal-title">أرسل لنا ملاحظتك</h2><p style="color:#3d8fb1; font-weight:600;">جاري التحميل...</p>');
+
+				$.get("/Feedback/CreateAjax", function (data) {
+					$("#feedbackModalContent").find("p").remove();
+					$("#feedbackModalContent").append(data);
+				});
+			});
+
+			// إغلاق المودال بالنقر على الخلفية أو زر الإغلاق
+			$(document).on("click", "#feedbackModalBackdrop, #feedbackModalClose", function() {
+				$("#feedbackContainer").fadeOut(200, function() {
+					$("#feedbackModalContent").empty();
+				});
+			});
+
+			// إرسال النموذج باستخدام AJAX
+			$(document).on("submit", "#feedbackForm", function (e) {
+				e.preventDefault();
+
+				var form = $(this);
+				$.ajax({
+					type: "POST",
+					url: form.attr("action"),
+					data: form.serialize(),
+					success: function (response) {
+						$("#feedbackModalContent").html('<button id="feedbackModalClose" aria-label="إغلاق">×</button><div class="alert alert-success">تم إرسال الملاحظة بنجاح</div>');
+					},
+					error: function () {
+						alert("حدث خطأ أثناء الإرسال، حاول مرة أخرى.");
+					}
+				});
+			});
+		});
+
+
+    </script> 
+	@RenderSection("Scripts", required: false)
+
+</body>
+
+</html>

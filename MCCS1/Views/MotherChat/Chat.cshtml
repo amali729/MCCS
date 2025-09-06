@@ -1,0 +1,130 @@
+﻿@* @{ *@
+@*     ViewData["Title"] = "محادثة مع الذكاء الاصطناعي"; *@
+@*     Layout = null; *@
+@* } *@
+
+@* <h2>محادثة مع ChatGPT</h2> *@
+
+@* <div id="chat-box" style="border:1px solid #ccc;padding:10px;height:400px;overflow-y:scroll;"> *@
+@* </div> *@
+
+@* <form id="chat-form"> *@
+@*     <input type="text" id="user-input" class="form-control" placeholder="اكتب رسالتك..." autocomplete="off" required /> *@
+@*     <button type="submit" class="btn btn-primary mt-2">إرسال</button> *@
+@* </form> *@
+
+@* <script> *@
+@*     document.getElementById("chat-form").addEventListener("submit", async function (e) { *@
+@*         e.preventDefault(); *@
+@*         const input = document.getElementById("user-input").value; *@
+@*         const chatBox = document.getElementById("chat-box"); *@
+
+@*         chatBox.innerHTML += `<div><strong>أنت:</strong> ${input}</div>`; *@
+@*         document.getElementById("user-input").value = ""; *@
+
+@*         const response = await fetch("/MotherChat/Ask", { *@
+@*             method: "POST", *@
+@*             headers: { 'Content-Type': 'application/json' }, *@
+@*             body: JSON.stringify({ message: input }) *@
+@*         }); *@
+
+@*         const result = await response.json(); *@
+@*         chatBox.innerHTML += `<div><strong>ChatGPT:</strong> ${result.reply}</div>`; *@
+@*         chatBox.scrollTop = chatBox.scrollHeight; *@
+@*     }); *@
+@* </script> *@
+
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>دردشة ذكاء اصطناعي مجاني</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        #chat {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 300px;
+            overflow-y: scroll;
+        }
+
+        .message {
+            margin: 10px 0;
+        }
+
+        .user {
+            color: blue;
+        }
+
+        .bot {
+            color: green;
+        }
+
+        input[type=text] {
+            width: 80%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+        }
+    </style>
+</head>
+<body>
+    <h2>دردشة ذكاء اصطناعي مجاني</h2>
+
+    <div id="chat"></div>
+    <input type="text" id="userInput" placeholder="اكتب رسالتك هنا..." />
+    <button onclick="sendMessage()">إرسال</button>
+
+    <script>
+        async function sendMessage() {
+          const inputEl = document.getElementById("userInput");
+          const chatEl = document.getElementById("chat");
+          const userText = inputEl.value.trim();
+          if (!userText) return;
+
+          // عرض رسالة المستخدم
+          const userMsg = document.createElement("div");
+          userMsg.classList.add("message", "user");
+          userMsg.textContent = "أنت: " + userText;
+          chatEl.appendChild(userMsg);
+          chatEl.scrollTop = chatEl.scrollHeight;
+
+          inputEl.value = "";
+
+          // طلب للنموذج من Hugging Face
+          const response = await fetch("https://api-inference.huggingface.co/models/gpt2", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              // مفتاح API اختياري هنا لكن النماذج المفتوحة محدودة بدون مفتاح
+            },
+            body: JSON.stringify({
+              inputs: userText,
+            }),
+          });
+
+          const data = await response.json();
+
+          // عرض رد البوت (تأكد أنه رد فعلي)
+          const botMsg = document.createElement("div");
+          botMsg.classList.add("message", "bot");
+          if (data && data[0] && data[0].generated_text) {
+            botMsg.textContent = "بوت: " + data[0].generated_text;
+          } else {
+            botMsg.textContent = "بوت: عذرًا، لم أتمكن من الرد.";
+          }
+          chatEl.appendChild(botMsg);
+          chatEl.scrollTop = chatEl.scrollHeight;
+        }
+    </script>
+</body>
+</html>

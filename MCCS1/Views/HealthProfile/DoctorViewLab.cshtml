@@ -1,0 +1,367 @@
+﻿
+
+@model MCCS1.ViewModels.DoctorLabViewModel
+@{
+    Layout = "~/Views/Shared/DoctorLayout.cshtml";
+
+    var groupedTests = Model.LaboratoryData?.LabTests?
+        .GroupBy(t => t.Date.Date)
+        .OrderByDescending(g => g.Key)
+        .ToList();
+
+    // var allTestTypes = Model.LaboratoryData?.LabTests?
+    //     .Select(t => t.TestType)
+    //     .Distinct()
+    //     .OrderBy(t => t)
+    //     .ToList() ?? new List<string>();
+    var allTestTypes = Model.AllTestTypes ?? new List<string>();
+
+
+    var colorDict = new Dictionary<string, string>();
+    var baseColors = new[] {
+        "#3d8fb1", "#e67e22", "#27ae60", "#8e44ad", "#c0392b",
+        "#f39c12", "#2ecc71", "#3498db", "#d35400", "#9b59b6",
+        "#1abc9c", "#e74c3c"
+    };
+    int colorIndex = 0;
+    foreach (var type in allTestTypes)
+    {
+        colorDict[type] = baseColors[colorIndex % baseColors.Length];
+        colorIndex++;
+    }
+}
+<style>
+    body {
+        background-color: #f9fbfc;
+        color: #2c3e50;
+        font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    h1, h3 {
+        font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    /* النموذج */
+    form label {
+        color: #34495e;
+    }
+
+    form select, form input[type="date"] {
+        border: 2px solid #3d8fb1;
+        border-radius: 8px;
+        transition: border-color 0.3s ease;
+        padding: 0.4rem 0.6rem;
+        font-size: 1rem;
+    }
+
+        form select:focus, form input[type="date"]:focus {
+            border-color: #1f5f7a;
+            box-shadow: 0 0 8px rgba(61,143,177,0.4);
+            outline: none;
+        }
+
+    /* بطاقة الفحص */
+    .test-card .card {
+        border-left-width: 8px !important;
+        box-shadow: 0 6px 15px rgba(61,143,177,0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        background: #fff;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .test-card .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 14px 28px rgba(61,143,177,0.35);
+        }
+
+    /* رأس البطاقة مع تأثير التدرج اللوني */
+    .test-card .card-header {
+        background: linear-gradient(135deg, #3d8fb1cc, #2c6b89cc);
+        color: #fff;
+        border-top-left-radius: 0.75rem;
+        border-top-right-radius: 0.75rem;
+        font-weight: 700;
+        font-size: 1.25rem;
+        padding: 0.8rem 1.2rem;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+
+    /* محتوى البطاقة */
+    .test-card .card-body {
+        padding: 1rem 1.25rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+        .test-card .card-body p {
+            font-size: 1rem;
+            color: #34495e;
+            margin: 0;
+        }
+
+        .test-card .card-body strong {
+            color: #2c3e50;
+        }
+
+        .test-card .card-body .result-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: inherit;
+            padding-left: 0.3rem;
+        }
+
+    /* عنوان التاريخ */
+    .test-group > h3 {
+        border-color: #3d8fb1 !important;
+        padding-bottom: 0.4rem;
+        font-weight: 800;
+    }
+
+    /* تنسيق المودال */
+    #testDetailsModal .modal-content {
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(61,143,177,0.25);
+        font-size: 1.1rem;
+        color: #2c3e50;
+    }
+
+    #testDetailsModal .modal-header {
+        background: linear-gradient(135deg, #3d8fb1, #276a85);
+        color: #fff;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        font-weight: 700;
+    }
+
+    #testDetailsModal .btn-outline-primary {
+        border-color: #3d8fb1;
+        color: #3d8fb1;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        font-weight: 600;
+    }
+
+        #testDetailsModal .btn-outline-primary:hover {
+            background-color: #3d8fb1;
+            color: white;
+        }
+
+    /* تحسين المساحات */
+    .card-body p {
+        font-size: 1rem;
+        color: #34495e;
+    }
+
+    /* تنسيق الفورم */
+    form {
+        background-color: #eef6fb;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(61,143,177,0.1);
+    }
+
+    #testDetailsModal .modal-body dl dt {
+        font-size: 1.1rem;
+        margin-bottom: 0.4rem;
+        border-bottom: 1px solid #d1e7f0;
+        padding-bottom: 0.25rem;
+    }
+
+    #testDetailsModal .modal-body dl dd {
+        font-size: 1.15rem;
+        margin-bottom: 1rem;
+        color: #2c3e50;
+        word-break: break-word;
+    }
+
+    .page-title {
+        color: #0f2c54; /* اللون الأساسي */
+        font-weight: bold;
+    }
+
+    .page-date {
+        color: #555555;
+        font-size: 1.1rem;
+    }
+
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<div class="container my-5" style="font-family: 'Cairo', 'Tajawal', sans-serif; max-width: 1100px;">
+    <h1 class="page-title">
+        لوحة تحكم الدكتور - تقويم تحاليل الأمهات
+    </h1>
+    <br />
+
+    <form method="get" asp-action="DoctorViewLab" class="mb-4 d-flex align-items-center gap-3 flex-wrap">
+        <label for="motherSelect" class="form-label fw-semibold mb-0" style="min-width: 140px; font-size: 1.1rem;">اختر الأم:</label>
+        <select id="motherSelect" name="motherId" class="form-select flex-grow-1" onchange="this.form.submit()" style="min-width: 220px; max-width: 350px;">
+            <option value="">-- اختر الأم --</option>
+            @foreach (var mother in Model.Mothers)
+            {
+                <option value="@mother.Value" selected="@(Model.SelectedMotherId?.ToString() == mother.Value ? "selected" : null)">
+                    @mother.Text
+                </option>
+            }
+        </select>
+
+        <label for="testTypeSelect" class="form-label fw-semibold mb-0" style="min-width: 140px; font-size: 1.1rem;">نوع الفحص:</label>
+        <select id="testTypeSelect" class="form-select" style="min-width: 220px; max-width: 350px;">
+            <option value="">كل أنواع الفحوصات</option>
+            @foreach (var testType in allTestTypes)
+            {
+                <option value="@testType">@testType</option>
+            }
+        </select>
+
+        <label for="dateFilter" class="form-label fw-semibold mb-0" style="min-width: 140px; font-size: 1.1rem;">تاريخ الفحص:</label>
+        <input type="date" id="dateFilter" class="form-control" style="min-width: 220px; max-width: 350px;" />
+    </form>
+
+    <div id="testsContainer">
+        @if (groupedTests != null && groupedTests.Any())
+        {
+            foreach (var group in groupedTests)
+            {
+                <div class="mb-4 test-group" data-date="@group.Key.ToString("yyyy-MM-dd")">
+                    <br />
+                    <h3 class="fw-bold text-success border-bottom pb-2 mb-3" style="font-size: 1.5rem;">
+                        <i class="bi bi-calendar3 me-2"></i> @group.Key.ToString("dddd - dd MMMM yyyy", new System.Globalization.CultureInfo("ar-EG"))
+                    </h3>
+
+                    <div class="row g-4">
+                        @foreach (var test in group)
+                        {
+                            var cardColor = colorDict.ContainsKey(test.TestType) ? colorDict[test.TestType] : "#3d8fb1";
+                            <div class="col-md-6 col-lg-4 test-card" data-test-type="@test.TestType" style="cursor:pointer;">
+                                <div class="card shadow-sm rounded-3 h-100" style="border-left: 6px solid @cardColor;"
+                                     onclick='showTestDetails(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(test)))'>
+
+                                    <div class="card-header text-white fw-bold" style="font-size: 1.2rem; background-color: @cardColor;">
+                                        @test.TestType
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="mb-2"><strong>النتيجة:</strong> <span class="fw-bold" style="color:@cardColor;">@test.Result</span></p>
+                                        <p class="mb-2"><strong>الوحدة:</strong> @test.MeasuringUnit</p>
+                                        <p class="mb-0"><strong>الأخصائي:</strong> @test.LabSpecialistName</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        else if (Model.SelectedMotherId != null)
+        {
+            <div class="alert alert-warning text-center fs-5">لا توجد تحاليل مخبرية لهذه الأم حالياً.</div>
+        }
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="testDetailsModal" tabindex="-1" aria-labelledby="testDetailsLabel" aria-hidden="true" dir="rtl">
+    <div class="modal-dialog modal-dialog-centered modal-md">
+        <div class="modal-content" style="font-family: 'Cairo', 'Tajawal', sans-serif;">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="testDetailsLabel">تفاصيل نتيجة الفحص</h5>
+            </div>
+            <div class="modal-body fs-5">
+                <div class="container-fluid">
+                    <div class="row mb-3">
+                        <div class="col-5 fw-semibold">نوع التحليل:</div>
+                        <div class="col-7" id="modalTestType">-</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-5 fw-semibold">النتيجة:</div>
+                        <div class="col-7 fw-bold text-primary fs-5" id="modalResult">-</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-5 fw-semibold">الوحدة:</div>
+                        <div class="col-7" id="modalUnit">-</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-5 fw-semibold">التاريخ:</div>
+                        <div class="col-7" id="modalDate">-</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-5 fw-semibold">اسم الأخصائي:</div>
+                        <div class="col-7" id="modalSpecialist">-</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-5 fw-semibold">ملاحظات:</div>
+                        <div class="col-7" id="modalNotes">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+            function showTestDetails(test) {
+            document.getElementById('modalTestType').textContent = test.TestType || '-';
+            document.getElementById('modalResult').textContent = test.Result || '-';
+            document.getElementById('modalUnit').textContent = test.MeasuringUnit || '-';
+            const date = new Date(test.Date);
+            document.getElementById('modalDate').textContent = date.toLocaleDateString('ar-EG') || '-';
+            document.getElementById('modalSpecialist').textContent = test.LabSpecialistName || '-';
+
+            // مثال لإظهار ملاحظات إن وجدت
+            document.getElementById('modalNotes').textContent = test.Notes || 'لا توجد ملاحظات';
+
+            new bootstrap.Modal(document.getElementById('testDetailsModal')).show();
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const testTypeSelect = document.getElementById('testTypeSelect');
+            const dateFilter = document.getElementById('dateFilter');
+
+            function filterTests() {
+                const selectedType = testTypeSelect.value;
+                const selectedDate = dateFilter.value; // قيمة yyyy-MM-dd
+
+                const allTestCards = document.querySelectorAll('.test-card');
+                const allGroups = document.querySelectorAll('.test-group');
+
+                allTestCards.forEach(card => {
+                    const cardTestType = card.getAttribute('data-test-type');
+                    const cardGroup = card.closest('.test-group');
+                    const groupDate = cardGroup.getAttribute('data-date');
+
+                    const matchType = !selectedType || cardTestType === selectedType;
+                    const matchDate = !selectedDate || groupDate === selectedDate;
+
+                    if (matchType && matchDate) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // إظهار أو إخفاء المجموعات حسب وجود بطاقات ظاهرة بداخلها
+                allGroups.forEach(group => {
+                    const visibleCards = group.querySelectorAll('.test-card:not([style*="display: none"])');
+                    group.style.display = visibleCards.length > 0 ? '' : 'none';
+                });
+            }
+
+            testTypeSelect.addEventListener('change', filterTests);
+            dateFilter.addEventListener('change', filterTests);
+        });
+    </script>
+}

@@ -1,0 +1,31 @@
+﻿@model List<MCCS1.ViewModels.MotherSelectViewModel>
+
+@{
+    ViewData["Title"] = "Select Mother for New Prenatal Record";
+}
+
+<h1>Select a Mother</h1>
+
+<div class="mother-cards-container">
+    @foreach (var mother in Model)
+    {
+        <div class="mother-card">
+            <div class="mother-card-header">
+                <img src="~/uploads/@mother.ProfileImage" alt="Mother Image" class="mother-image" />
+                <div class="mother-info">
+                    <h2>@mother.FullName</h2>
+                    <p>@mother.City, @mother.Country</p>
+                </div>
+            </div>
+
+            <div class="mother-card-footer">
+                <a asp-controller="Prenatal1" asp-action="CreatePrenatalRecord"
+                   asp-route-motherId="@mother.MotherId"
+                   class="btn btn-primary">
+                    Start Prenatal Record
+                </a>
+            </div>
+        </div>
+    }
+</div>
+

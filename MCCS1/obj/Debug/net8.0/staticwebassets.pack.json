@@ -1,0 +1,1329 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\MCCS1.bundle.scp.css",
+      "PackagePath": "staticwebassets\\MCCS1.1n3vwf30ib.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\DoctorPatientsReport_20250613_0115.pdf",
+      "PackagePath": "staticwebassets\\Reports\\DoctorPatientsReport_20250613_0115.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\DoctorPatientsReport_20250613_1514.pdf",
+      "PackagePath": "staticwebassets\\Reports\\DoctorPatientsReport_20250613_1514.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\DoctorPatientsReport_20250613_1519.pdf",
+      "PackagePath": "staticwebassets\\Reports\\DoctorPatientsReport_20250613_1519.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507185221.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507185221.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507185332.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507185332.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507185339.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507185339.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507195651.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507195651.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507195821.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507195821.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507200403.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507200403.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507200534.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507200534.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507200652.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507200652.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507200927.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507200927.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507201748.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507201748.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\MedicalTestReport_20250507201813.pdf",
+      "PackagePath": "staticwebassets\\Reports\\MedicalTestReport_20250507201813.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\Report_20250502034909.pdf",
+      "PackagePath": "staticwebassets\\Reports\\Report_20250502034909.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\Report_20250502035855.pdf",
+      "PackagePath": "staticwebassets\\Reports\\Report_20250502035855.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\Report_20250502035915.pdf",
+      "PackagePath": "staticwebassets\\Reports\\Report_20250502035915.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\april.pdf",
+      "PackagePath": "staticwebassets\\Reports\\april.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\april_20250504001100.pdf",
+      "PackagePath": "staticwebassets\\Reports\\april_20250504001100.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\april_20250504002742.pdf",
+      "PackagePath": "staticwebassets\\Reports\\april_20250504002742.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\april_20250504084012.pdf",
+      "PackagePath": "staticwebassets\\Reports\\april_20250504084012.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\april_20250507202056.pdf",
+      "PackagePath": "staticwebassets\\Reports\\april_20250507202056.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\dose-stats-20250502034309.pdf",
+      "PackagePath": "staticwebassets\\Reports\\dose-stats-20250502034309.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\hhh.pdf",
+      "PackagePath": "staticwebassets\\Reports\\hhh.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\jj_20250502040225.pdf",
+      "PackagePath": "staticwebassets\\Reports\\jj_20250502040225.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\jj_20250502040226.pdf",
+      "PackagePath": "staticwebassets\\Reports\\jj_20250502040226.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\nota_20250502040615.pdf",
+      "PackagePath": "staticwebassets\\Reports\\nota_20250502040615.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\ببب_20250507201817.pdf",
+      "PackagePath": "staticwebassets\\Reports\\ببب_20250507201817.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\تقرير است20خدام اللقاحات_20250502171234.pdf",
+      "PackagePath": "staticwebassets\\Reports\\تقرير است20خدام اللقاحات_20250502171234.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\تقرير استخدام اللقاحات_20250502171011.pdf",
+      "PackagePath": "staticwebassets\\Reports\\تقرير استخدام اللقاحات_20250502171011.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\تقرير استخدام اللقاحات_20250503230201.pdf",
+      "PackagePath": "staticwebassets\\Reports\\تقرير استخدام اللقاحات_20250503230201.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\يونيو.pdf",
+      "PackagePath": "staticwebassets\\Reports\\يونيو.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\Reports\\يونيوءءء.pdf",
+      "PackagePath": "staticwebassets\\Reports\\يونيوءءء.pdf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\css\\LineIcons.2.0.css",
+      "PackagePath": "staticwebassets\\assets\\css\\LineIcons.2.0.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\css\\animate.css",
+      "PackagePath": "staticwebassets\\assets\\css\\animate.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\css\\bootstrap-5.0.5-alpha.min.css",
+      "PackagePath": "staticwebassets\\assets\\css\\bootstrap-5.0.5-alpha.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\css\\main.css",
+      "PackagePath": "staticwebassets\\assets\\css\\main.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\css\\main.css.map",
+      "PackagePath": "staticwebassets\\assets\\css\\main.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\css\\tiny-slider.css",
+      "PackagePath": "staticwebassets\\assets\\css\\tiny-slider.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\fonts\\LineIcons.eot",
+      "PackagePath": "staticwebassets\\assets\\fonts\\LineIcons.eot"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\fonts\\LineIcons.svg",
+      "PackagePath": "staticwebassets\\assets\\fonts\\LineIcons.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\fonts\\LineIcons.ttf",
+      "PackagePath": "staticwebassets\\assets\\fonts\\LineIcons.ttf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\fonts\\LineIcons.woff",
+      "PackagePath": "staticwebassets\\assets\\fonts\\LineIcons.woff"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\fonts\\LineIcons.woff2",
+      "PackagePath": "staticwebassets\\assets\\fonts\\LineIcons.woff2"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\icons\\icon1.png",
+      "PackagePath": "staticwebassets\\assets\\icons\\icon1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\icons\\icon11.png",
+      "PackagePath": "staticwebassets\\assets\\icons\\icon11.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\about\\about-img.png",
+      "PackagePath": "staticwebassets\\assets\\img\\about\\about-img.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\bg\\footer-bg.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\bg\\footer-bg.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\bg\\subscribe-bg.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\bg\\subscribe-bg.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\blog\\blog-1.png",
+      "PackagePath": "staticwebassets\\assets\\img\\blog\\blog-1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\blog\\blog-2.png",
+      "PackagePath": "staticwebassets\\assets\\img\\blog\\blog-2.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\blog\\blog-3.png",
+      "PackagePath": "staticwebassets\\assets\\img\\blog\\blog-3.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\faq\\faq-img.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\faq\\faq-img.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\favicon.ico",
+      "PackagePath": "staticwebassets\\assets\\img\\favicon.ico"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\Logo1.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\Logo1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\Logoo.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\Logoo.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\lllllog.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\lllllog.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\llllog.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\llllog.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\lllog.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\lllog.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\logo.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\logo.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\logoMCCS.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\logoMCCS.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\logooNow.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\logooNow.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\logooo.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\logooo.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\logos-removebg-preview.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\logos-removebg-preview.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\logo\\logos.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo\\logos.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\service\\service-1.png",
+      "PackagePath": "staticwebassets\\assets\\img\\service\\service-1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\shapes\\shape-1.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\shapes\\shape-1.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\shapes\\shape-2.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\shapes\\shape-2.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\shapes\\shape-3.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\shapes\\shape-3.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\shapes\\shape-4.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\shapes\\shape-4.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\shapes\\shape-5.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\shapes\\shape-5.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\shapes\\shape-6.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\shapes\\shape-6.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\shapes\\shape-7.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\shapes\\shape-7.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\shapes\\shape-8.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\shapes\\shape-8.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\slider\\slider-1.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\slider\\slider-1.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\slider\\slider-2.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\slider\\slider-2.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\slider\\slider-3.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\slider\\slider-3.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\team\\team-1.png",
+      "PackagePath": "staticwebassets\\assets\\img\\team\\team-1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\team\\team-2.png",
+      "PackagePath": "staticwebassets\\assets\\img\\team\\team-2.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\team\\team-3.png",
+      "PackagePath": "staticwebassets\\assets\\img\\team\\team-3.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\team\\team-4.png",
+      "PackagePath": "staticwebassets\\assets\\img\\team\\team-4.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\testimonial\\testimonial-1.png",
+      "PackagePath": "staticwebassets\\assets\\img\\testimonial\\testimonial-1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\testimonial\\testimonial-2.png",
+      "PackagePath": "staticwebassets\\assets\\img\\testimonial\\testimonial-2.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\testimonial\\testimonial-3.png",
+      "PackagePath": "staticwebassets\\assets\\img\\testimonial\\testimonial-3.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\testimonial\\testimonial-4.png",
+      "PackagePath": "staticwebassets\\assets\\img\\testimonial\\testimonial-4.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\testimonial\\testimonial-5.png",
+      "PackagePath": "staticwebassets\\assets\\img\\testimonial\\testimonial-5.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\we-do\\graph-img.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\we-do\\graph-img.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\we-do\\we-do-1.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\we-do\\we-do-1.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\we-do\\we-do-2.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\we-do\\we-do-2.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\we-do\\we-do-3.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\we-do\\we-do-3.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\img\\we-do\\we-do-4.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\we-do\\we-do-4.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\js\\bootstrap.bundle-5.0.0.alpha-min.js",
+      "PackagePath": "staticwebassets\\assets\\js\\bootstrap.bundle-5.0.0.alpha-min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\js\\main.js",
+      "PackagePath": "staticwebassets\\assets\\js\\main.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\js\\tiny-slider.js",
+      "PackagePath": "staticwebassets\\assets\\js\\tiny-slider.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\assets\\js\\wow.min.js",
+      "PackagePath": "staticwebassets\\assets\\js\\wow.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\audio\\19c37982-b784-4d78-b047-3370f005c0e3.webm",
+      "PackagePath": "staticwebassets\\audio\\19c37982-b784-4d78-b047-3370f005c0e3.webm"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\audio\\2f84a163-adff-4b66-9c0c-962b6ccb885a.webm",
+      "PackagePath": "staticwebassets\\audio\\2f84a163-adff-4b66-9c0c-962b6ccb885a.webm"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\audio\\8e668e14-73c1-4e48-a9a3-10f8bfab5455.webm",
+      "PackagePath": "staticwebassets\\audio\\8e668e14-73c1-4e48-a9a3-10f8bfab5455.webm"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\audio\\e1cf0b41-d162-41b2-88c5-350ed9f5107a.webm",
+      "PackagePath": "staticwebassets\\audio\\e1cf0b41-d162-41b2-88c5-350ed9f5107a.webm"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\LineIcons.2.0.css",
+      "PackagePath": "staticwebassets\\css\\LineIcons.2.0.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\animate.css",
+      "PackagePath": "staticwebassets\\css\\animate.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\bootstrap-5.0.5-alpha.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-5.0.5-alpha.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\custom.css",
+      "PackagePath": "staticwebassets\\css\\custom.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\globals.css",
+      "PackagePath": "staticwebassets\\css\\globals.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\main.css",
+      "PackagePath": "staticwebassets\\css\\main.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\main.css.map",
+      "PackagePath": "staticwebassets\\css\\main.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\menu.css",
+      "PackagePath": "staticwebassets\\css\\menu.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\mystyle.css",
+      "PackagePath": "staticwebassets\\css\\mystyle.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\register.css",
+      "PackagePath": "staticwebassets\\css\\register.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\s.css",
+      "PackagePath": "staticwebassets\\css\\s.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\style.css",
+      "PackagePath": "staticwebassets\\css\\style.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\styleguide.css",
+      "PackagePath": "staticwebassets\\css\\styleguide.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\css\\tiny-slider.css",
+      "PackagePath": "staticwebassets\\css\\tiny-slider.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\files\\muac_zscore_data.json",
+      "PackagePath": "staticwebassets\\files\\muac_zscore_data.json"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\fonts\\LineIcons.eot",
+      "PackagePath": "staticwebassets\\fonts\\LineIcons.eot"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\fonts\\LineIcons.svg",
+      "PackagePath": "staticwebassets\\fonts\\LineIcons.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\fonts\\LineIcons.ttf",
+      "PackagePath": "staticwebassets\\fonts\\LineIcons.ttf"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\fonts\\LineIcons.woff",
+      "PackagePath": "staticwebassets\\fonts\\LineIcons.woff"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\fonts\\LineIcons.woff2",
+      "PackagePath": "staticwebassets\\fonts\\LineIcons.woff2"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\icons\\icon1.png",
+      "PackagePath": "staticwebassets\\icons\\icon1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\icons\\icon11.png",
+      "PackagePath": "staticwebassets\\icons\\icon11.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\icons\\iconsai.png",
+      "PackagePath": "staticwebassets\\icons\\iconsai.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\ALS Protein Behavior Brings Researchers Closer to Finding New___.jpg",
+      "PackagePath": "staticwebassets\\image\\ALS Protein Behavior Brings Researchers Closer to Finding New___.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\OIP (1).jpg",
+      "PackagePath": "staticwebassets\\image\\OIP (1).jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\What to Expect at Your Baby’s First Pediatrician Visit.jpg",
+      "PackagePath": "staticwebassets\\image\\What to Expect at Your Baby’s First Pediatrician Visit.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\download (3).jpg",
+      "PackagePath": "staticwebassets\\image\\download (3).jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\ellipse-4-11.svg",
+      "PackagePath": "staticwebassets\\image\\ellipse-4-11.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\ellipse-4-14.svg",
+      "PackagePath": "staticwebassets\\image\\ellipse-4-14.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\ellipse-5-12.svg",
+      "PackagePath": "staticwebassets\\image\\ellipse-5-12.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\ellipse-5-15.svg",
+      "PackagePath": "staticwebassets\\image\\ellipse-5-15.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\ellipse-6-13.svg",
+      "PackagePath": "staticwebassets\\image\\ellipse-6-13.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\ellipse-6-16.svg",
+      "PackagePath": "staticwebassets\\image\\ellipse-6-16.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\freepik__background__86085.png",
+      "PackagePath": "staticwebassets\\image\\freepik__background__86085.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\node-2.png",
+      "PackagePath": "staticwebassets\\image\\node-2.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\node-3.png",
+      "PackagePath": "staticwebassets\\image\\node-3.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\union-3.svg",
+      "PackagePath": "staticwebassets\\image\\union-3.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\union-4.svg",
+      "PackagePath": "staticwebassets\\image\\union-4.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\union-5.svg",
+      "PackagePath": "staticwebassets\\image\\union-5.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\union-6.svg",
+      "PackagePath": "staticwebassets\\image\\union-6.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\union-7.svg",
+      "PackagePath": "staticwebassets\\image\\union-7.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\image\\union-8.svg",
+      "PackagePath": "staticwebassets\\image\\union-8.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\1.png",
+      "PackagePath": "staticwebassets\\images\\1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\2.png",
+      "PackagePath": "staticwebassets\\images\\2.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\3.png",
+      "PackagePath": "staticwebassets\\images\\3.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\5.png",
+      "PackagePath": "staticwebassets\\images\\5.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\ALS Protein Behavior Brings Researchers Closer to Finding New___.jpg",
+      "PackagePath": "staticwebassets\\images\\ALS Protein Behavior Brings Researchers Closer to Finding New___.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\OIP__1_-removebg-preview.png",
+      "PackagePath": "staticwebassets\\images\\OIP__1_-removebg-preview.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\Report.jpg",
+      "PackagePath": "staticwebassets\\images\\Report.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\Screenshot 2024-10-14 191328.png",
+      "PackagePath": "staticwebassets\\images\\Screenshot 2024-10-14 191328.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\Screenshot 2024-10-14 191335.png",
+      "PackagePath": "staticwebassets\\images\\Screenshot 2024-10-14 191335.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\Screenshot 2024-10-15 182042.png",
+      "PackagePath": "staticwebassets\\images\\Screenshot 2024-10-15 182042.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\Union (1).png",
+      "PackagePath": "staticwebassets\\images\\Union (1).png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\What to Expect at Your Baby’s First Pediatrician Visit.jpg",
+      "PackagePath": "staticwebassets\\images\\What to Expect at Your Baby’s First Pediatrician Visit.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\advice.png",
+      "PackagePath": "staticwebassets\\images\\advice.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\bg-blur.png",
+      "PackagePath": "staticwebassets\\images\\bg-blur.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\d.png",
+      "PackagePath": "staticwebassets\\images\\d.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\default-user.jpg",
+      "PackagePath": "staticwebassets\\images\\default-user.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\doctor-placeholder.jfif",
+      "PackagePath": "staticwebassets\\images\\doctor-placeholder.jfif"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\download (3).jpg",
+      "PackagePath": "staticwebassets\\images\\download (3).jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\freepik__background__86085.png",
+      "PackagePath": "staticwebassets\\images\\freepik__background__86085.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\health-profile.png",
+      "PackagePath": "staticwebassets\\images\\health-profile.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\lllllog.png",
+      "PackagePath": "staticwebassets\\images\\lllllog.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\llllog.png",
+      "PackagePath": "staticwebassets\\images\\llllog.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\lllog.png",
+      "PackagePath": "staticwebassets\\images\\lllog.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\log.png",
+      "PackagePath": "staticwebassets\\images\\log.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\login-02 (1).png",
+      "PackagePath": "staticwebassets\\images\\login-02 (1).png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\logo.png",
+      "PackagePath": "staticwebassets\\images\\logo.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\logoMCCS.png",
+      "PackagePath": "staticwebassets\\images\\logoMCCS.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\maternity.png",
+      "PackagePath": "staticwebassets\\images\\maternity.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\4b5696aa-b1f1-42fa-95af-e837b5643a21.jpg",
+      "PackagePath": "staticwebassets\\images\\messages\\4b5696aa-b1f1-42fa-95af-e837b5643a21.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\4b9c224c-2c3e-4e8f-b5d4-97c45472f351.jpg",
+      "PackagePath": "staticwebassets\\images\\messages\\4b9c224c-2c3e-4e8f-b5d4-97c45472f351.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\7d7c0059-5e9e-41f8-9dda-d0e719539f14.png",
+      "PackagePath": "staticwebassets\\images\\messages\\7d7c0059-5e9e-41f8-9dda-d0e719539f14.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\881f4a31-661b-40ee-a561-c779ac143ccd.png",
+      "PackagePath": "staticwebassets\\images\\messages\\881f4a31-661b-40ee-a561-c779ac143ccd.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\8abca2ef-45fa-468e-92b9-371941ba8be5.jpg",
+      "PackagePath": "staticwebassets\\images\\messages\\8abca2ef-45fa-468e-92b9-371941ba8be5.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\b8a43bf7-bbb0-4776-b270-67a0989c71a5.png",
+      "PackagePath": "staticwebassets\\images\\messages\\b8a43bf7-bbb0-4776-b270-67a0989c71a5.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\bae00ac3-d6fd-4085-9e8e-59b14f2462df.png",
+      "PackagePath": "staticwebassets\\images\\messages\\bae00ac3-d6fd-4085-9e8e-59b14f2462df.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\e1030f9b-a381-42a5-a557-832966bc1f53.png",
+      "PackagePath": "staticwebassets\\images\\messages\\e1030f9b-a381-42a5-a557-832966bc1f53.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\e86c611f-093d-4c9c-be5b-4ca05332cf5f.jpg",
+      "PackagePath": "staticwebassets\\images\\messages\\e86c611f-093d-4c9c-be5b-4ca05332cf5f.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\messages\\f99252e6-3f35-414b-bf5a-0eb472e34a0e.jpg",
+      "PackagePath": "staticwebassets\\images\\messages\\f99252e6-3f35-414b-bf5a-0eb472e34a0e.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\mic_down_arrow.png",
+      "PackagePath": "staticwebassets\\images\\mic_down_arrow.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\mic_white.png",
+      "PackagePath": "staticwebassets\\images\\mic_white.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\mother-child.png",
+      "PackagePath": "staticwebassets\\images\\mother-child.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\postnatal.png",
+      "PackagePath": "staticwebassets\\images\\postnatal.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\send_arrow.png",
+      "PackagePath": "staticwebassets\\images\\send_arrow.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\stop_icon.png",
+      "PackagePath": "staticwebassets\\images\\stop_icon.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\images\\vaccination.png",
+      "PackagePath": "staticwebassets\\images\\vaccination.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\about\\about-img.png",
+      "PackagePath": "staticwebassets\\img\\about\\about-img.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\bg\\footer-bg.jpg",
+      "PackagePath": "staticwebassets\\img\\bg\\footer-bg.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\bg\\subscribe-bg.jpg",
+      "PackagePath": "staticwebassets\\img\\bg\\subscribe-bg.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\blog\\blog-1.png",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\blog\\blog-2.png",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-2.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\blog\\blog-3.png",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-3.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\faq\\faq-img.jpg",
+      "PackagePath": "staticwebassets\\img\\faq\\faq-img.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\favicon.ico",
+      "PackagePath": "staticwebassets\\img\\favicon.ico"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\logo\\Logo1.png",
+      "PackagePath": "staticwebassets\\img\\logo\\Logo1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\logo\\Logoo.svg",
+      "PackagePath": "staticwebassets\\img\\logo\\Logoo.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\logo\\logo.svg",
+      "PackagePath": "staticwebassets\\img\\logo\\logo.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\logo\\logooNow.png",
+      "PackagePath": "staticwebassets\\img\\logo\\logooNow.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\logo\\logooo.png",
+      "PackagePath": "staticwebassets\\img\\logo\\logooo.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\logo\\logos-removebg-preview.png",
+      "PackagePath": "staticwebassets\\img\\logo\\logos-removebg-preview.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\logo\\logos.png",
+      "PackagePath": "staticwebassets\\img\\logo\\logos.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\service\\service-1.png",
+      "PackagePath": "staticwebassets\\img\\service\\service-1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\shapes\\shape-1.svg",
+      "PackagePath": "staticwebassets\\img\\shapes\\shape-1.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\shapes\\shape-2.svg",
+      "PackagePath": "staticwebassets\\img\\shapes\\shape-2.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\shapes\\shape-3.svg",
+      "PackagePath": "staticwebassets\\img\\shapes\\shape-3.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\shapes\\shape-4.svg",
+      "PackagePath": "staticwebassets\\img\\shapes\\shape-4.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\shapes\\shape-5.svg",
+      "PackagePath": "staticwebassets\\img\\shapes\\shape-5.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\shapes\\shape-6.svg",
+      "PackagePath": "staticwebassets\\img\\shapes\\shape-6.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\shapes\\shape-7.svg",
+      "PackagePath": "staticwebassets\\img\\shapes\\shape-7.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\shapes\\shape-8.svg",
+      "PackagePath": "staticwebassets\\img\\shapes\\shape-8.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\slider\\slider-1.jpg",
+      "PackagePath": "staticwebassets\\img\\slider\\slider-1.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\slider\\slider-2.jpg",
+      "PackagePath": "staticwebassets\\img\\slider\\slider-2.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\slider\\slider-3.jpg",
+      "PackagePath": "staticwebassets\\img\\slider\\slider-3.jpg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\team\\team-1.png",
+      "PackagePath": "staticwebassets\\img\\team\\team-1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\team\\team-2.png",
+      "PackagePath": "staticwebassets\\img\\team\\team-2.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\team\\team-3.png",
+      "PackagePath": "staticwebassets\\img\\team\\team-3.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\team\\team-4.png",
+      "PackagePath": "staticwebassets\\img\\team\\team-4.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\testimonial\\testimonial-1.png",
+      "PackagePath": "staticwebassets\\img\\testimonial\\testimonial-1.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\testimonial\\testimonial-2.png",
+      "PackagePath": "staticwebassets\\img\\testimonial\\testimonial-2.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\testimonial\\testimonial-3.png",
+      "PackagePath": "staticwebassets\\img\\testimonial\\testimonial-3.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\testimonial\\testimonial-4.png",
+      "PackagePath": "staticwebassets\\img\\testimonial\\testimonial-4.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\testimonial\\testimonial-5.png",
+      "PackagePath": "staticwebassets\\img\\testimonial\\testimonial-5.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\we-do\\graph-img.svg",
+      "PackagePath": "staticwebassets\\img\\we-do\\graph-img.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\we-do\\we-do-1.svg",
+      "PackagePath": "staticwebassets\\img\\we-do\\we-do-1.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\we-do\\we-do-2.svg",
+      "PackagePath": "staticwebassets\\img\\we-do\\we-do-2.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\we-do\\we-do-3.svg",
+      "PackagePath": "staticwebassets\\img\\we-do\\we-do-3.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\img\\we-do\\we-do-4.svg",
+      "PackagePath": "staticwebassets\\img\\we-do\\we-do-4.svg"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\js\\bootstrap.bundle-5.0.0.alpha-min.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle-5.0.0.alpha-min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\js\\main.js",
+      "PackagePath": "staticwebassets\\js\\main.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\js\\pagination.js",
+      "PackagePath": "staticwebassets\\js\\pagination.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\js\\register.js",
+      "PackagePath": "staticwebassets\\js\\register.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\js\\tiny-slider.js",
+      "PackagePath": "staticwebassets\\js\\tiny-slider.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\js\\wow.min.js",
+      "PackagePath": "staticwebassets\\js\\wow.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\animate\\animate.css",
+      "PackagePath": "staticwebassets\\lib\\animate\\animate.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\animate\\animate.min.css",
+      "PackagePath": "staticwebassets\\lib\\animate\\animate.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\counterup\\counterup.min.js",
+      "PackagePath": "staticwebassets\\lib\\counterup\\counterup.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\easing\\easing.js",
+      "PackagePath": "staticwebassets\\lib\\easing\\easing.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\easing\\easing.min.js",
+      "PackagePath": "staticwebassets\\lib\\easing\\easing.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\assets\\ajax-loader.gif",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\assets\\ajax-loader.gif"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\assets\\owl.carousel.css",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\assets\\owl.carousel.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\assets\\owl.carousel.min.css",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\assets\\owl.carousel.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\assets\\owl.theme.default.css",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\assets\\owl.theme.default.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\assets\\owl.theme.default.min.css",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\assets\\owl.theme.default.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\assets\\owl.theme.green.css",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\assets\\owl.theme.green.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\assets\\owl.theme.green.min.css",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\assets\\owl.theme.green.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\assets\\owl.video.play.png",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\assets\\owl.video.play.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\owl.carousel.js",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\owl.carousel.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\owlcarousel\\owl.carousel.min.js",
+      "PackagePath": "staticwebassets\\lib\\owlcarousel\\owl.carousel.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\tempusdominus\\css\\tempusdominus-bootstrap-4.css",
+      "PackagePath": "staticwebassets\\lib\\tempusdominus\\css\\tempusdominus-bootstrap-4.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\tempusdominus\\css\\tempusdominus-bootstrap-4.min.css",
+      "PackagePath": "staticwebassets\\lib\\tempusdominus\\css\\tempusdominus-bootstrap-4.min.css"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\tempusdominus\\js\\moment-timezone.min.js",
+      "PackagePath": "staticwebassets\\lib\\tempusdominus\\js\\moment-timezone.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\tempusdominus\\js\\moment.min.js",
+      "PackagePath": "staticwebassets\\lib\\tempusdominus\\js\\moment.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\tempusdominus\\js\\tempusdominus-bootstrap-4.js",
+      "PackagePath": "staticwebassets\\lib\\tempusdominus\\js\\tempusdominus-bootstrap-4.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\tempusdominus\\js\\tempusdominus-bootstrap-4.min.js",
+      "PackagePath": "staticwebassets\\lib\\tempusdominus\\js\\tempusdominus-bootstrap-4.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\waypoints\\links.php",
+      "PackagePath": "staticwebassets\\lib\\waypoints\\links.php"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\waypoints\\waypoints.min.js",
+      "PackagePath": "staticwebassets\\lib\\waypoints\\waypoints.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\wow\\wow.js",
+      "PackagePath": "staticwebassets\\lib\\wow\\wow.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\lib\\wow\\wow.min.js",
+      "PackagePath": "staticwebassets\\lib\\wow\\wow.min.js"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\uploads\\0731331b-91db-4e2c-b271-62a28841504d_Screenshot 2024-10-14 180917.png",
+      "PackagePath": "staticwebassets\\uploads\\0731331b-91db-4e2c-b271-62a28841504d_Screenshot 2024-10-14 180917.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\uploads\\254459df-ab03-45a9-8a6f-c62574ee7b04_Screenshot 2024-10-14 191542.png",
+      "PackagePath": "staticwebassets\\uploads\\254459df-ab03-45a9-8a6f-c62574ee7b04_Screenshot 2024-10-14 191542.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\uploads\\audio\\0bfc257f-4914-4cb3-b2d4-b32cc4c84e4c_pop-3.mp3",
+      "PackagePath": "staticwebassets\\uploads\\audio\\0bfc257f-4914-4cb3-b2d4-b32cc4c84e4c_pop-3.mp3"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\uploads\\ceb810ba-a616-48d4-89f1-cb2648a0e8cb",
+      "PackagePath": "staticwebassets\\uploads"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\uploads\\dcea7f1e-9013-46d6-8c2e-30afc8030a34_Screenshot 2024-10-14 180917.png",
+      "PackagePath": "staticwebassets\\uploads\\dcea7f1e-9013-46d6-8c2e-30afc8030a34_Screenshot 2024-10-14 180917.png"
+    },
+    {
+      "Id": "C:\\a\\MCCS1\\MCCS1\\wwwroot\\waf\\BlockedPage.html",
+      "PackagePath": "staticwebassets\\waf\\BlockedPage.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.MCCS1.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.MCCS1.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.MCCS1.props",
+      "PackagePath": "build\\MCCS1.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.MCCS1.props",
+      "PackagePath": "buildMultiTargeting\\MCCS1.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.MCCS1.props",
+      "PackagePath": "buildTransitive\\MCCS1.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

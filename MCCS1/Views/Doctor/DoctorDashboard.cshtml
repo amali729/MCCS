@@ -1,0 +1,29 @@
+﻿@model string
+
+@{
+    ViewData["Title"] = "Doctor Dashboard";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="list-group" id="sectionTabs">
+                <a href="@Url.Action("PrenatalMothers", "Doctor")" class="list-group-item list-group-item-action @(Model == "Prenatal" ? "active" : "")">
+                    Prenatal
+                </a>
+                <a href="@Url.Action("PostnatalMothers", "Doctor")" class="list-group-item list-group-item-action @(Model == "Postnatal" ? "active" : "")">
+                    Postnatal
+                </a>
+                <a href="@Url.Action("VaccinationMothers", "Doctor")" class="list-group-item list-group-item-action @(Model == "Vaccination" ? "active" : "")">
+                    Vaccination
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="col-md-9">
+            @RenderBody()
+        </div>
+    </div>
+</div>

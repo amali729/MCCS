@@ -1,0 +1,369 @@
+﻿@model List<MCCS1.Models.ReportEntry>
+
+@{
+    ViewData["Title"] = "إدارة التقارير";
+    Layout = "/Views/Shared/AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* (احتفظ بنفس الـ CSS الذي أعطيتك إياه سابقًا، مع إضافة الآتي) */
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f2f5;
+            color: #0f2c54;
+        }
+
+        h2 {
+            color: #0f2c54;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-align: right;
+            font-size: 2.2rem;
+        }
+
+            h2 i {
+                margin-left: 10px;
+            }
+
+        #searchInput {
+            border-radius: 25px;
+            border: 1px solid #ced4da;
+            padding: 0.75rem 1.25rem;
+            text-align: right;
+        }
+
+            #searchInput::placeholder {
+                color: #6c757d;
+            }
+
+        .table-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            min-width: 800px;
+            margin-bottom: 0;
+            table-layout: fixed;
+        }
+
+            .table thead th,
+            .table tbody td {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .table thead th {
+                background-color: #0f2c54;
+                color: white;
+                text-align: center;
+                font-weight: bold;
+                padding: 1rem 0.75rem;
+                border-bottom: none;
+            }
+
+            .table tbody tr {
+                background-color: #ffffff;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+                .table tbody tr:last-child {
+                    border-bottom: none;
+                }
+
+                .table tbody tr:hover {
+                    background-color: #f0f8ff;
+                }
+
+            .table tbody td {
+                padding: 0.85rem 0.75rem;
+                vertical-align: middle;
+                color: #343a40;
+            }
+
+            /* تحديد عرض الأعمدة (اختياري، يمكنك تعديل القيم) */
+            .table th:nth-child(1), .table td:nth-child(1) {
+                width: 5%;
+            }
+
+            .table th:nth-child(2), .table td:nth-child(2) {
+                width: 20%;
+            }
+
+            .table th:nth-child(3), .table td:nth-child(3) {
+                width: 30%;
+            }
+
+            .table th:nth-child(4), .table td:nth-child(4) {
+                width: 20%;
+            }
+
+            .table th:nth-child(5), .table td:nth-child(5) {
+                width: 12.5%;
+            }
+
+            .table th:nth-child(6), .table td:nth-child(6) {
+                width: 12.5%;
+            }
+
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            padding: 0.4rem 1rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+            .btn-success:hover {
+                background-color: #218838;
+                border-color: #1e7e34;
+            }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            padding: 0.4rem 1rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+            .btn-danger:hover {
+                background-color: #c82333;
+                border-color: #bd2130;
+            }
+
+        #pagination .btn {
+            background-color: #fff;
+            border-color: #0f2c54;
+            color: #0f2c54;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+            #pagination .btn:hover {
+                background-color: #0f2c54;
+                color: #fff;
+            }
+
+            #pagination .btn.active {
+                background-color: #0f2c54;
+                color: #fff;
+            }
+
+        .alert-info-custom {
+            background-color: #e2f3f9;
+            border-color: #bce8f1;
+            color: #31708f;
+            text-align: right;
+        }
+
+        /* تنسيق زر حذف الكل */
+        .btn-delete-all {
+            background-color: #dc3545; /* نفس لون زر الحذف الفردي */
+            border-color: #dc3545;
+            color: white;
+            border-radius: 25px; /* حواف مستديرة مثل حقل البحث */
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+            .btn-delete-all:hover {
+                background-color: #c82333;
+                border-color: #bd2130;
+            }
+    </style>
+</head>
+<body class="bg-light text-dark">
+
+    <div class="container py-4 d-flex flex-column align-items-center">
+
+        <h2 class="mb-4 text-end fw-bold">
+            <i class="fas fa-file-alt"></i> التقارير المحفوظة
+        </h2>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center w-100 alert-info-custom" role="alert">
+                <i class="fas fa-info-circle ms-2"></i> لا توجد تقارير محفوظة حالياً.
+            </div>
+        }
+        else
+        {
+            <div class="d-flex justify-content-between align-items-center mb-3 w-100" style="max-width: 1000px;">
+                <div style="width: 50%; max-width: 400px;">
+                    <input type="text" id="searchInput" class="form-control text-center" placeholder="ابحث باسم المشرف أو اسم الملف..." onkeyup="filterTable()" />
+                </div>
+
+                <form asp-action="DeleteAllReports" method="post" onsubmit="return confirmDeleteAll();">
+                    <button type="submit" class="btn btn-delete-all">
+                        <i class="fas fa-trash-alt ms-2"></i> حذف جميع التقارير
+                    </button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <div class="table-responsive">
+                    <table id="reportsTable" class="table table-striped table-hover text-center align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>رقم</th>
+                                <th>اسم المشرف</th>
+                                <th>اسم الملف</th>
+                                <th>تاريخ الإنشاء</th>
+                                <th>رابط التحميل</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Count; i++)
+                            {
+                                var report = Model[i];
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>@report.AdminName</td>
+                                    <td>@report.FileName</td>
+                                    <td>@report.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                                    <td>
+                                        <a href="@Url.Content("~/Reports/" + report.FileName)" class="btn btn-sm btn-success" target="_blank">
+                                            <i class="bi bi-download"></i> تحميل
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <form asp-action="DeleteReport" asp-route-id="@report.Id" method="post" onsubmit="return confirm('هل أنت متأكد من حذف هذا التقرير؟');">
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                <i class="bi bi-trash-fill"></i> حذف
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="pagination" class="text-center mt-3"></div>
+        }
+    </div>
+
+    <script>
+        const rowsPerPage = 10;
+        let currentPage = 1;
+        let allTableRows = [];
+        let filteredTableRows = [];
+
+        window.onload = function () {
+            const table = document.getElementById("reportsTable");
+            allTableRows = Array.from(table.getElementsByTagName("tbody")[0].getElementsByTagName("tr"));
+            applyFilterAndPagination();
+        };
+
+        function applyFilterAndPagination() {
+            const input = document.getElementById("searchInput").value.toLowerCase();
+            filteredTableRows = [];
+
+            for (let i = 0; i < allTableRows.length; i++) {
+                const cells = allTableRows[i].getElementsByTagName("td");
+                const adminName = cells[1] ? cells[1].innerText.toLowerCase() : '';
+                const fileName = cells[2] ? cells[2].innerText.toLowerCase() : '';
+
+                const match = adminName.includes(input) || fileName.includes(input);
+
+                if (match) {
+                    filteredTableRows.push(allTableRows[i]);
+                }
+            }
+
+            const totalPages = Math.ceil(filteredTableRows.length / rowsPerPage);
+            if (currentPage > totalPages && totalPages > 0) {
+                currentPage = totalPages;
+            } else if (totalPages === 0) {
+                currentPage = 1;
+            }
+
+            paginateTable();
+            renderPaginationButtons();
+        }
+
+        function filterTable() {
+            currentPage = 1;
+            applyFilterAndPagination();
+        }
+
+        function paginateTable() {
+            for (let i = 0; i < allTableRows.length; i++) {
+                allTableRows[i].style.display = "none";
+            }
+
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = Math.min(startIndex + rowsPerPage, filteredTableRows.length);
+
+            for (let i = startIndex; i < endIndex; i++) {
+                filteredTableRows[i].style.display = "";
+            }
+        }
+
+        function renderPaginationButtons(totalVisible) {
+            const totalPages = Math.ceil(filteredTableRows.length / rowsPerPage);
+            const container = document.getElementById("pagination");
+            container.innerHTML = "";
+
+            if (totalPages <= 1 && filteredTableRows.length > 0) {
+                const btn = document.createElement("button");
+                btn.className = "btn btn-outline-primary mx-1 active";
+                btn.innerText = 1;
+                container.appendChild(btn);
+                return;
+            } else if (totalPages === 0) {
+                return;
+            }
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement("button");
+                btn.className = `btn btn-outline-primary mx-1 ${i === currentPage ? 'active' : ''}`;
+                btn.innerText = i;
+                btn.onclick = () => {
+                    currentPage = i;
+                    paginateTable();
+                    renderPaginationButtons();
+                };
+                container.appendChild(btn);
+            }
+        }
+
+        // دالة التأكيد لحذف جميع التقارير
+        function confirmDeleteAll() {
+            return confirm("هل أنت متأكد تمامًا من حذف جميع التقارير؟ هذا الإجراء لا يمكن التراجع عنه!");
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

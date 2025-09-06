@@ -1,0 +1,40 @@
+﻿@model IEnumerable<MCCS1.Models.DoctorSchedules1>
+@{
+    ViewData["Title"] = "جدول مواعيد الطبيب";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var grouped = Model
+        .OrderBy(s => s.StartTime)
+        .GroupBy(s => s.StartTime.Date)
+        .OrderBy(g => g.Key);
+}
+
+<h2 class="text-center mb-4" style="color:#3d8fb1">جدول مواعيد الطبيب</h2>
+
+@foreach (var dayGroup in grouped)
+{
+    <div class="card mb-4 shadow rounded border-0">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">@dayGroup.Key.ToString("dddd - dd/MM/yyyy", new System.Globalization.CultureInfo("ar-SA"))</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                @foreach (var schedule in dayGroup)
+                {
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded text-center"
+                             style="background-color:@(schedule.IsAvailable ? "#d1f7d6" : "#f8d7da")">
+                            <div><strong>@schedule.StartTime.ToString("hh:mm tt")</strong></div>
+                            <div>الفترة: @schedule.ShiftPeriod?.Name</div>
+                            <div>
+                                الحالة:
+                                <span class="fw-bold">
+                                    @(schedule.IsAvailable ? "متاح ✅" : "محجوز ❌")
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

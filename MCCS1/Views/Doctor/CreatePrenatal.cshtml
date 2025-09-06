@@ -1,0 +1,163 @@
+﻿@model MCCS1.ViewModels.CreatePrenatalViewModel
+
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+    ViewData["Title"] = "إضافة متابعة حمل";
+}
+
+<div class="container py-4" dir="rtl">
+    <h2 class="form-heading">إضافة متابعة حمل للأم: @Model.MotherFullName</h2>
+
+
+    <form asp-action="CreatePrenatal" method="post" class="prenatal-form">
+        <input type="hidden" asp-for="MotherId" />
+        <input type="hidden" asp-for="HealthProfileId" />
+
+        <div class="form-group">
+            <label asp-for="TypeOfPregnancy" class="form-label"></label>
+            <select asp-for="TypeOfPregnancy" class="form-control custom-select">
+                <option value="">-- اختر نوع الحمل --</option>
+                <option value="طبيعية">طبيعية</option>
+                <option value="اصطناعية">اصطناعية</option>
+            </select>
+            <span asp-validation-for="TypeOfPregnancy" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ExpectedDueDate" class="form-label"></label>
+            <input asp-for="ExpectedDueDate" class="form-control custom-input" type="date" />
+        </div>
+
+        @* <div class="form-group">
+            <label asp-for="SelectedDoctorId" class="form-label">اختر الطبيب المتابع</label>
+            <select asp-for="SelectedDoctorId" asp-items="Model.Doctors" class="form-control custom-select">
+                <option value="">-- اختر الطبيب --</option>
+            </select>
+        </div> *@
+
+        @* <div class="form-group">
+            <h4 class="intervention-heading">اختيار تدخلات طبية (اختياري):</h4>
+            <div class="interventions-container">
+                @for (int i = 0; i < Model.AvailableInterventions.Count; i++)
+                {
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" asp-for="@Model.AvailableInterventions[i].IsSelected" />
+                        <input type="hidden" asp-for="@Model.AvailableInterventions[i].Id" />
+                        <label class="form-check-label">
+                            @Model.AvailableInterventions[i].Reason
+                        </label>
+                    </div>
+                }
+            </div>
+        </div> *@
+        <div class="form-group">
+            <label asp-for="interventionNotes" class="form-label">ملاحظات (اختياري)</label>
+            <textarea asp-for="interventionNotes" class="form-control custom-input" rows="3"></textarea>
+        </div>
+
+        <div class="text-end" dir="rtl">
+            <button type="submit" class="btn save-button">حفظ المتابعة</button>
+            <a href="@Url.Action("SelectMother", "Doctor")" class="btn btn-danger me-2">إلغاء</a>
+        </div>
+
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    body {
+        background-color: #f0faff;
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    /* ✅ العنوان في الوسط */
+    .form-heading {
+        color: #0f2c54;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    /* ✅ الفورم في الوسط */
+    .prenatal-form {
+        max-width: 650px;
+        background-color: #ffffff;
+        border: 1px solid #cce7f5;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .form-group {
+        margin-bottom: 20px;
+        text-align: right;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #0a3d62;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .custom-input,
+    .custom-select {
+        background-color: #f9fcff;
+        border: 1px solid #a3cce9;
+        padding: 10px;
+        border-radius: 8px;
+        width: 100%;
+        direction: rtl;
+        text-align: right;
+    }
+
+        .custom-input:focus,
+        .custom-select:focus {
+            border-color: #3d8fb1;
+            box-shadow: 0 0 6px rgba(61, 143, 177, 0.3);
+            outline: none;
+        }
+
+    .intervention-heading {
+        margin-bottom: 10px;
+        color: #085e8a;
+        font-weight: bold;
+    }
+
+    .interventions-container {
+        background-color: #f2faff;
+        border: 1px solid #d1ebf9;
+        padding: 15px 20px;
+        border-radius: 10px;
+    }
+
+    .form-check {
+        margin-bottom: 10px;
+    }
+
+    .form-check-label {
+        margin-right: 8px;
+    }
+
+    .save-button {
+        background-color: #0f2c54;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 10px;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+        .save-button:hover {
+            background-color: #0c1e5d;
+            color:aliceblue;
+        }
+</style>

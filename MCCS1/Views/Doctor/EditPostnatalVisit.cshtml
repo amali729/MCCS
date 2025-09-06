@@ -1,0 +1,236 @@
+﻿@model MCCS1.ViewModels.CreatePostnatalVisitViewModel
+
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+    ViewData["Title"] = "تعديل زيارة ما بعد الولادة";
+}
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+        background-color: #ffffff;
+        color: #000000;
+        direction: rtl;
+        text-align: right;
+        margin: 20px;
+    }
+
+    .main-container {
+        margin-top: 30px;
+        padding: 0 20px;
+    }
+
+    h2 {
+        color: #0f2c54;
+        border-bottom: 2px solid #3d8fb1;
+        padding-bottom: 8px;
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: bold;
+        color: #0f2c54;
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1.05rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"] {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid #3d8fb1;
+        background-color: #f1faff;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        box-sizing: border-box;
+        direction: rtl;
+        text-align: right;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .checkbox-wrapper {
+        background-color: #ffffff;
+        border: 1px solid #3d8fb1;
+        padding: 15px;
+        border-radius: 12px;
+        color: black;
+    }
+
+        .checkbox-wrapper label {
+            font-weight: bold;
+            color: #0f2c54;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+    .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+        .checkbox-group div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+    .btn-group {
+        display: flex;
+        justify-content: flex-start;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right, #0f2c54, #3d8fb1);
+        border: none;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        white-space: nowrap;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #0c1e3d, #2e6c8c);
+        }
+
+    .btn-cancel {
+        background-color: #e0e0e0;
+        color: #0f2c54;
+        padding: 10px 25px;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        white-space: nowrap;
+    }
+
+        .btn-cancel:hover {
+            background-color: #c4c4c4;
+        }
+
+    .text-danger {
+        color: #d9534f;
+        font-size: 0.9rem;
+        margin-top: -10px;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        border: 1px solid #f5c2c7;
+        color: #842029;
+        padding: 12px 20px;
+        border-radius: 12px;
+        max-width: 600px;
+        margin: 20px auto 0;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+
+<div class="main-container">
+    <h2>تعديل زيارة ما بعد الولادة لـ: @Model.MotherName</h2>
+
+    <form asp-action="EditPostnatalVisit" method="post" novalidate>
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="PostnatalVisitsId" />
+        <input type="hidden" asp-for="BirthId" />
+
+        <div class="form-grid">
+            <div>
+                <label asp-for="VisitDate">تاريخ الزيارة</label>
+                <input asp-for="VisitDate" type="date" />
+                <span asp-validation-for="VisitDate" class="text-danger"></span>
+            </div>
+
+            @* <div>
+                <label asp-for="PreviousVisits">عدد الزيارات السابقة</label>
+                <input asp-for="PreviousVisits" type="number" min="0" />
+                <span asp-validation-for="PreviousVisits" class="text-danger"></span>
+            </div> *@
+
+            <div>
+                <label asp-for="MUAC">قياس MUAC</label>
+                <input asp-for="MUAC" type="text" />
+                <span asp-validation-for="MUAC" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Hemoglobin">الهيموغلوبين</label>
+                <input asp-for="Hemoglobin" type="text" />
+                <span asp-validation-for="Hemoglobin" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="complicationNotes">المضاعفات</label>
+                <input asp-for="complicationNotes" type="text" />
+                <span asp-validation-for="complicationNotes" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="interventionNotes">التداخلات</label>
+                <input asp-for="interventionNotes" type="text" />
+                <span asp-validation-for="interventionNotes" class="text-danger"></span>
+            </div>
+            
+
+            @* <div class="checkbox-wrapper">
+                <label>المضاعفات:</label>
+                <div class="checkbox-group">
+                    @foreach (var comp in Model.ComplicationsList)
+                    {
+                        <div>
+                            <input type="checkbox" id="comp_@comp.ComplicationsId" name="SelectedComplicationIds" value="@comp.ComplicationsId" @(Model.SelectedComplicationIds.Contains(comp.ComplicationsId) ? "checked" : "") />
+                            <label for="comp_@comp.ComplicationsId">@comp.Reason</label>
+                        </div>
+                    }
+                </div>
+            </div> *@
+
+            @* <div class="checkbox-wrapper">
+                <label>التدخلات:</label>
+                <div class="checkbox-group">
+                    @foreach (var intv in Model.InterventionsList)
+                    {
+                        <div>
+                            <input type="checkbox" id="intv_@intv.InterventionsId" name="SelectedInterventionIds" value="@intv.InterventionsId" @(Model.SelectedInterventionIds.Contains(intv.InterventionsId) ? "checked" : "") />
+                            <label for="intv_@intv.InterventionsId">@intv.Reason</label>
+                        </div>
+                    }
+                </div>
+            </div> *@
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-primary">حفظ التعديلات</button>
+            <a asp-action="BirthDetails" asp-route-birthId="@Model.BirthId" class="btn-cancel">إلغاء</a>
+        </div>
+    </form>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert-danger mt-3">
+            ❌ النموذج يحتوي على أخطاء. يرجى التحقق من جميع الحقول.
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

@@ -1,0 +1,143 @@
+﻿
+
+@model MCCS1.ViewModels.MotherViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "معلومات الأم";
+}
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(to bottom right, #f5fbfc, #dceef3);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .background {
+        padding: 30px;
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .login-card {
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 28px; /* تم تكبير حجم الخط */
+        font-weight: 800;
+        color: #3d8fb1;
+        text-align: center;
+        letter-spacing: 0.5px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #3d8fb1, #1a6b83);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-family: 'Amiri', serif;
+    }
+
+    .tagline {
+        font-size: 18px; /* تم تكبير حجم الخط */
+        color: #555;
+        margin-bottom: 30px;
+    }
+
+    .input-group {
+        text-align: right; /* تم تغيير اتجاه النص ليكون من جهة اليمين */
+        margin-bottom: 20px;
+    }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 16px; /* تم تكبير حجم الخط */
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px; /* تم زيادة التباعد */
+            border: 1.5px solid #dbe5ea;
+            border-radius: 10px;
+            transition: 0.3s ease;
+            font-size: 16px; /* تم تكبير حجم الخط */
+            text-align: right; /* تم تغيير اتجاه الإدخال ليكون من جهة اليمين */
+        }
+
+            .input-group input:focus {
+                border-color: #3d8fb1;
+                outline: none;
+            }
+
+    button {
+        background-color: #3d8fb1;
+        color: white;
+        font-size: 18px; /* تم تكبير حجم الخط */
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        width: 100%;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+        button:hover {
+            background-color: #347692;
+        }
+
+    .text-danger {
+        font-size: 14px;
+        color: #ffdddd !important;
+    }
+
+</style>
+<div class="background">
+    <div class="login-card">
+        <h1>بيانات الأم</h1>
+        <p class="tagline">لأكمال أنشاء حسابك الخاص يرجى تعبئة البيانات الأتية</p>
+
+        <form asp-action="CreateMother" method="post">
+            <input type="hidden" asp-for="Users_ID" />
+
+            <div class="input-group">
+                <label>عدد الولادات</label>
+                <input asp-for="NumberOfBirths" class="form-control" placeholder="عدد الولادات" value=""/>
+                <span asp-validation-for="NumberOfBirths" class="text-danger"></span>
+            </div>
+
+            <div class="input-group">
+                <label>عدد الولادات القيصرية</label>
+                <input asp-for="PreviousBirths" class="form-control" placeholder="عدد الولادات القيصرية" value="" />
+                <span asp-validation-for="PreviousBirths" class="text-danger"></span>
+            </div>
+
+            <div class="input-group">
+                <label>المرفق الصحي السابق (اختياري)</label>
+                <input asp-for="FormerHealthFacility" class="form-control" placeholder="المرفق الصحي السابق" />
+            </div>
+
+            <button type="submit">حفظ</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

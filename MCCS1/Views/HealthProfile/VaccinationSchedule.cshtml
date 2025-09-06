@@ -1,0 +1,143 @@
+﻿@model List<MCCS1.ViewModels.VaccinationScheduleViewModel>
+
+@{
+    ViewData["Title"] = "جدول تحصينات الأطفال النموذجي";
+    Layout = null;
+
+    var allVaccineNames = Model
+        .SelectMany(m => m.Vaccines)
+        .Select(v => v.VaccineName)
+        .Distinct()
+        .ToList();
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            margin: 40px;
+            background-color: #f9fcff;
+            color: #1a202c;
+        }
+
+        h2 {
+            color: #144e75;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .vaccine-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+            .vaccine-table th,
+            .vaccine-table td {
+                border: 1px solid #b0d4f1;
+                padding: 10px;
+                vertical-align: middle;
+            }
+
+            .vaccine-table thead {
+                background-color: #d4e9fc;
+                color: #1d4e89;
+                font-weight: bold;
+            }
+
+            .vaccine-table tbody tr:nth-child(even) {
+                background-color: #f0f8ff;
+            }
+
+            .vaccine-table tbody tr:hover {
+                background-color: #e0f0ff;
+            }
+
+        .age-group {
+            font-weight: 600;
+            color: #144e75;
+            background-color: #e8f4fd;
+            white-space: nowrap;
+        }
+
+        .dose-tag {
+            background-color: #d0e9ff;
+            border: 1px solid #a3d3f3;
+            color: #000;
+            display: inline-block;
+            margin: 2px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .empty-cell {
+            color: #a0aec0;
+            font-style: italic;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: #777;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>جدول تحصينات الأطفال النموذجي</h2>
+
+    <table class="vaccine-table">
+        <thead>
+            <tr>
+                <th>الفئة العمرية</th>
+                @foreach (var vaccineName in allVaccineNames)
+                {
+                    <th>@vaccineName</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ageGroup in Model)
+            {
+                <tr>
+                    <td class="age-group">@ageGroup.AgeOfCategoryName</td>
+                    @foreach (var vaccineName in allVaccineNames)
+                    {
+                        var column = ageGroup.Vaccines.FirstOrDefault(vc => vc.VaccineName == vaccineName);
+                        <td>
+                            @if (column != null && column.Doses.Any())
+                            {
+                                foreach (var dose in column.Doses)
+                                {
+                                    <span class="dose-tag">@dose</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="empty-cell">-</span>
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <footer>
+        © 2025 برنامج رعاية الأم والطفل | جميع الحقوق محفوظة
+    </footer>
+
+</body>
+</html>

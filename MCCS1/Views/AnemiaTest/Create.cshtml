@@ -1,0 +1,575 @@
+﻿ @model MCCS1.Models.AnemiaTest 
+ @{ 
+     ViewData["Title"] = "فحص فقر الدم"; 
+     Layout = null; 
+ } 
+
+ <!DOCTYPE html> 
+ <html lang="ar" dir="rtl"> 
+ <head> 
+     <meta charset="utf-8" /> 
+     <title>@ViewData["Title"] - نظام رعاية الأمومة</title> 
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet" /> 
+     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet" /> 
+ <style> 
+         body { 
+             background-color: #f2f6f9; 
+             font-family: 'Tajawal', sans-serif; 
+         } 
+
+         .card-custom { 
+             background: #fff; 
+             border-radius: 15px; 
+             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08); 
+             padding: 30px; 
+         } 
+
+         .title-custom { 
+             color: #3d8fb1; 
+             font-size: 30px; 
+             font-weight: 900; /* بولد غامق */ 
+             margin-bottom: 30px; 
+             border-bottom: 3px solid #3d8fb1; 
+             display: inline-block; 
+             padding-bottom: 12px; 
+         } 
+
+         label { 
+             font-weight: 600; 
+             color: #333; 
+         } 
+
+         .btn-primary { 
+             background-color: #3d8fb1; 
+             border: none; 
+             padding: 12px 30px; 
+             font-weight: bold; 
+             font-size: 18px; 
+         } 
+
+             .btn-primary:hover { 
+                 background-color: #347ba1; 
+             } 
+
+         .alert { 
+             font-size: 16px; 
+             line-height: 1.8; 
+         } 
+
+         .form-control { 
+             border-radius: 8px; 
+             padding: 10px 15px; 
+             font-size: 16px; 
+         } 
+
+         #result hr { 
+             margin: 1.5rem 0; 
+         } 
+
+         /* زيادة المسافة بين الزر والمحتوى */ 
+         .text-center.mt-4 { 
+             margin-top: 50px !important; 
+         } 
+
+         #result { 
+             margin-top: 40px !important; 
+         } 
+
+         /* Hero Section */ 
+         .main-header { 
+             background-color: #3d8fb1; 
+             color: #fff; 
+             padding: 30px 15px; 
+             text-align: center; 
+             border-radius: 0 0 20px 20px; 
+             margin-bottom: 30px; 
+         } 
+
+             .main-header h1 { 
+                 font-size: 2.5rem; 
+                 font-weight: 800; 
+                 margin-bottom: 10px; 
+             } 
+
+             .main-header p { 
+                 font-size: 1.1rem; 
+                 margin-bottom: 15px; 
+             } 
+
+         .back-btn { 
+             display: inline-block; 
+             background-color: #2c6d88; 
+             color: white; 
+             padding: 8px 20px; 
+             border-radius: 25px; 
+             text-decoration: none; 
+             font-weight: bold; 
+             margin-left: 10px; 
+             transition: background-color 0.3s ease, transform 0.2s ease; 
+         } 
+
+             .back-btn:hover { 
+                 background-color: #337a94; 
+                 transform: scale(1.05); 
+             } 
+         .btn-submit { 
+             display: block; 
+             width: 100%; 
+             padding: 14px; 
+             background-color: #3d8fb1; 
+             color: white; 
+             font-size: 1.1rem; 
+             font-weight: 700; 
+             border: none; 
+             border-radius: 10px; 
+             margin-top: 2rem; /* تباعد أعلى الزر */ 
+             transition: background-color 0.3s, transform 0.2s; 
+         } 
+
+             .btn-submit:hover { 
+                 background-color: #347d98; 
+                 transform: translateY(-2px); 
+             } 
+
+         footer { 
+             background-color: #3d8fb1; 
+             color: white; 
+             padding: 15px; 
+             text-align: center; 
+             font-size: 0.9rem; 
+         } 
+     </style> 
+
+ 
+ </head> 
+ <body> 
+     <!-- Hero Section --> 
+     <section class="hero-section"> 
+         <div class="main-header"> 
+             <h1 style="margin-bottom: 20px;">فحص MUAC</h1> 
+             <p style="margin-bottom: 30px;"> 
+                 فحص "مواك" يهدف إلى متابعة نمو وتطور طفلك في مراحله الأولى، لضمان اكتشاف أي تأخر نمائي مبكرًا واتخاذ التدخل المناسب في الوقت المناسب. 
+             </p> 
+             <div class="container mt-3"> 
+                 <a asp-controller="Child" asp-action="Menue" class="back-btn" style="margin-bottom: 10px; display: inline-block;">← رجوع إلى ملف الصحي الأطفال</a> 
+                 <a asp-controller="Home" asp-action="Index" class="back-btn">← الصفحة الرئيسية</a> 
+             </div> 
+         </div> 
+     </section> 
+
+     <div class="container mt-5"> 
+         <div class="card card-custom"> 
+             <h3 class="text-center title-custom">🩺 فحص وتقييم الحالة الغذائية للطفل</h3> 
+
+             <form id="assessmentForm"> 
+                 <div class="row"> 
+                     <div class="col-md-6 mb-3"> 
+                         <label for="dob"> تاريخ الميلاد</label> 
+                         <input type="date" id="dob" class="form-control" required /> 
+                     </div> 
+                     <div class="col-md-6 mb-3"> 
+                         <label for="weight"> الوزن (كغ)</label> 
+                         <input type="number" step="0.1" id="weight" class="form-control" required /> 
+                     </div> 
+                     <div class="col-md-6 mb-3"> 
+                         <label for="height"> الطول (سم)</label> 
+                         <input type="number" step="0.1" id="height" class="form-control" required /> 
+                     </div> 
+                     <div class="col-md-6 mb-3"> 
+                         <label for="muac"> MUAC (محيط منتصف الذراع بالسم)</label> 
+                         <input type="number" step="0.1" id="muac" class="form-control" required /> 
+                     </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="gender">الجنس</label>
+                        <select id="gender" class="form-control" required>
+                            <option value="" disabled selected>اختر الجنس</option>
+                            <option value="male">ذكر</option>
+                            <option value="female">أنثى</option>
+                        </select>
+                    </div>
+                 </div> 
+
+                 <div class="text-center mt-4"> 
+                     <button type="submit" class="btn btn-primary">تحليل الحالة</button> 
+                 </div> 
+             </form> 
+
+             <div id="result" class="alert mt-4 d-none"></div> 
+             <hr class="my-5" /> 
+             <div class="p-4 rounded-3 shadow-sm border border-2 border-primary-subtle bg-light"> 
+                 <h5 class="fw-bold text-primary mb-3">معلومات عامة عن MUAC للأطفال</h5> 
+                 <p class="mb-2"> 
+                     يُعد قياس محيط منتصف الذراع العلوي للأطفال من الطرق البسيطة والفعالة لتقييم الحالة التغذوية، خاصةً لدى الأطفال من عمر ستة أشهر إلى خمس سنوات. 
+                 </p> 
+                 <p class="mb-2"> 
+                     يستخدم هذا القياس بشكل شائع في العيادات والمجتمعات كوسيلة سريعة لرصد علامات سوء التغذية والتدخل المبكر عند الحاجة. 
+                 </p> 
+                 <p class="mb-2"> 
+                     يتم باستخدام شريط خاص يُلف حول الذراع، ويعتمد التقييم على مكان المؤشر ضمن الشريط دون الحاجة لأجهزة معقدة. 
+                 </p> 
+                 <p class="mb-0"> 
+                     بالرغم من بساطة الأداة، إلا أن نتائجها تُعتبر مؤشراً أولياً ويُفضل دائمًا الأخذ بعين الاعتبار عوامل إضافية مثل الوزن والطول والحالة الصحية العامة للطفل. 
+                 </p> 
+             </div> 
+
+         </div> 
+     </div> 
+     <footer> 
+         © 2025 نظام رعاية الأمومة والطفولة — جميع الحقوق محفوظة 
+     </footer> 
+
+ </body> 
+<script>
+    document.getElementById("assessmentForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const dob = new Date(document.getElementById("dob").value);
+        const weight = parseFloat(document.getElementById("weight").value);
+        const height = parseFloat(document.getElementById("height").value);
+        const muac = parseFloat(document.getElementById("muac").value);
+        const gender = document.getElementById("gender").value;
+
+        const now = new Date();
+    const ageInMonths = calculateAgeInMonths(dob, now);
+            function calculateAgeInMonths(dob, now) {
+        let years = now.getFullYear() - dob.getFullYear();
+        let months = now.getMonth() - dob.getMonth();
+        let days = now.getDate() - dob.getDate();
+
+        if (days < 0) {
+            months -= 1;
+            const previousMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+            days += previousMonth.getDate();
+        }
+
+        if (months < 0) {
+            years -= 1;
+            months += 12;
+        }
+
+        return years * 12 + months + (days >= 15 ? 1 : 0); // إذا تعدى 15 يومًا، نحسب شهر إضافي
+    }
+
+        if (ageInMonths < 6 || ageInMonths > 60) {
+            showError("❌ تقييم MUAC يستند إلى معايير WHO للأعمار من 6 إلى 60 شهرًا.");
+            return;
+        }
+
+        fetch("/files/muac_zscore_data.json")
+            .then(response => response.json())
+            .then(data => {
+                const reference = data[gender][ageInMonths];
+                if (!reference) {
+                    showError("❌ لا توجد بيانات مرجعية لعمر هذا الطفل.");
+                    return;
+                }
+
+                let muacStatus = "";
+                if (muac < reference.SD3neg) {
+                    muacStatus = "🔴 سوء تغذية حاد جدًا (MUAC)";
+                } else if (muac < reference.SD2neg) {
+                    muacStatus = "🔴 سوء تغذية حاد (MUAC)";
+                } else if (muac < reference.SD1neg) {
+                    muacStatus = "🟡 سوء تغذية متوسط (MUAC)";
+                } else {
+                    muacStatus = "🟢 طبيعي (MUAC)";
+                }
+
+                // حساب WHZ (تقديري فقط)
+                let whzScore = (weight / (height * height)) * 10000;
+                let zScoreStatus = "";
+                if (whzScore < 12) {
+                    zScoreStatus = "🔴 مؤشر وزن مقابل الطول منخفض جدًا (WHZ)";
+                } else if (whzScore >= 12 && whzScore < 14) {
+                    zScoreStatus = "🟡 مؤشر منخفض (WHZ)";
+                } else if (whzScore >= 14 && whzScore <= 18) {
+                    zScoreStatus = "🟢 طبيعي (WHZ)";
+                } else {
+                    zScoreStatus = "⚠️ مؤشر مرتفع (WHZ)";
+                }
+
+                const result = document.getElementById("result");
+                result.className = "alert alert-info";
+                result.classList.remove("d-none");
+                result.innerHTML = `
+                    <strong>العمر بالشهور:</strong> ${ageInMonths} شهر<br>
+                    <strong>تقييم MUAC:</strong> ${muacStatus}<br>
+                    <strong>مؤشر الوزن مقابل الطول (WHZ):</strong> ${zScoreStatus}<br>
+                    ${getNutritionAdvice(muacStatus, zScoreStatus)}
+                `;
+            });
+    });
+
+    function showError(message) {
+        const result = document.getElementById("result");
+        result.className = "alert alert-danger";
+        result.classList.remove("d-none");
+        result.innerHTML = message;
+    }
+
+    function getNutritionAdvice(muacStatus, zScoreStatus) {
+        let advice = "<hr><strong>📌 نصيحة غذائية:</strong><br>";
+
+        if (muacStatus.includes("🔴") || zScoreStatus.includes("🔴")) {
+            advice += `
+                <span style="color:#c0392b;">⚠️ يُوصى بمراجعة الطبيب فورًا.</span><br>
+                أغذية عالية السعرات: حليب، زبادي، مكسرات مطحونة، بيض.<br>
+                ضرورة المتابعة الطبية أسبوعيًا.<br>
+            `;
+        } else if (muacStatus.includes("🟡") || zScoreStatus.includes("🟡")) {
+            advice += `
+                <span style="color:#f39c12;">🔶 التغذية بحاجة لتحسين.</span><br>
+                أضف وجبات مغذية يوميًا تشمل بروتين وفواكه وخضروات.<br>
+                راقب النمو شهريًا وراجع المختص عند الحاجة.<br>
+            `;
+        } else if (muacStatus.includes("🟢") && zScoreStatus.includes("🟢")) {
+            advice += `
+                <span style="color:#27ae60;">✅ الطفل بحالة جيدة.</span><br>
+                استمر في التغذية الصحية وتأكد من تنويع الطعام.<br>
+                حافظ على نشاط الطفل.<br>
+            `;
+        } else {
+            advice += `
+                ⚠️ توجد ملاحظات على القياسات.<br>
+                يُفضل مراجعة مختص تغذية للأطفال لمزيد من التقييم.<br>
+            `;
+        }
+
+        return advice;
+    }
+</script>
+
+ @* <script>  *@
+ @*     document.getElementById("assessmentForm").addEventListener("submit", function (e) {  *@
+ @*         e.preventDefault();  *@
+
+ @*         const dob = new Date(document.getElementById("dob").value);  *@
+ @*         const weight = parseFloat(document.getElementById("weight").value);  *@
+ @*         const height = parseFloat(document.getElementById("height").value);  *@
+ @*         const muac = parseFloat(document.getElementById("muac").value);  *@
+
+ @*         const now = new Date();  *@
+ @*         const ageInMonths = Math.floor((now - dob) / (1000 * 60 * 60 * 24 * 30.44));  *@
+
+ @*         if (ageInMonths < 6 || ageInMonths > 59) {  *@
+ @*             showError("❌ قياس MUAC يُستخدم فقط للأطفال بين 6 أشهر و5 سنوات (59 شهرًا).");  *@
+ @*             return;  *@
+ @*         }  *@
+
+ @*         let muacStatus = "";  *@
+ @*         if (muac < 11.5) {  *@
+ @*             muacStatus = "🔴 سوء تغذية حاد (MUAC)";  *@
+ @*         } else if (muac >= 11.5 && muac < 12.5) {  *@
+ @*             muacStatus = "🟡 سوء تغذية متوسط (MUAC)";  *@
+ @*         } else {  *@
+ @*             muacStatus = "🟢 طبيعي (MUAC)";  *@
+ @*         }  *@
+
+ @*         // حساب تقديري لمؤشر الوزن للطول (WHZ) - مبسط  *@
+ @*         let whzScore = (weight / (height * height)) * 10000; // تقريبًا BMI للأطفال  *@
+
+ @*         let zScoreStatus = "";  *@
+ @*         if (whzScore < 12) {  *@
+ @*             zScoreStatus = "🔴 مؤشر وزن مقابل الطول منخفض جدًا (WHZ)";  *@
+ @*         } else if (whzScore >= 12 && whzScore < 14) {  *@
+ @*             zScoreStatus = "🟡 مؤشر منخفض (WHZ)";  *@
+ @*         } else if (whzScore >= 14 && whzScore <= 18) {  *@
+ @*             zScoreStatus = "🟢 طبيعي (WHZ)";  *@
+ @*         } else {  *@
+ @*             zScoreStatus = "⚠️ مؤشر مرتفع (WHZ)";  *@
+ @*         }  *@
+
+ @*         const result = document.getElementById("result");  *@
+ @*         result.className = "alert alert-info";  *@
+ @*         result.classList.remove("d-none");  *@
+ @*         result.innerHTML = `  *@
+ @*             <strong>العمر بالشهور:</strong> ${ageInMonths} شهر<br>  *@
+ @*             <strong>تقييم MUAC:</strong> ${muacStatus}<br>  *@
+ @*             <strong>مؤشر الوزن مقابل الطول (WHZ):</strong> ${zScoreStatus}<br>  *@
+ @*             ${getNutritionAdvice(muacStatus, zScoreStatus)}  *@
+ @*         `;  *@
+ @*     });  *@
+
+ @*     function showError(message) {  *@
+ @*         const result = document.getElementById("result");  *@
+ @*         result.className = "alert alert-danger";  *@
+ @*         result.classList.remove("d-none");  *@
+ @*         result.innerHTML = message;  *@
+ @*     }  *@
+
+ @*     function getNutritionAdvice(muacStatus, zScoreStatus) {  *@
+ @*         let advice = "<hr><strong>📌 نصيحة غذائية:</strong><br>";  *@
+
+ @*         if (muacStatus.includes("🔴") || zScoreStatus.includes("🔴")) {  *@
+ @*             advice += `  *@
+ @*                 <span style="color:#c0392b;">⚠️ يُوصى بمراجعة الطبيب فورًا.</span><br>  *@
+ @*                 أغذية عالية السعرات: حليب، زبادي، مكسرات مطحونة، بيض.<br>  *@
+ @*                 ضرورة المتابعة الطبية أسبوعيًا.<br>  *@
+ @*             `;  *@
+ @*         } else if (muacStatus.includes("🟡") || zScoreStatus.includes("🟡")) {  *@
+ @*             advice += `  *@
+ @*                 <span style="color:#f39c12;">🔶 التغذية بحاجة لتحسين.</span><br>  *@
+ @*                 أضف وجبات مغذية يوميًا تشمل بروتين وفواكه وخضروات.<br>  *@
+ @*                 راقب النمو شهريًا وراجع المختص عند الحاجة.<br>  *@
+ @*             `;  *@
+ @*         } else if (muacStatus.includes("🟢") && zScoreStatus.includes("🟢")) {  *@
+ @*             advice += `  *@
+ @*                 <span style="color:#27ae60;">✅ الطفل بحالة جيدة.</span><br>  *@
+ @*                 استمر في التغذية الصحية وتأكد من تنويع الطعام.<br>  *@
+ @*                 حافظ على نشاط الطفل.<br>  *@
+ @*             `;  *@
+ @*         } else {  *@
+ @*             advice += `  *@
+ @*                 ⚠️ توجد ملاحظات على القياسات.<br>  *@
+ @*                 يُفضل مراجعة مختص تغذية للأطفال لمزيد من التقييم.<br>  *@
+ @*             `;  *@
+ @*         }  *@
+
+ @*         return advice;  *@
+ @*     }  *@
+
+
+ @*     // document.getElementById("assessmentForm").addEventListener("submit", function (e) {  *@
+ @*     //     e.preventDefault();  *@
+
+ @*     //     const dob = new Date(document.getElementById("dob").value);  *@
+ @*     //     const weight = parseFloat(document.getElementById("weight").value);  *@
+ @*     //     const height = parseFloat(document.getElementById("height").value);  *@
+ @*     //     const muac = parseFloat(document.getElementById("muac").value);  *@
+
+ @*     //     const now = new Date();  *@
+ @*     //     const ageInMonths = Math.floor((now - dob) / (1000 * 60 * 60 * 24 * 30.44));  *@
+
+ @*     //     if (ageInMonths < 1 || ageInMonths > 60) {  *@
+ @*     //         showError("❌ يجب أن يكون عمر الطفل بين شهر واحد و5 سنوات (60 شهرًا).");  *@
+ @*     //         return;  *@
+ @*     //     }  *@
+
+ @*     //     let muacRange = "";  *@
+ @*     //     let weightRange = "";  *@
+ @*     //     let validMuac = true;  *@
+ @*     //     let validWeight = true;  *@
+
+ @*     //     if (ageInMonths >= 1 && ageInMonths <= 6) {  *@
+ @*     //         validMuac = muac >= 11 && muac <= 13;  *@
+ @*     //         validWeight = weight >= 3.5 && weight <= 8;  *@
+ @*     //         muacRange = "11 - 13 سم";  *@
+ @*     //         weightRange = "3.5 - 8 كغ";  *@
+ @*     //     } else if (ageInMonths > 6 && ageInMonths <= 24) {  *@
+ @*     //         validMuac = muac >= 11.5 && muac <= 14;  *@
+ @*     //         validWeight = weight >= 6 && weight <= 12;  *@
+ @*     //         muacRange = "11.5 - 14 سم";  *@
+ @*     //         weightRange = "6 - 12 كغ";  *@
+ @*     //     } else if (ageInMonths > 24 && ageInMonths <= 60) {  *@
+ @*     //         validMuac = muac >= 12.5 && muac <= 16;  *@
+ @*     //         validWeight = weight >= 10 && weight <= 20;  *@
+ @*     //         muacRange = "12.5 - 16 سم";  *@
+ @*     //         weightRange = "10 - 20 كغ";  *@
+ @*     //     }  *@
+
+ @*     //     if (!validMuac) {  *@
+ @*     //         showError(`❌ MUAC غير مناسب للعمر (${ageInMonths} شهرًا).<br>القيمة المقبولة: ${muacRange}`);  *@
+ @*     //         return;  *@
+ @*     //     }  *@
+
+ @*     //     if (!validWeight) {  *@
+ @*     //         showError(`❌ الوزن غير مناسب للعمر (${ageInMonths} شهرًا).<br>القيمة المقبولة: ${weightRange}`);  *@
+ @*     //         return;  *@
+ @*     //     }  *@
+
+ @*     //     let muacStatus = "";  *@
+ @*     //     if (muac < 11.5) {  *@
+ @*     //         muacStatus = "🔴 سوء تغذية حاد (MUAC)";  *@
+ @*     //     } else if (muac >= 11.5 && muac < 12.5) {  *@
+ @*     //         muacStatus = "🟡 سوء تغذية متوسط (MUAC)";  *@
+ @*     //     } else {  *@
+ @*     //         muacStatus = "🟢 طبيعي (MUAC)";  *@
+ @*     //     }  *@
+
+ @*     //     let nutritionStatus = "";  *@
+ @*     //     let validHeight = true;  *@
+ @*     //     let heightRange = "";  *@
+
+ @*     //     if (ageInMonths >= 1 && ageInMonths <= 6) {  *@
+ @*     //         validHeight = height >= 50 && height <= 65;  *@
+ @*     //         heightRange = "50 - 65 سم";  *@
+ @*     //         if (weight < 3.5) {  *@
+ @*     //             nutritionStatus = "⚠️ نقص وزن شديد مقارنة بالعمر (أقل من 3.5 كغ)";  *@
+ @*     //         } else if (!validHeight) {  *@
+ @*     //             nutritionStatus = `⚠️ قصر قامة (القيمة المقبولة: ${heightRange})`;  *@
+ @*     //         } else {  *@
+ @*     //             nutritionStatus = "✅ الحالة ضمن المعدلات المقبولة";  *@
+ @*     //         }  *@
+ @*     //     } else if (ageInMonths > 6 && ageInMonths <= 24) {  *@
+ @*     //         validHeight = height >= 65 && height <= 85;  *@
+ @*     //         heightRange = "65 - 85 سم";  *@
+ @*     //         if (weight < 6) {  *@
+ @*     //             nutritionStatus = "⚠️ نقص وزن شديد (أقل من 6 كغ)";  *@
+ @*     //         } else if (!validHeight) {  *@
+ @*     //             nutritionStatus = `⚠️ قصر قامة (القيمة المقبولة: ${heightRange})`;  *@
+ @*     //         } else {  *@
+ @*     //             nutritionStatus = "✅ الحالة ضمن المعدلات المقبولة";  *@
+ @*     //         }  *@
+ @*     //     } else if (ageInMonths > 24 && ageInMonths <= 60) {  *@
+ @*     //         validHeight = height >= 85 && height <= 110;  *@
+ @*     //         heightRange = "85 - 110 سم";  *@
+ @*     //         if (weight < 10) {  *@
+ @*     //             nutritionStatus = "⚠️ نقص وزن شديد (أقل من 10 كغ)";  *@
+ @*     //         } else if (!validHeight) {  *@
+ @*     //             nutritionStatus = `⚠️ قصر قامة (القيمة المقبولة: ${heightRange})`;  *@
+ @*     //         } else {  *@
+ @*     //             nutritionStatus = "✅ الحالة ضمن المعدلات المقبولة";  *@
+ @*     //         }  *@
+ @*     //     }  *@
+
+ @*     //     const result = document.getElementById("result");  *@
+ @*     //     result.className = "alert alert-info";  *@
+ @*     //     result.classList.remove("d-none");  *@
+ @*     //     result.innerHTML = `  *@
+ @*     //         <strong> العمر بالشهور:</strong> ${ageInMonths} شهر<br>  *@
+ @*     //         <strong> تقييم MUAC:</strong> ${muacStatus}<br>  *@
+ @*     //         <strong> تقييم الوزن/الطول:</strong> ${nutritionStatus}  *@
+ @*     //         ${getNutritionAdvice(muacStatus, nutritionStatus)}  *@
+ @*     //     `;  *@
+ @*     // });  *@
+
+ @*     // function showError(message) {  *@
+ @*     //     const result = document.getElementById("result");  *@
+ @*     //     result.className = "alert alert-danger";  *@
+ @*     //     result.classList.remove("d-none");  *@
+ @*     //     result.innerHTML = message;  *@
+ @*     // }  *@
+
+ @*     // function getNutritionAdvice(muacStatus, nutritionStatus) {  *@
+ @*     //     let advice = "<hr><strong>📌 نصيحة غذائية:</strong><br>";  *@
+
+ @*     //     if (muacStatus.includes("🔴")) {  *@
+ @*     //         advice += `  *@
+ @*     //             <span style="color:#c0392b;"> يُوصى بمراجعة الطبيب فورًا.</span><br>  *@
+ @*     //              وجبات غنية بالطاقة: حليب، زبادي، بيض، مكسرات مطحونة.<br>  *@
+ @*     //              تأكد من شرب السوائل وتجنب الجفاف.<br>  *@
+ @*     //         `;  *@
+ @*     //     } else if (muacStatus.includes("🟡")) {  *@
+ @*     //         advice += `  *@
+ @*     //             <span style="color:#f39c12;"> يحتاج إلى تحسين التغذية.</span><br>  *@
+ @*     //              أضف فواكه، خضروات، حبوب كاملة.<br>  *@
+ @*     //              راقب النمو شهريًا.<br>  *@
+ @*     //         `;  *@
+ @*     //     } else if (muacStatus.includes("🟢") && nutritionStatus.includes("✅")) {  *@
+ @*     //         advice += `  *@
+ @*     //             <span style="color:#27ae60;"> الطفل بحالة جيدة.</span><br>  *@
+ @*     //              استمر في التغذية الصحية.<br>  *@
+ @*     //              النشاط البدني البسيط مفيد.<br>  *@
+ @*     //         `;  *@
+ @*     //     } else {  *@
+ @*     //         advice += `  *@
+ @*     //              توجد ملاحظات على الوزن أو الطول.<br>  *@
+ @*     //              راقب التغذية والنوم، وراجع المركز الصحي عند الحاجة.<br>  *@
+ @*     //         `;  *@
+ @*     //     }  *@
+
+ @*     //     return advice;  *@
+ @*     // }  *@
+ @* </script>  *@
+ </html> 
+

@@ -1,0 +1,309 @@
+﻿@model MCCS1.ViewModels.HealthStatisticsReportViewModel // تأكد من صحة مسار الـ ViewModel
+
+@{
+    ViewData["Title"] = "تقرير الإحصائيات الصحية العامة";
+    Layout = "/Views/Shared/DoctorLayout.cshtml"; // تأكد من صحة مسار ملف التخطيط الخاص بك
+}
+
+<style>
+    /* Consistent section styling */
+    .report-card-section, .form-filter-section, .detailed-table-section {
+        background-color: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Styles for the individual stats cards */
+    .stats-item-card {
+        background: linear-gradient(to bottom, #0f2c54, #3d8fb1); /* لون البطاقات */
+        color: white;
+        border-radius: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+
+        .stats-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .stats-item-card h5 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .stats-item-card .display-6 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+    /* Form specific styles */
+    .form-label {
+        color: #0f2c54;
+        font-weight: 600;
+        text-align: right;
+        width: 100%;
+    }
+
+    .form-control, .form-select {
+        border-radius: 0.5rem;
+        border-color: #ced4da;
+    }
+
+    /* Custom button styles */
+    .btn-primary-custom {
+        color: white;
+        background-color: #0f2c54;
+        border-color: #0f2c54;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary-custom:hover {
+            color: white;
+            background-color: #1e3f6b;
+            border-color: #1e3f6b;
+            box-shadow: 0 4px 10px rgba(15, 44, 84, 0.2);
+        }
+
+    .btn-success-custom { /* للزر الأخضر - تصدير PDF */
+        color: white;
+        background-color: #28a745;
+        border-color: #28a745;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-success-custom:hover {
+            color: white;
+            background-color: #218838;
+            border-color: #1e7e34;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+        }
+
+    /* Total summary section styling */
+    .total-summary-overall {
+        background-color: #e0f2f7; /* Light blue background */
+        color: #0f2c54;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+        .total-summary-overall .fw-bold {
+            font-size: 1.5rem;
+            color: #0f2c54;
+        }
+
+    /* Text for no data found */
+    .text-muted-info {
+        color: #6c757d;
+        font-weight: 500;
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    /* Table styles for detailed sections */
+    .table {
+        margin-top: 1rem;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        border: 1px solid #dee2e6;
+    }
+
+        .table thead.table-dark th {
+            background-color: #0f2c54;
+            color: white;
+            border-color: #0f2c54;
+            padding: 1rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            vertical-align: middle;
+            text-align: right;
+        }
+
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+            .table tbody tr:nth-of-type(odd) {
+                background-color: #f8f9fa;
+            }
+
+            .table tbody tr:hover {
+                background-color: #e9ecef;
+            }
+
+        .table tbody td {
+            vertical-align: middle;
+            padding: 0.85rem;
+            border-color: #dee2e6;
+            color: #343a40;
+            text-align: right;
+        }
+</style>
+
+
+<div class="container-fluid py-4">
+    <h2 class="mb-4 text-end fw-bold" style="color:#0f2c54;">
+        <i class="fas fa-chart-line ms-2"></i> تقرير الإحصائيات الصحية العامة
+    </h2>
+
+    <div class="form-filter-section mb-4">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">تصفية البيانات</h5>
+        <form asp-action="HealthStatisticsReport" method="post" class="row g-3 align-items-end">
+            <div class="col-md-6">
+                <label asp-for="StartDate" class="form-label">من تاريخ:</label>
+                <input asp-for="StartDate" type="date" class="form-control" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="EndDate" class="form-label">إلى تاريخ:</label>
+                <input asp-for="EndDate" type="date" class="form-control" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-12 text-center mt-4">
+                <button type="submit" class="btn btn-primary-custom w-auto px-5 rounded-pill">
+                    <i class="fas fa-filter ms-2"></i> تصفية
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="report-card-section mb-4">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">ملخص الزيارات</h5>
+        <div class="row justify-content-center text-center g-4">
+            <div class="col-md-4 mb-3">
+                <div class="stats-item-card">
+                    <h5>إجمالي زيارات ما قبل الولادة</h5>
+                    <div class="display-6">@Model.TotalPrenatalVisits</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="stats-item-card">
+                    <h5>إجمالي زيارات ما بعد الولادة</h5>
+                    <div class="display-6">@Model.TotalPostnatalVisits</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="stats-item-card">
+                    <h5>إجمالي التطعيمات</h5>
+                    <div class="display-6">@Model.TotalVaccinations</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="total-summary-overall mt-4">
+            إجمالي عدد الزيارات: <span class="fw-bold">
+                @(Model.TotalPrenatalVisits + Model.TotalPostnatalVisits + Model.TotalVaccinations)
+            </span>
+        </div>
+    </div>
+
+    <div class="report-card-section mb-4">
+        <h5 class="text-end mb-3" style="color:#0f2c54;">ملخص المرضى</h5>
+        <div class="row justify-content-center text-center g-4">
+            <div class="col-md-4 mb-3">
+                <div class="stats-item-card">
+                    <h5>إجمالي المرضى</h5>
+                    <div class="display-6">@Model.TotalPatients</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="stats-item-card">
+                    <h5>إجمالي الأمهات</h5>
+                    <div class="display-6">@Model.TotalMothers</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="stats-item-card">
+                    <h5>إجمالي الأطفال</h5>
+                    <div class="display-6">@Model.TotalChildren</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="total-summary-overall mt-4">
+            إجمالي عدد المرضى: <span class="fw-bold">
+                @( Model.TotalMothers + Model.TotalChildren)
+            </span>
+        </div>
+    </div>
+
+    @if (Model.DoctorStats != null && Model.DoctorStats.Any())
+    {
+        <div class="detailed-table-section">
+            <h5 class="text-end mb-3" style="color:#0f2c54;">إحصائيات المرضى لكل طبيب</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th><i class="fas fa-user-doctor ms-2"></i> اسم الطبيب</th>
+                            <th><i class="fas fa-stethoscope ms-2"></i> التخصص</th>
+                            <th><i class="fas fa-pregnant ms-2"></i> مرضى ما قبل الولادة</th>
+                            <th><i class="fas fa-child ms-2"></i> مرضى ما بعد الولادة</th>
+                            <th><i class="fas fa-syringe ms-2"></i> أطفال مطعمون</th>
+                            <th><i class="fas fa-users ms-2"></i> إجمالي المرضى</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var doctorStat in Model.DoctorStats)
+                        {
+                            <tr>
+                                <td>@doctorStat.DoctorName</td>
+                                <td>@doctorStat.Specialization</td>
+                                <td>@doctorStat.PrenatalPatients</td>
+                                <td>@doctorStat.PostnatalPatients</td>
+                                <td>@doctorStat.VaccinatedChildren</td>
+                                <td>
+                                    @(Model.TotalMothers + Model.TotalChildren)
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-muted-info mt-3">
+            <i class="fas fa-info-circle ms-2"></i> لا توجد بيانات إحصائية للأطباء في الفترة المحددة.
+        </div>
+    }
+
+    <div class="mt-4 text-end report-card-section">
+        <form asp-action="ExportHealthStatisticsToPdf" method="get" class="row g-3 align-items-end">
+            <div class="col-md-9">
+                <label asp-for="ReportName" class="form-label">اسم التقرير (اختياري):</label>
+                <input asp-for="ReportName" class="form-control" type="text"
+                       value="@Model.ReportName" placeholder="مثلاً: تقرير إحصائيات الربع الأول" />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-success-custom w-100 rounded-pill">
+                    <i class="fas fa-file-pdf ms-2"></i> تصدير إلى PDF
+                </button>
+            </div>
+            <input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+        </form>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>

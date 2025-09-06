@@ -1,0 +1,143 @@
+﻿@model MCCS1.ViewModels.FeedbackAdminListViewModel
+
+@{
+    ViewData["Title"] = "Feedback Admin Panel";
+    Layout = null;
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f8ff;
+        padding: 20px;
+    }
+
+    h2 {
+        color: #004080;
+        margin-bottom: 25px;
+    }
+
+    form {
+        background-color: #e6f0ff;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #b3d9ff;
+        box-shadow: 0 2px 6px rgba(0, 123, 255, 0.2);
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 500;
+        color: #003366;
+        margin-right: 10px;
+    }
+
+    input[type="date"] {
+        border: 1px solid #80bdff;
+        border-radius: 6px;
+        padding: 5px 10px;
+        background-color: #ffffff;
+        color: #003366;
+        margin-right: 15px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        color: white;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+    .table-responsive {
+        margin-top: 20px;
+    }
+
+    .table {
+        border: 1px solid #cce5ff;
+        background-color: #f8fbff;
+    }
+
+        .table thead {
+            background-color: #cce5ff;
+            color: #003366;
+        }
+
+        .table td, .table th {
+            border: 1px solid #b3d9ff;
+        }
+
+    .pagination {
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+        .pagination .page-item.active .page-link {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+
+        .pagination .page-link {
+            color: #0056b3;
+        }
+
+            .pagination .page-link:hover {
+                background-color: #e0f0ff;
+            }
+</style>
+
+<h2>Feedback From Mothers</h2>
+
+<form method="get" class="form-inline mb-3">
+    <label>From:</label>
+    <input type="date" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="form-control" />
+    <label>To:</label>
+    <input type="date" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="form-control" />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Mother Name</th>
+                <th>Age</th>
+                <th>Date Sent</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Feedbacks)
+            {
+                <tr>
+                    <td>@item.MotherFullName</td>
+                    <td>@item.MotherAge</td>
+                    <td>@item.DateSent.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@item.Content</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link"
+                       href="@Url.Action("AdminIndex", new { page = i, startDate = Model.StartDate?.ToString("yyyy-MM-dd"), endDate = Model.EndDate?.ToString("yyyy-MM-dd") })">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

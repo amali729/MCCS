@@ -1,0 +1,34 @@
+﻿@model Tuple<MCCS1.Models.Mother, List<MCCS1.Models.Child>>
+
+@{
+    ViewData["Title"] = "Children of Mother";
+    var mother = Model.Item1;
+    var children = Model.Item2;
+}
+
+<h2>Children of @mother.Users.Fname @mother.Users.Lname</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Child Name</th>
+            <th>Sex</th>
+            <th>Date of Birth</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var child in children)
+        {
+            <tr>
+                <td>@child.Fname @child.Mname @child.Lname</td>
+                <td>@child.Sex</td>
+                <td>@child.DateOfBirth.ToShortDateString()</td>
+                <td>
+                    <a asp-action="AddVaccination" asp-route-childId="@child.ChildId">Add Vaccination</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

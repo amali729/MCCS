@@ -1,0 +1,31 @@
+﻿@model MCCS1.Models.Child
+
+@{
+    ViewData["Title"] = "Delete Child";
+}
+ <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+
+
+     
+<div class="glass-container">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 800px;">
+        <h3 class="text-center mb-3 text-white">Delete Child</h3>
+        <hr class="border-white">
+        <p>Are you sure you want to delete the following child?</p>
+
+        <p><strong>Full Name:</strong> @Model.Fname @Model.Mname @Model.Lname</p>
+        <p><strong>Gender:</strong> @Model.Sex</p>
+        <p><strong>Age:</strong> @Model.Age</p>
+        <p><strong>Date of Birth:</strong> @Model.DateOfBirth.ToShortDateString()</p>
+        <p><strong>Mother ID:</strong> @Model.MotherId</p>
+
+        <form asp-action="Delete" method="post" class="mt-4">
+            <input type="hidden" asp-for="ChildId" />
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Yes, Delete</button>
+                <a asp-action="Index" class="btn btn-primary-custom btn-lg  shadow">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

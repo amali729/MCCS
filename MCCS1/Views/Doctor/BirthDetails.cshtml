@@ -1,0 +1,232 @@
+﻿@model MCCS1.ViewModels.BirthDetailsViewModel
+
+@{
+    Layout = "/Views/Shared/DoctorLayout.cshtml";
+    ViewData["Title"] = "تفاصيل الولادة";
+}
+<link href="https://cdn.lineicons.com/3.0/lineicons.css" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Tajawal', sans-serif;
+        background-color: #ffffff; /* خلفية بيضاء */
+        color: #000000; /* نص أسود */
+        margin: 20px;
+        direction: rtl;
+        text-align: right;
+    }
+
+    h1, h2 {
+        color: #0f2c54;
+        border-bottom: 2px solid #3d8fb1;
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+    }
+
+    .card-container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    p strong {
+        color: #0f2c54;
+        font-size: 1.1rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right, #0f2c54, #3d8fb1);
+        border: none;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 15px;
+        font-weight: bold;
+        transition: background 0.3s ease;
+        margin-bottom: 20px;
+        display: inline-block;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #0c1e3d, #2e6c8c);
+        }
+
+    table.table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+        color: #000000;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+    }
+
+    .table th, .table td {
+        border: 1px solid #cccccc;
+        padding: 12px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .table th {
+        background-color: #0f2c54;
+        color: white;
+        font-size: 1.05rem;
+    }
+
+    .table td {
+        background-color: #ffffff;
+        font-size: 1rem;
+    }
+
+    .table tbody tr:nth-child(even) td {
+        background-color: #f9f9f9;
+    }
+
+    .btn-warning {
+        background: linear-gradient(to right, #3d8fb1, #0f2c54);
+        border: none;
+        color: white;
+        padding: 6px 14px;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: background 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+        .btn-warning:hover {
+            background: linear-gradient(to right, #2e6c8c, #0c1e3d);
+        }
+
+    ul {
+        padding-inline-start: 20px;
+        text-align: right;
+    }
+</style>
+
+<div class="card-container">
+    <h1>تفاصيل الولادة</h1>
+
+    <p><strong>رقم الولادة:</strong> @Model.BirthId</p>
+    <p><strong>تاريخ الولادة:</strong> @Model.DateOfBirth.ToShortDateString()</p>
+    <p><strong>نوع الولادة:</strong> @Model.TypeOfBirth</p>
+    <p><strong>مكان الولادة:</strong> @Model.PlaceOfBirth</p>
+    <p><strong>استخدام حمض الفوليك:</strong> @(Model.FolicAcid ? "نعم" : "لا")</p>
+    <p><strong>النتيجة:</strong> @Model.Result</p>
+
+    <hr style="border-color: #3d8fb1;" />
+
+    <h2>المواليد</h2>
+
+    @if (!Model.Newborns.Any())
+    {
+        <p>لا توجد بيانات مواليد.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#الولادات</th>
+                    <th>العمر</th>
+                    <th>الوزن (كجم)</th>
+                    <th>الطول (سم)</th>
+                    <th>النتيجة</th>
+                    <th>التغذية</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var nb in Model.Newborns)
+                {
+                    <tr>
+                        <td>@nb.NumberOfBirths</td>
+                        <td>@nb.AgeAtBirth</td>
+                        <td>@nb.Weights</td>
+                        <td>@nb.Height</td>
+                        <td>@nb.BirthResult</td>
+                        <td>@nb.Nutrition</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <div class="d-flex justify-content-end">
+        <a asp-action="AddPostnatalVisit"
+           asp-controller="Doctor"
+           asp-route-birthId="@Model.BirthId"
+           class="btn-primary">
+            + إضافة زيارة ما بعد الولادة
+        </a>
+    </div>
+
+    <h2 class="mt-5">زيارات ما بعد الولادة</h2>
+
+    @if (!Model.PostnatalVisits.Any())
+    {
+        <p>لا توجد زيارات ما بعد الولادة.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>التاريخ</th>
+                    <th>عدد الزيارات السابقة</th>
+                    <th>MUAC</th>
+                    <th>الهيموغلوبين</th>
+                    <th>التدخلات</th>
+                    <th>المضاعفات</th>
+                    <th>الإجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var visit in Model.PostnatalVisits)
+                {
+                    <tr>
+                        <td>@visit.CurrentDates.ToShortDateString()</td>
+                        <td>@visit.PreviousVisits</td>
+                        <td>@visit.Muac</td>
+                        <td>@visit.Hemoglobin</td>
+                        <td>
+                            @visit.interventionNotes
+                        </td>
+                        <td>
+                            @visit.complicationNotes
+                        </td>
+                        @* <td>
+                            <a asp-action="EditPostnatalVisit"
+                               asp-route-id="@visit.PostnatalVisitsId"
+                               class="btn-warning">
+                                تعديل
+                            </a>
+                        </td> *@
+                        <td>
+                            <div class="d-inline-flex gap-2">
+                                <a asp-action="EditPostnatalVisit"
+                                   asp-route-id="@visit.PostnatalVisitsId"
+                                   class="btn btn-warning btn-sm">
+                                    تعديل
+                                </a>
+
+                                <form asp-action="DeletePostnatalVisit" method="post" onsubmit="return confirm('هل أنت متأكد أنك تريد حذف هذه الزيارة؟');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="postnatalVisitId" value="@visit.PostnatalVisitsId" />
+                                    <input type="hidden" name="birthId" value="@Model.BirthId" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="lni lni-trash-can"></i> حذف
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

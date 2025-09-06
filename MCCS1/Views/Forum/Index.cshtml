@@ -1,0 +1,211 @@
+﻿@using System.Text.RegularExpressions
+@model IEnumerable<MCCS1.Models.ForumPost>
+@{
+    ViewData["Title"] = "المنتدى";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - نظام رعاية الأمومة والطفولة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f7fbfc;
+            font-family: 'Cairo', sans-serif;
+            color: #333;
+        }
+
+        h2, h5, h6 {
+            color: #3d8fb1;
+        }
+
+        .card {
+            background: white;
+            border: none;
+            border-right: 4px solid #3d8fb1;
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            }
+
+        .btn-primary {
+            background-color: #3d8fb1;
+            border: none;
+        }
+
+        .btn-outline-primary {
+            color: #3d8fb1;
+            border-color: #3d8fb1;
+        }
+
+            .btn-outline-primary:hover {
+                background-color: #3d8fb1;
+                color: white;
+            }
+
+        .input-group input {
+            border-radius: 0;
+        }
+
+        .input-group .btn {
+            border-radius: 0;
+        }
+
+        .reply-box {
+            background: #eef6f9;
+            border-left: 3px solid #3d8fb1;
+        }
+
+        a {
+            color: #3d8fb1;
+            text-decoration: none;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+        .shadow-sm {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-bar {
+            border-bottom: 3px solid #3d8fb1;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: #2c6d88;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+            .back-btn:hover {
+                background-color: #337a94;
+                transform: translateX(-5px);
+                color: #fff;
+                transform: scale(1.05); /* تكبير بسيط عند المرور */
+            }
+
+        .footer {
+            color: #fff;
+            padding: 15px 0;
+            margin-top: 40px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .footer {
+            background-color: #3d8fb1;
+        }
+
+        .main-header {
+            background-color: #3d8fb1;
+            color: #fff;
+            padding: 30px 15px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-header">
+        <h1>منتدى الامهات الطبي</h1>
+        <br />
+        <p>
+            مرحباً بكِ في منتدى الأمهات الطبي – مساحة آمنة، داعمة ومليئة بالحب، صُممت خصيصاً لكِ أيتها الأم العظيمة! <br />
+            في هذا المنتدى، نتيح لكِ الفرصة لمشاركة تجاربك، طرح تساؤلاتك، وتبادل النصائح الطبية والتربوية مع أمهات أخريات يعشن الرحلة نفسها.
+        </p>
+
+        <div class="container mt-3">
+            <a href="@Url.Action("Index", "Home")" class="back-btn">
+                ← العودة إلى الرئيسية
+            </a>
+        </div>
+    </div>
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center header-bar">
+            <h2>منتدى الأمهات</h2>
+            <a class="btn btn-primary" href="@Url.Action("Create")">
+                <i class="lni lni-pencil-alt"></i> نشر مشاركة جديدة
+            </a>
+        </div>
+
+        @foreach (var post in Model)
+        {
+            <div class="card mb-4 shadow-sm rounded">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        👩‍🍼 أم: @(post.Mother?.Users != null ? post.Mother.Users.Fname : "غير معروفة")
+                    </h5>
+
+                    @* <p class="card-text">@post.Content</p> *@
+                    <div class="card-text" style="white-space: pre-wrap;">
+                        @Html.Raw(
+                                 Regex.Replace(
+                                 Regex.Replace(post.Content ?? "", @"\*\*(.*?)\*\*", "<strong>$1</strong>"),
+                                 @"\*(.*?)\*", "<em>$1</em>"
+                                 )
+                                 )
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(post.AttachmentPath))
+                    {
+                        <p>📎 <a href="@post.AttachmentPath" target="_blank">مشاهدة المرفق</a></p>
+                    }
+
+                    <small class="text-muted">🕒 @post.CreatedAt.ToString("yyyy-MM-dd HH:mm")</small>
+
+                    <div class="mt-3">
+                        <form asp-action="Like" method="post" style="display:inline">
+                            <input type="hidden" name="postId" value="@post.ForumPostId" />
+                            <button type="submit" class="btn btn-outline-primary btn-sm">
+                                ❤️ إعجاب (@post.ForumLikes?.Count ?? 0)
+                            </button>
+                        </form>
+                    </div>
+
+                    <hr />
+                    <div class="mt-2">
+                        <h6>الردود:</h6>
+                        @foreach (var reply in post.ForumReplies)
+                        {
+                            <div class="reply-box border rounded p-2 mb-2">
+                                <strong>👩‍🍼 أم: @reply.Mother?.Users.Fname</strong>
+                                <p class="mb-1">@reply.ReplyContent</p>
+                                <small class="text-muted">@reply.RepliedAt.ToString("yyyy-MM-dd HH:mm")</small>
+                            </div>
+                        }
+
+                        <form asp-action="AddReply" method="post" class="mt-3">
+                            <input type="hidden" name="postId" value="@post.ForumPostId" />
+                            <div class="input-group">
+                                <input type="text" name="replyContent" class="form-control" placeholder="💬 اكتب ردك هنا..." required />
+                                <button type="submit" class="btn btn-primary">رد</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <!-- التذييل -->
+    <div class="footer">
+        <p>جميع الحقوق محفوظة &copy; 2025 - نظام رعاية الأمومة والطفولة</p>
+    </div>
+</body>
+</html>

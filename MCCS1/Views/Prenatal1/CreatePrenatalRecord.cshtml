@@ -1,0 +1,115 @@
+﻿@model MCCS1.ViewModels.CreatePrenatalRecordViewModel
+@{
+    ViewData["Title"] = "Create Prenatal Record";
+}
+
+<h2>Create New Prenatal Record</h2>
+
+<form asp-action="CreatePrenatalRecord" method="post">
+    <div>
+        <label>Mother ID:</label>
+        <input asp-for="MotherId" class="form-control" />
+    </div>
+
+    <div>
+        <label>Doctor ID:</label>
+        <input asp-for="DoctorId" class="form-control" />
+    </div>
+
+    <div>
+        <label>Type of Pregnancy:</label>
+        <input asp-for="TypeOfPregnancy" class="form-control" />
+    </div>
+
+    <div>
+        <label>Expected Due Date:</label>
+        <input asp-for="ExpectedDueDate" type="date" class="form-control" />
+    </div>
+
+    <hr />
+
+    <h4>First Prenatal Visit</h4>
+
+    <div>
+        <label>Visit Date:</label>
+        <input asp-for="CurrentDates" type="date" class="form-control" />
+    </div>
+
+    <div>
+        <label>Previous Visits:</label>
+        <input asp-for="PreviousVisits" class="form-control" />
+    </div>
+
+    <div>
+        <label>MUAC:</label>
+        <input asp-for="Muac" class="form-control" />
+    </div>
+
+    <div>
+        <label>Hemoglobin:</label>
+        <input asp-for="Hemoglobin" class="form-control" />
+    </div>
+
+    <div>
+        <label>Tetanus:</label>
+        <input asp-for="Tetanus" class="form-control" />
+    </div>
+
+    <div>
+        <label>Pregnancy Duration (weeks):</label>
+        <input asp-for="PregnancyDurationWeeks" class="form-control" />
+    </div>
+
+    <div>
+        <label>High Blood Pressure:</label>
+        <input asp-for="HighBloodPressure" type="checkbox" />
+    </div>
+
+    <hr />
+
+    <h4>Interventions</h4>
+    <div id="intervention-list">
+        <div class="intervention-item">
+            <input name="Interventions[0].Reason" placeholder="Reason" class="form-control" />
+        </div>
+    </div>
+    <button type="button" onclick="addIntervention()">+ Add Intervention</button>
+
+    <hr />
+
+    <h4>Complications</h4>
+    <div id="complication-list">
+        <div class="complication-item">
+            <input name="Complications[0].Reason" placeholder="Reason" class="form-control" />
+        </div>
+    </div>
+    <button type="button" onclick="addComplication()">+ Add Complication</button>
+
+    <hr />
+    <button type="submit" class="btn btn-primary">Create Record</button>
+</form>
+
+@section Scripts {
+    <script>
+        let interventionIndex = 1;
+        function addIntervention() {
+            const container = document.getElementById('intervention-list');
+            const div = document.createElement('div');
+            div.classList.add('intervention-item');
+            div.innerHTML = `<input name="Interventions[${interventionIndex}].Reason" placeholder="Reason" class="form-control" />`;
+            container.appendChild(div);
+            interventionIndex++;
+        }
+
+        let complicationIndex = 1;
+        function addComplication() {
+            const container = document.getElementById('complication-list');
+            const div = document.createElement('div');
+            div.classList.add('complication-item');
+            div.innerHTML = `<input name="Complications[${complicationIndex}].Reason" placeholder="Reason" class="form-control" />`;
+            container.appendChild(div);
+            complicationIndex++;
+        }
+    </script>
+}
+

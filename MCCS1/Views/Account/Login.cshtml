@@ -1,0 +1,216 @@
+﻿@model MCCS1.ViewModels.LoginViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(to bottom right, #f5fbfc, #dceef3);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    .logo-wrapper {
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        width: 80px;
+        height: auto;
+    }
+
+    h1 {
+        font-size: 22px;
+        color: #3d8fb1;
+        margin-bottom: 10px;
+    }
+
+    .background {
+        padding: 30px;
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .main-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #3d8fb1;
+        text-align: center;
+        letter-spacing: 0.5px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #3d8fb1, #1a6b83);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-family: 'Amiri', serif;
+    }
+
+    h1 {
+        font-size: 24px;
+        font-weight: 800;
+        color: #3d8fb1;
+        text-align: center;
+        letter-spacing: 0.5px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #3d8fb1, #1a6b83);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-family: 'Amiri', serif;
+    }
+
+    .tagline {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 30px;
+    }
+
+    .input-group {
+        text-align: right;
+        margin-bottom: 20px;
+    }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1.5px solid #dbe5ea;
+            border-radius: 10px;
+            transition: 0.3s ease;
+            font-size: 15px;
+        }
+
+            .input-group input:focus {
+                border-color: #3d8fb1;
+                outline: none;
+            }
+
+    button {
+        background-color: #3d8fb1;
+        color: white;
+        font-size: 16px;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        width: 100%;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+        button:hover {
+            background-color: #347692;
+        }
+
+    .footer-links {
+        margin-top: 20px;
+        font-size: 13px;
+        color: #3d8fb1;
+    }
+
+        .footer-links a {
+            color: #3d8fb1;
+            text-decoration: none;
+        }
+
+            .footer-links a:hover {
+                text-decoration: underline;
+            }
+
+        .footer-links span {
+            margin: 0 5px;
+            color: #999;
+        }
+
+</style>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - رعايتكم تهمنا</title>
+    <link rel="stylesheet" href="styles-ar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <div class="login-card">
+            <div class="logo-wrapper">
+                <img src="/images/log.png" alt="شعار النظام" class="logo">
+            </div>
+            <h1>نَحْنُ هُنَا لِرِعَايَتِكُمْ</h1>
+            <p class="tagline">مرحباً بك! الرجاء تسجيل الدخول للمتابعة</p>
+            <form asp-action="Login" method="post">
+                <div class="input-group">
+                    <label for="UserName">أسم المستخدم</label>
+                    <input type="UserName" id="UserName" name="UserName" placeholder="أدخل أسمك" required>
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+                <div class="input-group">
+                    <label for="Password">كلمة المرور</label>
+                    <input type="Password" id="Password" name="Password" placeholder="********" required>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div style="color:red; margin:15px 0;">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>
+                                @error.ErrorMessage
+                                @if (error.ErrorMessage.Contains("تأكيد بريدك الإلكتروني") && ViewData["UnconfirmedEmail"] != null)
+                                {
+                                    <br />
+                                    <a href="@Url.Action("ResendConfirmationEmail", "Account", new { email = ViewData["UnconfirmedEmail"] })">
+                                        اضغط هنا لإعادة إرسال رابط التحقق
+                                    </a>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+
+                <button type="submit">تسجيل الدخول</button>
+            </form>
+            <div class="footer-links">
+                <a href="/Account/ForgotPassword">نسيت كلمة المرور؟</a>
+                <span>|</span>
+                <a asp-action="Register">إنشاء حساب جديد</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

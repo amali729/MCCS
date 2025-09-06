@@ -1,0 +1,511 @@
+﻿@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css?family=Roboto+Condensed:700");
+@import url("https://fonts.googleapis.com/css?family=Raleway:var(--headings-bold-16px-font-weight),700|Roboto:var(--paragraph-regular-16px-font-weight),400|Roboto+Condensed:700");
+
+* {
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+/* a blue color as a generic focus style */
+button:focus-visible {
+    outline: 2px solid #4a90e2 !important;
+    outline: -webkit-focus-ring-color auto 5px !important;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+/* Fixed menu container with centered alignment */
+.menu {
+    position: absolute; /* Positioned relative to the nearest positioned ancestor */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10; /* Keeps it above content but not fixed */
+    background-color: transparent; /* No background */
+}
+
+    /* Group wrapper without a background color */
+    .menu .group-wrapper {
+        width: 1920px;
+        height: 131px;
+        background-color: transparent; /* Removed pink background */
+        margin: 0 auto;
+    }
+
+    /* Inner group container */
+    .menu .group {
+        position: relative;
+        width: 1669px;
+        height: 131px;
+        left: 125px;
+    }
+
+    /* WhatsApp image styling (adjust top as needed when fixing the header) */
+    .menu .whatsapp-image {
+        position: absolute;
+        width: 150px;
+        height: 131px;
+        top: 50%; /* Center vertically in the menu */
+        left: 20px; /* Distance from the left edge; adjust if needed */
+        transform: translateY(-50%); /* Corrects for the vertical offset */
+    }
+
+    /* Container for icon group */
+    .menu .div {
+        position: absolute;
+        width: 157px;
+        height: 31px;
+        top: 46px;
+        left: 1512px;
+    }
+
+    /* Icon and text placements */
+    .menu .union {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        top: 0;
+        left: 0;
+    }
+
+    .menu .img {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        top: 0;
+        left: 44px;
+    }
+
+    .menu .union-2 {
+        position: absolute;
+        width: 25px;
+        height: 30px;
+        top: 0;
+        left: 88px;
+    }
+
+    .menu .union-3 {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        top: 1px;
+        left: 127px;
+    }
+
+    /* Text group container */
+    .menu .group-2 {
+        position: absolute;
+        width: 561px;
+        height: 30px;
+        top: 47px;
+        left: 614px;
+    }
+
+    /* Text elements styling */
+    .menu .text-wrapper,
+    .menu .text-wrapper-2,
+    .menu .text-wrapper-3,
+    .menu .text-wrapper-4 {
+        position: absolute;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        font-size: 25px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .menu .text-wrapper {
+        top: 0;
+        left: 0;
+        color: #444444;
+    }
+
+    .menu .text-wrapper-2 {
+        top: 0;
+        left: 135px;
+        color: #ffffff;
+    }
+
+    .menu .text-wrapper-3 {
+        top: 0;
+        left: 309px;
+        color: #ffffff;
+    }
+
+    .menu .text-wrapper-4 {
+        top: 1px;
+        left: 443px;
+        color: #ffffff;
+    }
+
+    /* Styling for ellipses separators */
+    .menu .ellipse {
+        position: absolute;
+        top: 12px;
+        left: 281px;
+        width: 6px;
+        height: 6px;
+        background-color: #ffffff;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+    .menu .ellipse-2 {
+        position: absolute;
+        top: 13px;
+        left: 111px;
+        width: 6px;
+        height: 6px;
+        background-color: #444444;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+    .menu .ellipse-3 {
+        position: absolute;
+        top: 13px;
+        left: 422px;
+        width: 6px;
+        height: 6px;
+        background-color: #ffffff;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+/* Footer styling changed: removed fixed positioning */
+.footer {
+    background-color: transparent;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    position: relative; /* Changed from fixed to relative */
+    z-index: 1000;
+    margin-top: 50px; /* Optional: add space above the footer */
+}
+
+    .footer .overlap-wrapper {
+        background: radial-gradient(circle, #A1D2FF, #003465);
+        background-size: 100% 100%;
+        width: 100%;
+        height: 365px;
+    }
+
+    .footer .overlap {
+        position: relative;
+        width: 1298px;
+        height: 261px;
+        top: 17px;
+        left: 254px;
+    }
+
+    .footer .overlap-group {
+        position: absolute;
+        width: 1232px;
+        height: 248px;
+        top: 13px;
+        left: 66px;
+    }
+
+    .footer .the-maternal-and {
+        position: absolute;
+        width: 291px;
+        top: 0;
+        left: 60px;
+        font-family: "Raleway", Helvetica;
+        font-weight: 700;
+        color: transparent;
+        font-size: 16px;
+        letter-spacing: 0;
+        line-height: 16px;
+    }
+
+    .footer .text-wrapper {
+        color: #ffffff;
+        line-height: var(--headings-bold-16px-line-height);
+        font-family: var(--headings-bold-16px-font-family);
+        font-style: var(--headings-bold-16px-font-style);
+        font-weight: var(--headings-bold-16px-font-weight);
+        letter-spacing: var(--headings-bold-16px-letter-spacing);
+        font-size: var(--headings-bold-16px-font-size);
+    }
+
+    .footer .span {
+        color: #ffffffcc;
+        font-size: 11px;
+        line-height: 30px;
+    }
+
+    .footer .divider {
+        position: absolute;
+        width: 1232px;
+        height: 1px;
+        top: 168px;
+        left: 0;
+        object-fit: cover;
+    }
+
+    .footer .group {
+        position: absolute;
+        width: 620px;
+        height: 60px;
+        top: 188px;
+        left: 315px;
+    }
+
+    .footer .email {
+        position: absolute;
+        width: 177px;
+        height: 25px;
+        top: 5px;
+        left: 0;
+        transform: rotate(180deg);
+    }
+
+    .footer .div {
+        position: relative;
+        width: 179px;
+        height: 25px;
+    }
+
+    .footer .e-MCS-e-MCS-com {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: rotate(-180deg);
+        font-family: var(--paragraph-regular-16px-font-family);
+        font-weight: var(--paragraph-regular-16px-font-weight);
+        color: #ffffffcc;
+        font-size: var(--paragraph-regular-16px-font-size);
+        letter-spacing: var(--paragraph-regular-16px-letter-spacing);
+        line-height: var(--paragraph-regular-16px-line-height);
+        white-space: nowrap;
+        font-style: var(--paragraph-regular-16px-font-style);
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+
+    .footer .communication-email {
+        left: 153px;
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        top: 1px;
+        transform: rotate(-180deg);
+    }
+
+    .footer .phone {
+        position: absolute;
+        width: 142px;
+        height: 25px;
+        top: 5px;
+        left: 217px;
+        transform: rotate(180deg);
+    }
+
+    .footer .text-wrapper-2 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: rotate(-180deg);
+        font-family: var(--paragraph-regular-16px-font-family);
+        font-weight: var(--paragraph-regular-16px-font-weight);
+        color: #ffffffcc;
+        font-size: var(--paragraph-regular-16px-font-size);
+        letter-spacing: var(--paragraph-regular-16px-letter-spacing);
+        line-height: var(--paragraph-regular-16px-line-height);
+        white-space: nowrap;
+        font-style: var(--paragraph-regular-16px-font-style);
+    }
+
+    .footer .communication-call {
+        left: 116px;
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        top: 1px;
+        transform: rotate(-180deg);
+    }
+
+    .footer .group-2 {
+        position: absolute;
+        width: 225px;
+        height: 60px;
+        top: 0;
+        left: 397px;
+        transform: rotate(180deg);
+    }
+
+    .footer .address {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        top: 31px;
+        left: 199px;
+        transform: rotate(-180deg);
+    }
+
+    .footer .p {
+        position: absolute;
+        width: 191px;
+        top: 0;
+        left: 0;
+        transform: rotate(-180deg);
+        font-family: "Roboto", Helvetica;
+        font-weight: 400;
+        color: #ffffffcc;
+        font-size: 14px;
+        letter-spacing: 0;
+        line-height: 21px;
+    }
+
+    .footer .overlap-group-2 {
+        position: absolute;
+        width: 169px;
+        height: 30px;
+        top: 51px;
+        left: 509px;
+    }
+
+    .footer .text-wrapper-3 {
+        top: 0;
+        left: 87px;
+        position: absolute;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 16px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .footer .text-wrapper-4 {
+        position: absolute;
+        width: 93px;
+        top: 1px;
+        left: 0;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 16px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+    }
+
+    .footer .ellipse {
+        top: 14px;
+        left: 73px;
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background-color: #ffffff;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+    .footer .text-wrapper-5 {
+        top: 51px;
+        left: 700px;
+        position: absolute;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 16px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .footer .text-wrapper-6 {
+        position: absolute;
+        top: 52px;
+        left: 784px;
+        font-family: "Roboto Condensed", Helvetica;
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 16px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .footer .ellipse-2 {
+        top: 64px;
+        left: 686px;
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background-color: #ffffff;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+    .footer .ellipse-3 {
+        top: 65px;
+        left: 770px;
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background-color: #ffffff;
+        border-radius: 3px;
+        transform: rotate(180deg);
+    }
+
+    .footer .link {
+        top: 109px;
+        left: 576px;
+        position: absolute;
+        width: 45px;
+        height: 45px;
+    }
+
+    .footer .img {
+        top: 110px;
+        left: 637px;
+        position: absolute;
+        width: 45px;
+        height: 45px;
+    }
+
+    .footer .link-2 {
+        top: 110px;
+        left: 698px;
+        position: absolute;
+        width: 45px;
+        height: 45px;
+    }
+
+    .footer .link-3 {
+        top: 110px;
+        left: 759px;
+        position: absolute;
+        width: 45px;
+        height: 45px;
+    }
+
+    .footer .logo {
+        position: absolute;
+        width: 104px;
+        height: 91px;
+        top: 0;
+        left: 0;
+        object-fit: cover;
+    }
+
