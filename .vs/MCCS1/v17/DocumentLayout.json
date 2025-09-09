@@ -1,101 +1,101 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\a\\MCCS1\\",
+  "WorkspaceRootPath": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\controllers\\doctorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\controllers\\doctorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\controllers\\doctorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\views\\shared\\doctorlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\views\\shared\\doctorlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\views\\shared\\doctorlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\controllers\\doctorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\controllers\\doctorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\controllers\\doctorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\viewmodels\\motherviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\viewmodels\\motherviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\viewmodels\\motherviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\viewmodels\\registerlabviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\viewmodels\\registerlabviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\viewmodels\\registerlabviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\mccs1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\mccs1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\mccs1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\views\\labspecialists\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\views\\labspecialists\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\views\\labspecialists\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\views\\labspecialists\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\views\\labspecialists\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\views\\labspecialists\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\views\\labspecialists\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\views\\labspecialists\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\views\\labspecialists\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\data\\mccs1context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\data\\mccs1context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\data\\mccs1context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\views\\message\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\views\\message\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\views\\message\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\services\\notificationbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\services\\notificationbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\services\\notificationbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\services\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\services\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\services\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\a\\mccs1\\mccs1\\services\\groqservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|c:\\users\\alshaheen\\downloads\\final\\mccs1\\mccs1\\services\\groqservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2D6BE3B-5DA6-44A6-8860-28AE2B6EEAB7}|MCCS1\\MCCS1.csproj|solutionrelative:mccs1\\services\\groqservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -106,7 +106,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -125,25 +125,28 @@
               "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "DoctorLayout.cshtml",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Views\\Shared\\DoctorLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\Shared\\DoctorLayout.cshtml",
               "RelativeDocumentMoniker": "MCCS1\\Views\\Shared\\DoctorLayout.cshtml",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Views\\Shared\\DoctorLayout.cshtml",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\Shared\\DoctorLayout.cshtml",
               "RelativeToolTip": "MCCS1\\Views\\Shared\\DoctorLayout.cshtml",
               "ViewState": "AgIAAGkAAAAAAAAAAAAAAK0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-06-29T11:41:59.13Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-06-29T11:41:59.13Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "DoctorsController.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Controllers\\DoctorsController.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\DoctorsController.cs",
               "RelativeDocumentMoniker": "MCCS1\\Controllers\\DoctorsController.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Controllers\\DoctorsController.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\DoctorsController.cs",
               "RelativeToolTip": "MCCS1\\Controllers\\DoctorsController.cs",
               "ViewState": "AgIAAJMBAAAAAAAAAAApwKwBAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -153,9 +156,9 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "DoctorController.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Controllers\\DoctorController.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\DoctorController.cs",
               "RelativeDocumentMoniker": "MCCS1\\Controllers\\DoctorController.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Controllers\\DoctorController.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\DoctorController.cs",
               "RelativeToolTip": "MCCS1\\Controllers\\DoctorController.cs",
               "ViewState": "AgIAAJsBAAAAAAAAAAAuwK4BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -166,9 +169,9 @@
               "$type": "Document",
               "DocumentIndex": 6,
               "Title": "RegisterLabViewModel.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\ViewModels\\RegisterLabViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\ViewModels\\RegisterLabViewModel.cs",
               "RelativeDocumentMoniker": "MCCS1\\ViewModels\\RegisterLabViewModel.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\ViewModels\\RegisterLabViewModel.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\ViewModels\\RegisterLabViewModel.cs",
               "RelativeToolTip": "MCCS1\\ViewModels\\RegisterLabViewModel.cs",
               "ViewState": "AgIAACgAAAAAAAAAAAAYwEEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -178,9 +181,9 @@
               "$type": "Document",
               "DocumentIndex": 4,
               "Title": "RegisterViewModel.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\ViewModels\\RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\ViewModels\\RegisterViewModel.cs",
               "RelativeDocumentMoniker": "MCCS1\\ViewModels\\RegisterViewModel.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\ViewModels\\RegisterViewModel.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\ViewModels\\RegisterViewModel.cs",
               "RelativeToolTip": "MCCS1\\ViewModels\\RegisterViewModel.cs",
               "ViewState": "AgIAADQAAAAAAAAAAAAswEUAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -190,9 +193,9 @@
               "$type": "Document",
               "DocumentIndex": 9,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Index.cshtml",
               "RelativeDocumentMoniker": "MCCS1\\Views\\LabSpecialists\\Index.cshtml",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Index.cshtml",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Index.cshtml",
               "RelativeToolTip": "MCCS1\\Views\\LabSpecialists\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -202,9 +205,9 @@
               "$type": "Document",
               "DocumentIndex": 10,
               "Title": "Delete.cshtml",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Delete.cshtml",
               "RelativeDocumentMoniker": "MCCS1\\Views\\LabSpecialists\\Delete.cshtml",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Delete.cshtml",
               "RelativeToolTip": "MCCS1\\Views\\LabSpecialists\\Delete.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -214,9 +217,9 @@
               "$type": "Document",
               "DocumentIndex": 11,
               "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Create.cshtml",
               "RelativeDocumentMoniker": "MCCS1\\Views\\LabSpecialists\\Create.cshtml",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Create.cshtml",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\LabSpecialists\\Create.cshtml",
               "RelativeToolTip": "MCCS1\\Views\\LabSpecialists\\Create.cshtml",
               "ViewState": "AgIAAF0AAAAAAAAAAAAowHsAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -226,9 +229,9 @@
               "$type": "Document",
               "DocumentIndex": 12,
               "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Views\\Account\\Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\Account\\Login.cshtml",
               "RelativeDocumentMoniker": "MCCS1\\Views\\Account\\Login.cshtml",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\Account\\Login.cshtml",
               "RelativeToolTip": "MCCS1\\Views\\Account\\Login.cshtml",
               "ViewState": "AgIAALoAAAAAAAAAAAAqwMsAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -238,9 +241,9 @@
               "$type": "Document",
               "DocumentIndex": 14,
               "Title": "AppointmentService.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Services\\AppointmentService.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\AppointmentService.cs",
               "RelativeDocumentMoniker": "MCCS1\\Services\\AppointmentService.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Services\\AppointmentService.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\AppointmentService.cs",
               "RelativeToolTip": "MCCS1\\Services\\AppointmentService.cs",
               "ViewState": "AgIAADcAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -250,9 +253,9 @@
               "$type": "Document",
               "DocumentIndex": 13,
               "Title": "EmailService.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Services\\EmailService.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\EmailService.cs",
               "RelativeDocumentMoniker": "MCCS1\\Services\\EmailService.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Services\\EmailService.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\EmailService.cs",
               "RelativeToolTip": "MCCS1\\Services\\EmailService.cs",
               "ViewState": "AgIAABcAAAAAAAAAAAAqwCUAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -262,9 +265,9 @@
               "$type": "Document",
               "DocumentIndex": 15,
               "Title": "AdminController.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Controllers\\AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\AdminController.cs",
               "RelativeDocumentMoniker": "MCCS1\\Controllers\\AdminController.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\AdminController.cs",
               "RelativeToolTip": "MCCS1\\Controllers\\AdminController.cs",
               "ViewState": "AgIAAPECAAAAAAAAAAAqwA8DAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -274,9 +277,9 @@
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Controllers\\AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "MCCS1\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\AccountController.cs",
               "RelativeToolTip": "MCCS1\\Controllers\\AccountController.cs",
               "ViewState": "AgIAANEBAAAAAAAAAAAQwN4BAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -286,9 +289,9 @@
               "$type": "Document",
               "DocumentIndex": 5,
               "Title": "MotherViewModel.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\ViewModels\\MotherViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\ViewModels\\MotherViewModel.cs",
               "RelativeDocumentMoniker": "MCCS1\\ViewModels\\MotherViewModel.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\ViewModels\\MotherViewModel.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\ViewModels\\MotherViewModel.cs",
               "RelativeToolTip": "MCCS1\\ViewModels\\MotherViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -298,9 +301,9 @@
               "$type": "Document",
               "DocumentIndex": 8,
               "Title": "MCCS1.csproj",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\MCCS1.csproj",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\MCCS1.csproj",
               "RelativeDocumentMoniker": "MCCS1\\MCCS1.csproj",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\MCCS1.csproj",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\MCCS1.csproj",
               "RelativeToolTip": "MCCS1\\MCCS1.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAawBcAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
@@ -310,9 +313,9 @@
               "$type": "Document",
               "DocumentIndex": 16,
               "Title": "MCCS1Context.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Data\\MCCS1Context.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Data\\MCCS1Context.cs",
               "RelativeDocumentMoniker": "MCCS1\\Data\\MCCS1Context.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Data\\MCCS1Context.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Data\\MCCS1Context.cs",
               "RelativeToolTip": "MCCS1\\Data\\MCCS1Context.cs",
               "ViewState": "AgIAAEACAAAAAAAAAIBZwFQCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -322,9 +325,9 @@
               "$type": "Document",
               "DocumentIndex": 7,
               "Title": "MessagesController.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Controllers\\MessagesController.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\MessagesController.cs",
               "RelativeDocumentMoniker": "MCCS1\\Controllers\\MessagesController.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Controllers\\MessagesController.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Controllers\\MessagesController.cs",
               "RelativeToolTip": "MCCS1\\Controllers\\MessagesController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -334,9 +337,9 @@
               "$type": "Document",
               "DocumentIndex": 22,
               "Title": "IEmailService.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Services\\IEmailService.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\IEmailService.cs",
               "RelativeDocumentMoniker": "MCCS1\\Services\\IEmailService.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Services\\IEmailService.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\IEmailService.cs",
               "RelativeToolTip": "MCCS1\\Services\\IEmailService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -346,9 +349,9 @@
               "$type": "Document",
               "DocumentIndex": 23,
               "Title": "GroqService.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Services\\GroqService.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\GroqService.cs",
               "RelativeDocumentMoniker": "MCCS1\\Services\\GroqService.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Services\\GroqService.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\GroqService.cs",
               "RelativeToolTip": "MCCS1\\Services\\GroqService.cs",
               "ViewState": "AgIAAF0AAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -358,9 +361,9 @@
               "$type": "Document",
               "DocumentIndex": 19,
               "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\appsettings.json",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\appsettings.json",
               "RelativeDocumentMoniker": "MCCS1\\appsettings.json",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\appsettings.json",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\appsettings.json",
               "RelativeToolTip": "MCCS1\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
@@ -370,9 +373,9 @@
               "$type": "Document",
               "DocumentIndex": 17,
               "Title": "Chat.cshtml",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Views\\Message\\Chat.cshtml",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\Message\\Chat.cshtml",
               "RelativeDocumentMoniker": "MCCS1\\Views\\Message\\Chat.cshtml",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Views\\Message\\Chat.cshtml",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Views\\Message\\Chat.cshtml",
               "RelativeToolTip": "MCCS1\\Views\\Message\\Chat.cshtml",
               "ViewState": "AgIAAMAAAAAAAAAAAAAwwNMAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -382,9 +385,9 @@
               "$type": "Document",
               "DocumentIndex": 21,
               "Title": "ReportService.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Services\\ReportService.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\ReportService.cs",
               "RelativeDocumentMoniker": "MCCS1\\Services\\ReportService.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Services\\ReportService.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\ReportService.cs",
               "RelativeToolTip": "MCCS1\\Services\\ReportService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -394,9 +397,9 @@
               "$type": "Document",
               "DocumentIndex": 18,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Program.cs",
               "RelativeDocumentMoniker": "MCCS1\\Program.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Program.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Program.cs",
               "RelativeToolTip": "MCCS1\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -406,9 +409,9 @@
               "$type": "Document",
               "DocumentIndex": 20,
               "Title": "NotificationBackgroundService.cs",
-              "DocumentMoniker": "C:\\a\\MCCS1\\MCCS1\\Services\\NotificationBackgroundService.cs",
+              "DocumentMoniker": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\NotificationBackgroundService.cs",
               "RelativeDocumentMoniker": "MCCS1\\Services\\NotificationBackgroundService.cs",
-              "ToolTip": "C:\\a\\MCCS1\\MCCS1\\Services\\NotificationBackgroundService.cs",
+              "ToolTip": "C:\\Users\\AlShaheen\\Downloads\\FINAL\\MCCS1\\MCCS1\\Services\\NotificationBackgroundService.cs",
               "RelativeToolTip": "MCCS1\\Services\\NotificationBackgroundService.cs",
               "ViewState": "AgIAAE8AAAAAAAAAAAAYwGMAAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
